@@ -30,7 +30,7 @@ L'IA est utilisée pour la traduction en français et pour la relecture des arti
 
 ## Dates et corrections
 
-Chaque article porte la date de son étude. Quand le texte a été rédigé ou révisé plus tard, l'article l'indique. Pour signaler une erreur, ouvrir un [ticket](https://github.com/Socold/FidusAchates/issues). Une correction qui change un résultat est mentionnée dans l'article.
+Chaque article porte le mois de son étude. Le jour exact figure dans les [fichiers sources](https://github.com/Socold/FidusAchates/tree/main/research/articles). Quand le texte a été rédigé ou révisé plus tard, l'article l'indique. Pour signaler une erreur, ouvrir un [ticket](https://github.com/Socold/FidusAchates/issues). Une correction qui change un résultat est mentionnée dans l'article.
 
 ## Licence
 
