@@ -1,0 +1,810 @@
+{
+ "eer-intervals": [
+  [
+   "Corpus",
+   "Detector",
+   "People",
+   "Mean EER",
+   "95 % CI",
+   "Worst person"
+  ],
+  [
+   "CMU",
+   "Scaled Manhattan, 31 features",
+   "51",
+   "0.096",
+   "0.078 to 0.116",
+   "0.325"
+  ],
+  [
+   "CMU",
+   "Scaled Manhattan, pooled classes",
+   "51",
+   "0.122",
+   "0.101 to 0.146",
+   "0.376"
+  ],
+  [
+   "CMU",
+   "Keystroke expert, true digraphs",
+   "51",
+   "0.115",
+   "0.094 to 0.138",
+   "0.300"
+  ],
+  [
+   "CMU",
+   "Keystroke expert, digraph classes",
+   "51",
+   "0.129",
+   "0.105 to 0.153",
+   "0.336"
+  ],
+  [
+   "CMU",
+   "Same, before the hold-pairing fix",
+   "51",
+   "0.218",
+   "0.183 to 0.254",
+   "0.440"
+  ],
+  [
+   "Balabit",
+   "Pointer expert, 1 segment",
+   "10",
+   "0.377",
+   "0.307 to 0.438",
+   "0.494"
+  ],
+  [
+   "Balabit",
+   "Pointer expert, 5 segments",
+   "10",
+   "0.310",
+   "0.221 to 0.391",
+   "0.474"
+  ],
+  [
+   "Balabit",
+   "Pointer expert, whole session",
+   "10",
+   "0.286",
+   "0.191 to 0.379",
+   "0.514"
+  ]
+ ],
+ "cmu-subjects": [
+  [
+   "Subject",
+   "EER"
+  ],
+  [
+   "s036",
+   "0.0090"
+  ],
+  [
+   "s043",
+   "0.0155"
+  ],
+  [
+   "s052",
+   "0.0155"
+  ],
+  [
+   "s055",
+   "0.0155"
+  ],
+  [
+   "s012",
+   "0.0200"
+  ],
+  [
+   "s010",
+   "0.0245"
+  ],
+  [
+   "s017",
+   "0.0290"
+  ],
+  [
+   "s022",
+   "0.0290"
+  ],
+  [
+   "s053",
+   "0.0290"
+  ],
+  [
+   "s005",
+   "0.0445"
+  ],
+  [
+   "s019",
+   "0.0445"
+  ],
+  [
+   "s026",
+   "0.0445"
+  ],
+  [
+   "s042",
+   "0.0445"
+  ],
+  [
+   "s024",
+   "0.0510"
+  ],
+  [
+   "s028",
+   "0.0600"
+  ],
+  [
+   "s008",
+   "0.0645"
+  ],
+  [
+   "s048",
+   "0.0645"
+  ],
+  [
+   "s049",
+   "0.0645"
+  ],
+  [
+   "s054",
+   "0.0690"
+  ],
+  [
+   "s011",
+   "0.0710"
+  ],
+  [
+   "s013",
+   "0.0710"
+  ],
+  [
+   "s027",
+   "0.0710"
+  ],
+  [
+   "s029",
+   "0.0710"
+  ],
+  [
+   "s025",
+   "0.0755"
+  ],
+  [
+   "s044",
+   "0.0755"
+  ],
+  [
+   "s004",
+   "0.0800"
+  ],
+  [
+   "s030",
+   "0.0800"
+  ],
+  [
+   "s056",
+   "0.0800"
+  ],
+  [
+   "s039",
+   "0.0845"
+  ],
+  [
+   "s038",
+   "0.0890"
+  ],
+  [
+   "s051",
+   "0.0955"
+  ],
+  [
+   "s041",
+   "0.1000"
+  ],
+  [
+   "s015",
+   "0.1090"
+  ],
+  [
+   "s033",
+   "0.1090"
+  ],
+  [
+   "s037",
+   "0.1090"
+  ],
+  [
+   "s050",
+   "0.1090"
+  ],
+  [
+   "s007",
+   "0.1110"
+  ],
+  [
+   "s021",
+   "0.1155"
+  ],
+  [
+   "s057",
+   "0.1155"
+  ],
+  [
+   "s018",
+   "0.1245"
+  ],
+  [
+   "s003",
+   "0.1400"
+  ],
+  [
+   "s020",
+   "0.1400"
+  ],
+  [
+   "s034",
+   "0.1445"
+  ],
+  [
+   "s046",
+   "0.1445"
+  ],
+  [
+   "s040",
+   "0.1555"
+  ],
+  [
+   "s016",
+   "0.1800"
+  ],
+  [
+   "s035",
+   "0.1955"
+  ],
+  [
+   "s002",
+   "0.2400"
+  ],
+  [
+   "s032",
+   "0.2710"
+  ],
+  [
+   "s031",
+   "0.2755"
+  ],
+  [
+   "s047",
+   "0.3245"
+  ]
+ ],
+ "kloak-averaging": [
+  [
+   "Maximum delay",
+   "11 keys",
+   "55 keys",
+   "110 keys",
+   "220 keys"
+  ],
+  [
+   "0 ms",
+   "48.2 %",
+   "64.7 %",
+   "69.5 %",
+   "74.7 %"
+  ],
+  [
+   "25 ms",
+   "42.2 %",
+   "63.3 %",
+   "69.1 %",
+   "75.1 %"
+  ],
+  [
+   "50 ms",
+   "33.7 %",
+   "58.5 %",
+   "66.5 %",
+   "73.5 %"
+  ],
+  [
+   "100 ms",
+   "21.9 %",
+   "48.5 %",
+   "58.0 %",
+   "68.4 %"
+  ],
+  [
+   "200 ms",
+   "14.7 %",
+   "33.0 %",
+   "42.5 %",
+   "52.0 %"
+  ]
+ ],
+ "buffers": [
+  [
+   "Defence",
+   "Mean lag",
+   "Identified after 220 keys"
+  ],
+  [
+   "no defence",
+   "0 ms",
+   "74.7 %"
+  ],
+  [
+   "kloak 25 ms",
+   "12 ms",
+   "75.1 %"
+  ],
+  [
+   "kloak 50 ms",
+   "25 ms",
+   "73.5 %"
+  ],
+  [
+   "kloak 100 ms",
+   "53 ms",
+   "68.4 %"
+  ],
+  [
+   "kloak 200 ms",
+   "122 ms",
+   "52.0 %"
+  ],
+  [
+   "clock 150 ms",
+   "29 ms",
+   "24.1 %"
+  ],
+  [
+   "clock 250 ms",
+   "243 ms",
+   "13.7 %"
+  ],
+  [
+   "clock 400 ms",
+   "835 ms",
+   "8.6 %"
+  ],
+  [
+   "median donor",
+   "187 ms",
+   "14.3 %"
+  ],
+  [
+   "slowest donor",
+   "1407 ms",
+   "1.4 %"
+  ]
+ ],
+ "forgery": [
+  [
+   "Forger",
+   "Scaled Manhattan",
+   "Keystroke expert"
+  ],
+  [
+   "Ordinary impostor",
+   "9.6 %",
+   "12.8 %"
+  ],
+  [
+   "Stolen template",
+   "96.0 %",
+   "89.0 %"
+  ],
+  [
+   "Observed 55 keys",
+   "91.0 %",
+   "78.9 %"
+  ],
+  [
+   "Observed 550 keys",
+   "93.9 %",
+   "79.5 %"
+  ],
+  [
+   "550 keys through kloak, unaware",
+   "16.1 %",
+   "1.7 %"
+  ],
+  [
+   "55 keys through kloak, aware",
+   "52.2 %",
+   "28.9 %"
+  ],
+  [
+   "550 keys through kloak, aware",
+   "77.7 %",
+   "55.8 %"
+  ]
+ ],
+ "texture": [
+  [
+   "Forger holds",
+   "1",
+   "5",
+   "10",
+   "20",
+   "50"
+  ],
+  [
+   "full covariance",
+   "0.481",
+   "0.570",
+   "0.612",
+   "0.631",
+   "0.657"
+  ],
+  [
+   "observed 50 attempts",
+   "0.375",
+   "0.371",
+   "0.353",
+   "0.345",
+   "0.353"
+  ],
+  [
+   "observed 5 attempts",
+   "0.333",
+   "0.281",
+   "0.271",
+   "0.247",
+   "0.216"
+  ],
+  [
+   "exact spreads only",
+   "0.222",
+   "0.142",
+   "0.102",
+   "0.067",
+   "0.039"
+  ],
+  [
+   "stolen template",
+   "0.198",
+   "0.094",
+   "0.051",
+   "0.016",
+   "0.010"
+  ]
+ ],
+ "vouch-cap": [
+  [
+   "Cap (dB)",
+   "False alarms per hour",
+   "Simulated impostors caught, %",
+   "Guest sessions alarmed, of 6"
+  ],
+  [
+   "none",
+   "1.2",
+   "15",
+   "0"
+  ],
+  [
+   "6",
+   "1.5",
+   "20",
+   "0"
+  ],
+  [
+   "3",
+   "1.5",
+   "24",
+   "0"
+  ],
+  [
+   "2",
+   "2.0",
+   "24",
+   "1"
+  ],
+  [
+   "1",
+   "2.5",
+   "37",
+   "3"
+  ],
+  [
+   "0.5",
+   "3.2",
+   "41",
+   "4"
+  ],
+  [
+   "0",
+   "5.2",
+   "50",
+   "6"
+  ]
+ ],
+ "remote-hop": [
+  [
+   "Statistic and path",
+   "EER, 11 keys",
+   "EER, 55 keys"
+  ],
+  [
+   "Bursts · LAN, 2 ms",
+   "0.2898",
+   "0.1091"
+  ],
+  [
+   "Bursts · WAN, 40 ms",
+   "0.2415",
+   "0.0765"
+  ],
+  [
+   "Bursts · Far, 150 ms",
+   "0.0345",
+   "0.0005"
+  ],
+  [
+   "Hold spread · LAN, 2 ms",
+   "0.4712",
+   "0.4667"
+  ],
+  [
+   "Hold spread · WAN, 40 ms",
+   "0.3624",
+   "0.3294"
+  ],
+  [
+   "Hold spread · Far, 150 ms",
+   "0.0547",
+   "0.0142"
+  ]
+ ],
+ "synthetic-remedies": [
+  [
+   "Setting",
+   "Close impostor caught, %",
+   "Mixed-regime impostor caught, %",
+   "False alarms, %"
+  ],
+  [
+   "before",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "after",
+   "47",
+   "100",
+   "0"
+  ]
+ ],
+ "usage-aware": [
+  [
+   "Setting",
+   "Owner's other rhythm, %",
+   "Mixed rhythm, %",
+   "In-between rhythm, %"
+  ],
+  [
+   "all usages",
+   "0",
+   "3",
+   "100"
+  ],
+  [
+   "per usage",
+   "100",
+   "100",
+   "100"
+  ]
+ ],
+ "smoothing": [
+  [
+   "Delivery",
+   "Burst detector, EER",
+   "Owner's template, EER",
+   "Remote impostors accepted, %"
+  ],
+  [
+   "raw",
+   "0.04",
+   "0.06",
+   "0.2"
+  ],
+  [
+   "spread",
+   "0.47",
+   "0.06",
+   "0.2"
+  ],
+  [
+   "250 ms buffer",
+   "0.47",
+   "0.47",
+   "9.0"
+  ]
+ ],
+ "balabit-users": [
+  [
+   "User",
+   "Widened self-model",
+   "Other people as reference"
+  ],
+  [
+   "user35",
+   "0.371",
+   "0.088"
+  ],
+  [
+   "user7",
+   "0.347",
+   "0.084"
+  ],
+  [
+   "user20",
+   "0.499",
+   "0.333"
+  ],
+  [
+   "user29",
+   "0.359",
+   "0.210"
+  ],
+  [
+   "user12",
+   "0.446",
+   "0.302"
+  ],
+  [
+   "user21",
+   "0.526",
+   "0.391"
+  ],
+  [
+   "user9",
+   "0.321",
+   "0.280"
+  ],
+  [
+   "user15",
+   "0.389",
+   "0.357"
+  ],
+  [
+   "user23",
+   "0.345",
+   "0.329"
+  ],
+  [
+   "user16",
+   "0.412",
+   "0.428"
+  ]
+ ],
+ "false-alarms": [
+  [
+   "Data",
+   "Setting",
+   "False alarms per 8 h",
+   "Caught",
+   "95 % interval"
+  ],
+  [
+   "Pilot, n = 1, simulated impostors",
+   "unbounded, 25 dB",
+   "4.15",
+   "37 of 116 (32 %)",
+   "24 % to 41 %"
+  ],
+  [
+   "Pilot, n = 1, simulated impostors",
+   "25 dB, both bounds",
+   "1.62",
+   "43 of 116 (37 %)",
+   "29 % to 46 %"
+  ],
+  [
+   "Pilot, n = 1, simulated impostors",
+   "30 dB, both bounds",
+   "1.11",
+   "38 of 116 (33 %)",
+   "25 % to 42 %"
+  ],
+  [
+   "Pilot, n = 1, simulated impostors",
+   "35 dB, both bounds",
+   "0.61",
+   "31 of 116 (27 %)",
+   "20 % to 35 %"
+  ],
+  [
+   "Pilot, n = 1, simulated impostors",
+   "40 dB, both bounds",
+   "0.41",
+   "25 of 116 (22 %)",
+   "15 % to 30 %"
+  ],
+  [
+   "Balabit, 10 people, real impostors",
+   "unbounded, 25 dB",
+   "31.09",
+   "1053 of 1800 (58 %)",
+   "56 % to 61 %"
+  ],
+  [
+   "Balabit, 10 people, real impostors",
+   "25 dB, both bounds",
+   "8.01",
+   "820 of 1800 (46 %)",
+   "43 % to 48 %"
+  ],
+  [
+   "Balabit, 10 people, real impostors",
+   "30 dB, both bounds",
+   "3.77",
+   "710 of 1800 (39 %)",
+   "37 % to 42 %"
+  ],
+  [
+   "Balabit, 10 people, real impostors",
+   "35 dB, both bounds",
+   "1.88",
+   "631 of 1800 (35 %)",
+   "33 % to 37 %"
+  ],
+  [
+   "Balabit, 10 people, real impostors",
+   "40 dB, both bounds",
+   "0.94",
+   "551 of 1800 (31 %)",
+   "29 % to 33 %"
+  ]
+ ],
+ "reading-signals": [
+  [
+   "Signal",
+   "Mean EER",
+   "Worst user"
+  ],
+  [
+   "All six together",
+   "0.285",
+   "0.458"
+  ],
+  [
+   "Wheel notches per burst",
+   "0.323",
+   "0.499"
+  ],
+  [
+   "Pause between bursts",
+   "0.361",
+   "0.503"
+  ],
+  [
+   "Pointer at rest",
+   "0.381",
+   "0.575"
+  ],
+  [
+   "Following the line",
+   "0.408",
+   "0.613"
+  ],
+  [
+   "Highlighting",
+   "0.438",
+   "0.592"
+  ],
+  [
+   "Scroll direction",
+   "0.552",
+   "0.968"
+  ]
+ ]
+}

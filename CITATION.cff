@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "FidusAchates: local, content-free continuous authentication from behaviour"
+type: software
+abstract: >-
+  Research prototype and studies on implicit continuous authentication from
+  typing and pointer dynamics, run locally and without recording content.
+authors:
+  - alias: Socold
+repository-code: "https://github.com/Socold/FidusAchates"
+url: "https://socold.github.io/FidusAchates/"
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0"
+date-released: 2026-12-28
+keywords:
+  - behavioural biometrics
+  - continuous authentication
+  - keystroke dynamics
+  - mouse dynamics
+  - privacy

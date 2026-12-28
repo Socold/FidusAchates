@@ -1,90 +1,120 @@
-# Right on average, wrong in texture
+# Right on average, wrong in texture: catching a forgery over a session
 
-*4 November 2026. Numbers and code: [research/results/2026-11-04-session](../results/2026-11-04-session/README.md).*
+*Working paper, not peer reviewed. First published on 4 November 2026, revised on 28 December 2026. Numbers and code: [research/results/2026-11-04-session](../results/2026-11-04-session/README.md).*
 
-[The previous article](2026-11-04-stolen-rhythm.md) ended on a worrying line: a
-forger holding my template is accepted 89 % of the time by my keystroke
-expert, and one who merely watched me type 55 keys on a web page, 79 %. Those
-forgeries were scored one repetition at a time. I left one question open: a
-forger has to be right on average, but does it also have to be right in its
-texture, over a whole session?
+## One-page summary
 
-## What texture means here
+| 0.20 to 0.01 | 0.35 | 0.66 |
+|---|---|---|
+| EER against a template forger, from 1 to 50 attempts | against a forger who observed 50 repetitions | against one holding the full covariance: not caught |
+
+### Question
+
+A forged rhythm passes attempt by attempt. Does it still hold up when a whole
+session is examined?
+
+### Method
+
+For each of 51 CMU subjects, a model with the full covariance between the 21
+timings of the password is compared with one holding the spreads alone. The
+difference, called texture, is averaged over windows of 1 to 50 attempts, for
+five forgers of increasing knowledge.
+
+### Results
+
+- A usual template holds centres and spreads, not the way timings move together.
+  Its forger falls from an EER of 0.20 to 0.01 over 50 attempts.
+- A forger who observed the victim is caught less well: 0.22 after 5 observed
+  repetitions, 0.35 after 50.
+- A forger holding the full covariance is past the test (0.66, worse than chance).
+
+![Detection error against window length, one line per forger](../figures/texture.svg)
+
+*Figure 1. Length exposes a forger who lacks the correlations, and no other.*
+
+### What it means
+
+Texture is worth scoring at session level. The covariance it needs then becomes
+the most valuable thing to steal, so the defence depends on sealing the
+template.
+
+### Limits
+
+The same eleven keys every time; how much texture survives in free text is not
+measured; EERs are pooled over victims and carry no confidence interval.
+
+## 1. Texture
 
 Each repetition of the CMU password is 21 timings: how long each key is held,
-and the gap from one key going down to the next. A template like mine stores,
-for each timing, a centre and a spread. That is all the forgers of the last
-article used, and it is all they needed to pass.
+and the gap from one key going down to the next. A usual template stores, for
+each timing, a centre and a spread. What it does not hold is how the timings
+move together. A slow repetition is slow almost everywhere, not on three keys at
+random, and some pairs are tied because the same finger or the same hand does
+both. A forger drawing each timing on its own gets every one of them right and
+the way they move together wrong.
 
-What a template of centres and spreads does not hold is how the timings move
-together. When I type a repetition slowly, I am slow almost everywhere, not on
-three keys at random. Some pairs are tied because the same finger or the same
-hand does both. A forger drawing each timing on its own gets every one of them
-right and the way they move together wrong.
+For each of the 51 people, a model with the full covariance between timings is
+fitted next to one with the spreads alone. The texture of one attempt is how
+much more likely it is under the first than under the second: positive when the
+attempt carries the person's correlations. A second cue tracks how the overall
+speed of one attempt follows the previous one, since a real sitting drifts.
 
-So I fitted, for each of the 51 people, a model with the full covariance
-between timings, next to one with the spreads alone. The texture of one
-attempt is how much more likely it is under the first than under the second:
-positive when the attempt carries the person's correlations. I also tracked a
-second cue, how the overall speed of one attempt follows the previous one,
-since a real sitting drifts.
-
-## Results
+## 2. Results
 
 Detection error (EER) between the victim's own later repetitions and the
 forger's, over windows of consecutive attempts. 0.5 is a coin toss.
 
 | Forger | 1 attempt | 10 attempts | 50 attempts |
 |---|---|---|---|
-| Template of centres and spreads (the last article's) | 0.20 | 0.05 | 0.01 |
+| Template of centres and spreads | 0.20 | 0.05 | 0.01 |
 | The victim's own spreads, drawn independently | 0.22 | 0.10 | 0.04 |
-| Watched 5 repetitions | 0.33 | 0.27 | 0.22 |
-| Watched 50 repetitions | 0.38 | 0.35 | 0.35 |
+| Observed 5 repetitions | 0.33 | 0.27 | 0.22 |
+| Observed 50 repetitions | 0.38 | 0.35 | 0.35 |
 | Holds the full covariance | 0.48 | 0.61 | 0.66 |
 
-Three things come out.
+**A forgery that passes attempt by attempt is easy to catch over a session.**
+The template forger's texture is flat, and averaging makes that clearer. Nothing
+in the template helps: the correlations are not there to steal.
 
-**The forgery that beat me one attempt at a time is easy to catch over a
-session.** The template forger is told apart one time in five on a single
-attempt, and almost always (EER 0.01) over fifty. Its texture is flat, and
-averaging only makes that clearer. Nothing in the template helps it: the
-correlations simply are not there to steal.
+**A forger who observed the victim is caught less well.** Five observed
+repetitions are too few to estimate 21 by 21 correlations, so that forger falls
+back on spreads and is caught at 0.22 over fifty attempts. Fifty are enough to
+recover part of the structure, and the error rises to 0.35. A page that times
+keys for long enough collects the texture along with the rhythm.
 
-**A forger who watched me is caught less well, and watching more does not
-make it easier to catch.** Five observed repetitions are too few to estimate
-21 by 21 correlations, so that forger falls back on spreads and is caught at
-0.22 over fifty attempts. Fifty observed repetitions are enough to recover
-part of the structure, and the error rises to 0.35. A page that times my keys
-for long enough collects my texture along with my rhythm.
+**A forger holding the full model is past this test.** Above 0.5, the forgery
+looks more like the model than the victim does a few days later: a person drifts
+from their own training, a sample drawn from the model does not. Copying the
+speed drift as well is trivial for such a forger, and the speed cue on its own
+never did better than 0.28 against anyone.
 
-**A forger holding my full model is past this test entirely.** Above 0.5, the
-forgery looks more like my model than I do a few days later: I drift from my
-own training, a sample drawn from the model does not. Copying the speed drift as
-well is trivial for such a forger, and the speed cue on its own never did
-better than 0.28 against anyone.
-
-## What it means for FidusAchates
+## 3. Implications for FidusAchates
 
 - **Store the covariance, score the texture.** It costs 21 by 21 numbers per
-  template and catches the forger the last article was worried about. It goes
-  next to the keystroke expert as a session-level signal, read over a window
-  rather than per attempt.
-- **That same covariance is now the most valuable thing to steal.** A template
-  with correlations is a better forging kit than one without. Sealing at rest
-  (docs/10, section 2) was already required; this makes it the line that the
-  texture defence depends on.
-- **The speed drift is not worth a signal.** A real sitting drifts, but not
-  enough to tell from independent draws, and a forger reproduces it in one line.
-- **Provenance still carries the weight against the strongest forger.** Holding
-  the full model, a forger is limited only by how it emits the timings. That is
-  the case for the next experiment, a physical rig between the keyboard and the
-  machine, which adds its own noise.
+  template and catches the plain template forger. It belongs next to the
+  keystroke expert as a session-level signal, read over a window.
+- **That covariance is then the most valuable thing to steal.** A template
+  with correlations is a better forging kit than one without, so the texture
+  defence depends on sealing at rest.
+- **Speed drift is not worth a signal.** A real sitting drifts, but not enough
+  to tell from independent draws, and a forger reproduces it easily.
+- **Provenance still carries the weight against the strongest forger**, who is
+  limited only by how the timings are emitted.
 
-## Limits
+## 4. Limits
 
 CMU is one password, so the correlations are between the same eleven keys
-every time. In free text they have to be pooled by digraph class, as the
-keystroke expert already does for spreads, and how much of the texture
-survives that pooling is not measured here. The genuine windows are CMU's last
-two sessions, days after the four used for training, so day-to-day drift is
-already in the numbers; months of it are not.
+every time. In free text they have to be pooled by digraph class, and how much
+of the texture survives that pooling is not measured here. The genuine windows
+are CMU's last two sessions, days after the four used for training, so
+day-to-day drift is already in the numbers; months of it are not. The EERs are
+pooled over victims and carry no confidence interval.
+
+## References
+
+1. K. S. Killourhy and R. A. Maxion, *Comparing Anomaly-Detection Algorithms for
+   Keystroke Dynamics*, DSN 2009, pp. 125-134,
+   [doi:10.1109/dsn.2009.5270346](https://doi.org/10.1109/dsn.2009.5270346).
+2. D. Stefan, X. Shu and D. Yao, *Robustness of Keystroke-Dynamics Based Biometrics
+   against Synthetic Forgeries*, Computers & Security 31(1), 2012, pp. 109-121,
+   [doi:10.1016/j.cose.2011.10.001](https://doi.org/10.1016/j.cose.2011.10.001).

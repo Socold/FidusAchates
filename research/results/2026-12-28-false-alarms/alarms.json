@@ -1,0 +1,222 @@
+{
+  "days": 10,
+  "since": "2026-12-09",
+  "mine": {
+    "fresh": {
+      "hours": 79,
+      "what_accuses_before": {
+        "alarms": 41,
+        "in_one_window": 15,
+        "nothing_typed": 41,
+        "top_signals_db": {
+          "B01_velocity": 989,
+          "B13_wheel_interval": 640,
+          "B09_pause_before_click": 93,
+          "C05_switch_interval": 15,
+          "C04_dwell": 13
+        }
+      },
+      "before": {
+        "alarms": 41,
+        "per_8h": 4.15,
+        "red_share": 0.065,
+        "caught": 37,
+        "of": 116
+      },
+      "bound_on_accusing_only": {
+        "alarms": 6,
+        "per_8h": 0.61,
+        "red_share": 0.002,
+        "caught": 8,
+        "of": 116
+      },
+      "both_bounds_h25": {
+        "alarms": 16,
+        "per_8h": 1.62,
+        "red_share": 0.005,
+        "caught": 43,
+        "of": 116
+      },
+      "both_bounds_h30": {
+        "alarms": 11,
+        "per_8h": 1.11,
+        "red_share": 0.012,
+        "caught": 38,
+        "of": 116
+      },
+      "after": {
+        "alarms": 6,
+        "per_8h": 0.61,
+        "red_share": 0.025,
+        "caught": 31,
+        "of": 116
+      },
+      "both_bounds_h40": {
+        "alarms": 4,
+        "per_8h": 0.41,
+        "red_share": 0.027,
+        "caught": 25,
+        "of": 116
+      }
+    },
+    "saved": {
+      "hours": 79,
+      "what_accuses_before": {
+        "alarms": 36,
+        "in_one_window": 14,
+        "nothing_typed": 32,
+        "top_signals_db": {
+          "B01_velocity": 896,
+          "B13_wheel_interval": 491,
+          "B09_pause_before_click": 68,
+          "C05_switch_interval": 42,
+          "B08_micro_corrections": 40
+        }
+      },
+      "before": {
+        "alarms": 36,
+        "per_8h": 3.65,
+        "red_share": 0.063,
+        "caught": 39,
+        "of": 116
+      },
+      "bound_on_accusing_only": {
+        "alarms": 4,
+        "per_8h": 0.41,
+        "red_share": 0.001,
+        "caught": 14,
+        "of": 116
+      },
+      "both_bounds_h25": {
+        "alarms": 26,
+        "per_8h": 2.63,
+        "red_share": 0.008,
+        "caught": 47,
+        "of": 116
+      },
+      "both_bounds_h30": {
+        "alarms": 20,
+        "per_8h": 2.03,
+        "red_share": 0.014,
+        "caught": 38,
+        "of": 116
+      },
+      "after": {
+        "alarms": 17,
+        "per_8h": 1.72,
+        "red_share": 0.022,
+        "caught": 31,
+        "of": 116
+      },
+      "both_bounds_h40": {
+        "alarms": 10,
+        "per_8h": 1.01,
+        "red_share": 0.033,
+        "caught": 27,
+        "of": 116
+      }
+    },
+    "saved+guest": {
+      "hours": 79,
+      "what_accuses_before": {
+        "alarms": 79,
+        "in_one_window": 19,
+        "nothing_typed": 68,
+        "top_signals_db": {
+          "B13_wheel_interval": 1682,
+          "B01_velocity": 945,
+          "B10_click_duration": 60,
+          "C05_switch_interval": 59,
+          "A01_hold_modifier": 47
+        }
+      },
+      "before": {
+        "alarms": 79,
+        "per_8h": 8.0,
+        "red_share": 0.149,
+        "caught": 61,
+        "of": 116
+      },
+      "bound_on_accusing_only": {
+        "alarms": 49,
+        "per_8h": 4.96,
+        "red_share": 0.016,
+        "caught": 47,
+        "of": 116
+      },
+      "both_bounds_h25": {
+        "alarms": 69,
+        "per_8h": 6.99,
+        "red_share": 0.022,
+        "caught": 58,
+        "of": 116
+      },
+      "both_bounds_h30": {
+        "alarms": 49,
+        "per_8h": 4.96,
+        "red_share": 0.039,
+        "caught": 46,
+        "of": 116
+      },
+      "after": {
+        "alarms": 35,
+        "per_8h": 3.54,
+        "red_share": 0.053,
+        "caught": 42,
+        "of": 116
+      },
+      "both_bounds_h40": {
+        "alarms": 25,
+        "per_8h": 2.53,
+        "red_share": 0.061,
+        "caught": 34,
+        "of": 116
+      }
+    }
+  },
+  "balabit": {
+    "active_hours": 17.0,
+    "before": {
+      "alarms": 66,
+      "per_8h": 31.09,
+      "red_share": 0.085,
+      "caught": 1053,
+      "of": 1800
+    },
+    "bound_on_accusing_only": {
+      "alarms": 17,
+      "per_8h": 8.01,
+      "red_share": 0.003,
+      "caught": 820,
+      "of": 1800
+    },
+    "both_bounds_h25": {
+      "alarms": 17,
+      "per_8h": 8.01,
+      "red_share": 0.003,
+      "caught": 820,
+      "of": 1800
+    },
+    "both_bounds_h30": {
+      "alarms": 8,
+      "per_8h": 3.77,
+      "red_share": 0.006,
+      "caught": 710,
+      "of": 1800
+    },
+    "after": {
+      "alarms": 4,
+      "per_8h": 1.88,
+      "red_share": 0.007,
+      "caught": 631,
+      "of": 1800
+    },
+    "both_bounds_h40": {
+      "alarms": 2,
+      "per_8h": 0.94,
+      "red_share": 0.009,
+      "caught": 551,
+      "of": 1800
+    }
+  }
+}

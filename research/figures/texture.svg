@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" class="lf" role="img" aria-label="Detection error against the number of consecutive attempts, for five forgers"><style>
+.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="372" class="bg"/><line x1="48" y1="230.29" x2="572" y2="230.29" class="grid"/>
+<text x="40" y="234.29" text-anchor="end">0.2</text>
+<line x1="48" y1="148.57" x2="572" y2="148.57" class="grid"/>
+<text x="40" y="152.57" text-anchor="end">0.4</text>
+<line x1="48" y1="66.86" x2="572" y2="66.86" class="grid"/>
+<text x="40" y="70.86" text-anchor="end">0.6</text>
+<text x="40" y="316" text-anchor="end">0</text>
+<line x1="48" y1="312" x2="572" y2="312" class="floor"/>
+<line x1="60" y1="312" x2="60" y2="305" class="floor"/>
+<text x="60" y="330" text-anchor="middle" class="n">1</text>
+<line x1="265.7" y1="312" x2="265.7" y2="305" class="floor"/>
+<text x="265.7" y="330" text-anchor="middle" class="n">5</text>
+<line x1="354.3" y1="312" x2="354.3" y2="305" class="floor"/>
+<text x="354.3" y="330" text-anchor="middle" class="n">10</text>
+<line x1="442.89" y1="312" x2="442.89" y2="305" class="floor"/>
+<text x="442.89" y="330" text-anchor="middle" class="n">20</text>
+<line x1="560" y1="312" x2="560" y2="305" class="floor"/>
+<text x="560" y="330" text-anchor="middle" class="n">50</text>
+<line x1="48" y1="107.71" x2="572" y2="107.71" class="ref"/>
+<text x="580" y="111.71">0.5, chance</text>
+<path d="M60 115.56 L265.7 79.28 L354.3 62.04 L442.89 54.03 L560 43.61" class="line s-ink"/>
+<circle cx="60" cy="115.56" r="4.5" class="f-ink" stroke-width="0"/>
+<rect x="49" y="104.56" width="22" height="22" class="hit"><title>full covariance, 1 attempts: EER 0.481</title></rect>
+<circle cx="265.7" cy="79.28" r="4.5" class="f-ink" stroke-width="0"/>
+<rect x="254.7" y="68.28" width="22" height="22" class="hit"><title>full covariance, 5 attempts: EER 0.570</title></rect>
+<circle cx="354.3" cy="62.04" r="4.5" class="f-ink" stroke-width="0"/>
+<rect x="343.3" y="51.04" width="22" height="22" class="hit"><title>full covariance, 10 attempts: EER 0.612</title></rect>
+<circle cx="442.89" cy="54.03" r="4.5" class="f-ink" stroke-width="0"/>
+<rect x="431.89" y="43.03" width="22" height="22" class="hit"><title>full covariance, 20 attempts: EER 0.631</title></rect>
+<circle cx="560" cy="43.61" r="4.5" class="f-ink" stroke-width="0"/>
+<rect x="549" y="32.61" width="22" height="22" class="hit"><title>full covariance, 50 attempts: EER 0.657</title></rect>
+<text x="580" y="47.61" class="v">0.66</text>
+<text x="612" y="47.61" class="n">full covariance</text>
+<path d="M60 158.74 L265.7 160.58 L354.3 167.82 L442.89 171 L560 167.82" class="line s-data"/>
+<circle cx="60" cy="158.74" r="4.5" class="f-data" stroke-width="0"/>
+<rect x="49" y="147.74" width="22" height="22" class="hit"><title>observed 50 attempts, 1 attempts: EER 0.375</title></rect>
+<circle cx="265.7" cy="160.58" r="4.5" class="f-data" stroke-width="0"/>
+<rect x="254.7" y="149.58" width="22" height="22" class="hit"><title>observed 50 attempts, 5 attempts: EER 0.371</title></rect>
+<circle cx="354.3" cy="167.82" r="4.5" class="f-data" stroke-width="0"/>
+<rect x="343.3" y="156.82" width="22" height="22" class="hit"><title>observed 50 attempts, 10 attempts: EER 0.353</title></rect>
+<circle cx="442.89" cy="171" r="4.5" class="f-data" stroke-width="0"/>
+<rect x="431.89" y="160" width="22" height="22" class="hit"><title>observed 50 attempts, 20 attempts: EER 0.345</title></rect>
+<circle cx="560" cy="167.82" r="4.5" class="f-data" stroke-width="0"/>
+<rect x="549" y="156.82" width="22" height="22" class="hit"><title>observed 50 attempts, 50 attempts: EER 0.353</title></rect>
+<text x="580" y="171.82" class="v">0.35</text>
+<text x="612" y="171.82" class="n">observed 50 attempts</text>
+<path d="M60 175.99 L265.7 197.03 L354.3 201.44 L442.89 211.04 L560 223.87" class="line s-data"/>
+<circle cx="60" cy="175.99" r="4.5" class="f-bg s-data" stroke-width="2"/>
+<rect x="49" y="164.99" width="22" height="22" class="hit"><title>observed 5 attempts, 1 attempts: EER 0.333</title></rect>
+<circle cx="265.7" cy="197.03" r="4.5" class="f-bg s-data" stroke-width="2"/>
+<rect x="254.7" y="186.03" width="22" height="22" class="hit"><title>observed 5 attempts, 5 attempts: EER 0.281</title></rect>
+<circle cx="354.3" cy="201.44" r="4.5" class="f-bg s-data" stroke-width="2"/>
+<rect x="343.3" y="190.44" width="22" height="22" class="hit"><title>observed 5 attempts, 10 attempts: EER 0.271</title></rect>
+<circle cx="442.89" cy="211.04" r="4.5" class="f-bg s-data" stroke-width="2"/>
+<rect x="431.89" y="200.04" width="22" height="22" class="hit"><title>observed 5 attempts, 20 attempts: EER 0.247</title></rect>
+<circle cx="560" cy="223.87" r="4.5" class="f-bg s-data" stroke-width="2"/>
+<rect x="549" y="212.87" width="22" height="22" class="hit"><title>observed 5 attempts, 50 attempts: EER 0.216</title></rect>
+<text x="580" y="227.87" class="v">0.22</text>
+<text x="612" y="227.87" class="n">observed 5 attempts</text>
+<path d="M60 221.3 L265.7 253.9 L354.3 270.33 L442.89 284.75 L560 295.98" class="line s-soft"/>
+<circle cx="60" cy="221.3" r="4.5" class="f-soft" stroke-width="0"/>
+<rect x="49" y="210.3" width="22" height="22" class="hit"><title>exact spreads only, 1 attempts: EER 0.222</title></rect>
+<circle cx="265.7" cy="253.9" r="4.5" class="f-soft" stroke-width="0"/>
+<rect x="254.7" y="242.9" width="22" height="22" class="hit"><title>exact spreads only, 5 attempts: EER 0.142</title></rect>
+<circle cx="354.3" cy="270.33" r="4.5" class="f-soft" stroke-width="0"/>
+<rect x="343.3" y="259.33" width="22" height="22" class="hit"><title>exact spreads only, 10 attempts: EER 0.102</title></rect>
+<circle cx="442.89" cy="284.75" r="4.5" class="f-soft" stroke-width="0"/>
+<rect x="431.89" y="273.75" width="22" height="22" class="hit"><title>exact spreads only, 20 attempts: EER 0.067</title></rect>
+<circle cx="560" cy="295.98" r="4.5" class="f-soft" stroke-width="0"/>
+<rect x="549" y="284.98" width="22" height="22" class="hit"><title>exact spreads only, 50 attempts: EER 0.039</title></rect>
+<text x="580" y="295.98" class="v">0.04</text>
+<text x="612" y="295.98" class="n">exact spreads only</text>
+<path d="M60 231.02 L265.7 273.55 L354.3 291.16 L442.89 305.59 L560 308" class="line s-soft"/>
+<circle cx="60" cy="231.02" r="4.5" class="f-bg s-soft" stroke-width="2"/>
+<rect x="49" y="220.02" width="22" height="22" class="hit"><title>stolen template, 1 attempts: EER 0.198</title></rect>
+<circle cx="265.7" cy="273.55" r="4.5" class="f-bg s-soft" stroke-width="2"/>
+<rect x="254.7" y="262.55" width="22" height="22" class="hit"><title>stolen template, 5 attempts: EER 0.094</title></rect>
+<circle cx="354.3" cy="291.16" r="4.5" class="f-bg s-soft" stroke-width="2"/>
+<rect x="343.3" y="280.16" width="22" height="22" class="hit"><title>stolen template, 10 attempts: EER 0.051</title></rect>
+<circle cx="442.89" cy="305.59" r="4.5" class="f-bg s-soft" stroke-width="2"/>
+<rect x="431.89" y="294.59" width="22" height="22" class="hit"><title>stolen template, 20 attempts: EER 0.016</title></rect>
+<circle cx="560" cy="308" r="4.5" class="f-bg s-soft" stroke-width="2"/>
+<rect x="549" y="297" width="22" height="22" class="hit"><title>stolen template, 50 attempts: EER 0.010</title></rect>
+<text x="580" y="314" class="v">0.01</text>
+<text x="612" y="314" class="n">stolen template</text>
+<text x="310" y="354" text-anchor="middle" class="cap">CONSECUTIVE ATTEMPTS IN THE WINDOW (LOG SCALE)</text></svg>

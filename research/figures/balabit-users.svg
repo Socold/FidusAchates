@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" class="lf" role="img" aria-label="Session error rate of each Balabit user with the self-referential fallback and with a population reference"><style>
+.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="424" class="bg"/><line x1="616" y1="46" x2="616" y2="368" class="ref"/>
+<text x="622" y="44">0.5, chance</text>
+<text x="82" y="66" text-anchor="end" class="n">user35</text>
+<line x1="96" y1="62" x2="720" y2="62" class="grid"/>
+<circle cx="197.92" cy="62" r="1.7" class="f-soft"/>
+<circle cx="208.32" cy="62" r="1.7" class="f-soft"/>
+<circle cx="218.72" cy="62" r="1.7" class="f-soft"/>
+<circle cx="229.12" cy="62" r="1.7" class="f-soft"/>
+<circle cx="239.52" cy="62" r="1.7" class="f-soft"/>
+<circle cx="249.92" cy="62" r="1.7" class="f-soft"/>
+<circle cx="260.32" cy="62" r="1.7" class="f-soft"/>
+<circle cx="270.72" cy="62" r="1.7" class="f-soft"/>
+<circle cx="281.12" cy="62" r="1.7" class="f-soft"/>
+<circle cx="291.52" cy="62" r="1.7" class="f-soft"/>
+<circle cx="301.92" cy="62" r="1.7" class="f-soft"/>
+<circle cx="312.32" cy="62" r="1.7" class="f-soft"/>
+<circle cx="322.72" cy="62" r="1.7" class="f-soft"/>
+<circle cx="333.12" cy="62" r="1.7" class="f-soft"/>
+<circle cx="343.52" cy="62" r="1.7" class="f-soft"/>
+<circle cx="353.92" cy="62" r="1.7" class="f-soft"/>
+<circle cx="364.32" cy="62" r="1.7" class="f-soft"/>
+<circle cx="374.72" cy="62" r="1.7" class="f-soft"/>
+<circle cx="385.12" cy="62" r="1.7" class="f-soft"/>
+<circle cx="395.52" cy="62" r="1.7" class="f-soft"/>
+<circle cx="405.92" cy="62" r="1.7" class="f-soft"/>
+<circle cx="416.32" cy="62" r="1.7" class="f-soft"/>
+<circle cx="426.72" cy="62" r="1.7" class="f-soft"/>
+<circle cx="437.12" cy="62" r="1.7" class="f-soft"/>
+<circle cx="447.52" cy="62" r="1.7" class="f-soft"/>
+<circle cx="457.92" cy="62" r="1.7" class="f-soft"/>
+<circle cx="468.32" cy="62" r="1.7" class="f-soft"/>
+<circle cx="481.84" cy="62" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="187.52" cy="62" r="5" class="f-ink" stroke-width="0"/>
+<text x="492.84" y="66" class=" halo">0.37</text>
+<text x="176.52" y="66" text-anchor="end" class="v halo">0.09</text>
+<rect x="96" y="46" width="624" height="32" class="hit"><title>user35: EER 0.371 with the fallback, 0.088 with other people as reference</title></rect>
+<text x="82" y="98" text-anchor="end" class="n">user7</text>
+<line x1="96" y1="94" x2="720" y2="94" class="grid"/>
+<circle cx="193.76" cy="94" r="1.7" class="f-soft"/>
+<circle cx="204.16" cy="94" r="1.7" class="f-soft"/>
+<circle cx="214.56" cy="94" r="1.7" class="f-soft"/>
+<circle cx="224.96" cy="94" r="1.7" class="f-soft"/>
+<circle cx="235.36" cy="94" r="1.7" class="f-soft"/>
+<circle cx="245.76" cy="94" r="1.7" class="f-soft"/>
+<circle cx="256.16" cy="94" r="1.7" class="f-soft"/>
+<circle cx="266.56" cy="94" r="1.7" class="f-soft"/>
+<circle cx="276.96" cy="94" r="1.7" class="f-soft"/>
+<circle cx="287.36" cy="94" r="1.7" class="f-soft"/>
+<circle cx="297.76" cy="94" r="1.7" class="f-soft"/>
+<circle cx="308.16" cy="94" r="1.7" class="f-soft"/>
+<circle cx="318.56" cy="94" r="1.7" class="f-soft"/>
+<circle cx="328.96" cy="94" r="1.7" class="f-soft"/>
+<circle cx="339.36" cy="94" r="1.7" class="f-soft"/>
+<circle cx="349.76" cy="94" r="1.7" class="f-soft"/>
+<circle cx="360.16" cy="94" r="1.7" class="f-soft"/>
+<circle cx="370.56" cy="94" r="1.7" class="f-soft"/>
+<circle cx="380.96" cy="94" r="1.7" class="f-soft"/>
+<circle cx="391.36" cy="94" r="1.7" class="f-soft"/>
+<circle cx="401.76" cy="94" r="1.7" class="f-soft"/>
+<circle cx="412.16" cy="94" r="1.7" class="f-soft"/>
+<circle cx="422.56" cy="94" r="1.7" class="f-soft"/>
+<circle cx="432.96" cy="94" r="1.7" class="f-soft"/>
+<circle cx="443.36" cy="94" r="1.7" class="f-soft"/>
+<circle cx="456.88" cy="94" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="183.36" cy="94" r="5" class="f-ink" stroke-width="0"/>
+<text x="467.88" y="98" class=" halo">0.35</text>
+<text x="172.36" y="98" text-anchor="end" class="v halo">0.08</text>
+<rect x="96" y="78" width="624" height="32" class="hit"><title>user7: EER 0.347 with the fallback, 0.084 with other people as reference</title></rect>
+<text x="82" y="130" text-anchor="end" class="n">user20</text>
+<line x1="96" y1="126" x2="720" y2="126" class="grid"/>
+<circle cx="452.72" cy="126" r="1.7" class="f-soft"/>
+<circle cx="463.12" cy="126" r="1.7" class="f-soft"/>
+<circle cx="473.52" cy="126" r="1.7" class="f-soft"/>
+<circle cx="483.92" cy="126" r="1.7" class="f-soft"/>
+<circle cx="494.32" cy="126" r="1.7" class="f-soft"/>
+<circle cx="504.72" cy="126" r="1.7" class="f-soft"/>
+<circle cx="515.12" cy="126" r="1.7" class="f-soft"/>
+<circle cx="525.52" cy="126" r="1.7" class="f-soft"/>
+<circle cx="535.92" cy="126" r="1.7" class="f-soft"/>
+<circle cx="546.32" cy="126" r="1.7" class="f-soft"/>
+<circle cx="556.72" cy="126" r="1.7" class="f-soft"/>
+<circle cx="567.12" cy="126" r="1.7" class="f-soft"/>
+<circle cx="577.52" cy="126" r="1.7" class="f-soft"/>
+<circle cx="587.92" cy="126" r="1.7" class="f-soft"/>
+<circle cx="598.32" cy="126" r="1.7" class="f-soft"/>
+<circle cx="608.72" cy="126" r="1.7" class="f-soft"/>
+<circle cx="614.96" cy="126" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="442.32" cy="126" r="5" class="f-ink" stroke-width="0"/>
+<text x="625.96" y="130" class=" halo">0.50</text>
+<text x="431.32" y="130" text-anchor="end" class="v halo">0.33</text>
+<rect x="96" y="110" width="624" height="32" class="hit"><title>user20: EER 0.499 with the fallback, 0.333 with other people as reference</title></rect>
+<text x="82" y="162" text-anchor="end" class="n">user29</text>
+<line x1="96" y1="158" x2="720" y2="158" class="grid"/>
+<circle cx="324.8" cy="158" r="1.7" class="f-soft"/>
+<circle cx="335.2" cy="158" r="1.7" class="f-soft"/>
+<circle cx="345.6" cy="158" r="1.7" class="f-soft"/>
+<circle cx="356" cy="158" r="1.7" class="f-soft"/>
+<circle cx="366.4" cy="158" r="1.7" class="f-soft"/>
+<circle cx="376.8" cy="158" r="1.7" class="f-soft"/>
+<circle cx="387.2" cy="158" r="1.7" class="f-soft"/>
+<circle cx="397.6" cy="158" r="1.7" class="f-soft"/>
+<circle cx="408" cy="158" r="1.7" class="f-soft"/>
+<circle cx="418.4" cy="158" r="1.7" class="f-soft"/>
+<circle cx="428.8" cy="158" r="1.7" class="f-soft"/>
+<circle cx="439.2" cy="158" r="1.7" class="f-soft"/>
+<circle cx="449.6" cy="158" r="1.7" class="f-soft"/>
+<circle cx="460" cy="158" r="1.7" class="f-soft"/>
+<circle cx="469.36" cy="158" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="314.4" cy="158" r="5" class="f-ink" stroke-width="0"/>
+<text x="480.36" y="162" class=" halo">0.36</text>
+<text x="303.4" y="162" text-anchor="end" class="v halo">0.21</text>
+<rect x="96" y="142" width="624" height="32" class="hit"><title>user29: EER 0.359 with the fallback, 0.210 with other people as reference</title></rect>
+<text x="82" y="194" text-anchor="end" class="n">user12</text>
+<line x1="96" y1="190" x2="720" y2="190" class="grid"/>
+<circle cx="420.48" cy="190" r="1.7" class="f-soft"/>
+<circle cx="430.88" cy="190" r="1.7" class="f-soft"/>
+<circle cx="441.28" cy="190" r="1.7" class="f-soft"/>
+<circle cx="451.68" cy="190" r="1.7" class="f-soft"/>
+<circle cx="462.08" cy="190" r="1.7" class="f-soft"/>
+<circle cx="472.48" cy="190" r="1.7" class="f-soft"/>
+<circle cx="482.88" cy="190" r="1.7" class="f-soft"/>
+<circle cx="493.28" cy="190" r="1.7" class="f-soft"/>
+<circle cx="503.68" cy="190" r="1.7" class="f-soft"/>
+<circle cx="514.08" cy="190" r="1.7" class="f-soft"/>
+<circle cx="524.48" cy="190" r="1.7" class="f-soft"/>
+<circle cx="534.88" cy="190" r="1.7" class="f-soft"/>
+<circle cx="545.28" cy="190" r="1.7" class="f-soft"/>
+<circle cx="559.84" cy="190" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="410.08" cy="190" r="5" class="f-ink" stroke-width="0"/>
+<text x="570.84" y="194" class=" halo">0.45</text>
+<text x="399.08" y="194" text-anchor="end" class="v halo">0.30</text>
+<rect x="96" y="174" width="624" height="32" class="hit"><title>user12: EER 0.446 with the fallback, 0.302 with other people as reference</title></rect>
+<text x="82" y="226" text-anchor="end" class="n">user21</text>
+<line x1="96" y1="222" x2="720" y2="222" class="grid"/>
+<circle cx="513.04" cy="222" r="1.7" class="f-soft"/>
+<circle cx="523.44" cy="222" r="1.7" class="f-soft"/>
+<circle cx="533.84" cy="222" r="1.7" class="f-soft"/>
+<circle cx="544.24" cy="222" r="1.7" class="f-soft"/>
+<circle cx="554.64" cy="222" r="1.7" class="f-soft"/>
+<circle cx="565.04" cy="222" r="1.7" class="f-soft"/>
+<circle cx="575.44" cy="222" r="1.7" class="f-soft"/>
+<circle cx="585.84" cy="222" r="1.7" class="f-soft"/>
+<circle cx="596.24" cy="222" r="1.7" class="f-soft"/>
+<circle cx="606.64" cy="222" r="1.7" class="f-soft"/>
+<circle cx="617.04" cy="222" r="1.7" class="f-soft"/>
+<circle cx="627.44" cy="222" r="1.7" class="f-soft"/>
+<circle cx="637.84" cy="222" r="1.7" class="f-soft"/>
+<circle cx="643.04" cy="222" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="502.64" cy="222" r="5" class="f-ink" stroke-width="0"/>
+<text x="654.04" y="226" class=" halo">0.53</text>
+<text x="491.64" y="226" text-anchor="end" class="v halo">0.39</text>
+<rect x="96" y="206" width="624" height="32" class="hit"><title>user21: EER 0.526 with the fallback, 0.391 with other people as reference</title></rect>
+<text x="82" y="258" text-anchor="end" class="n">user9</text>
+<line x1="96" y1="254" x2="720" y2="254" class="grid"/>
+<circle cx="397.6" cy="254" r="1.7" class="f-soft"/>
+<circle cx="408" cy="254" r="1.7" class="f-soft"/>
+<circle cx="418.4" cy="254" r="1.7" class="f-soft"/>
+<circle cx="429.84" cy="254" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="387.2" cy="254" r="5" class="f-ink" stroke-width="0"/>
+<text x="440.84" y="258" class=" halo">0.32</text>
+<text x="376.2" y="258" text-anchor="end" class="v halo">0.28</text>
+<rect x="96" y="238" width="624" height="32" class="hit"><title>user9: EER 0.321 with the fallback, 0.280 with other people as reference</title></rect>
+<text x="82" y="290" text-anchor="end" class="n">user15</text>
+<line x1="96" y1="286" x2="720" y2="286" class="grid"/>
+<circle cx="477.68" cy="286" r="1.7" class="f-soft"/>
+<circle cx="488.08" cy="286" r="1.7" class="f-soft"/>
+<circle cx="500.56" cy="286" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="467.28" cy="286" r="5" class="f-ink" stroke-width="0"/>
+<text x="511.56" y="290" class=" halo">0.39</text>
+<text x="456.28" y="290" text-anchor="end" class="v halo">0.36</text>
+<rect x="96" y="270" width="624" height="32" class="hit"><title>user15: EER 0.389 with the fallback, 0.357 with other people as reference</title></rect>
+<text x="82" y="322" text-anchor="end" class="n">user23</text>
+<line x1="96" y1="318" x2="720" y2="318" class="grid"/>
+<circle cx="448.56" cy="318" r="1.7" class="f-soft"/>
+<circle cx="454.8" cy="318" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="438.16" cy="318" r="5" class="f-ink" stroke-width="0"/>
+<text x="465.8" y="322" class=" halo">0.34</text>
+<text x="427.16" y="322" text-anchor="end" class="v halo">0.33</text>
+<rect x="96" y="302" width="624" height="32" class="hit"><title>user23: EER 0.345 with the fallback, 0.329 with other people as reference</title></rect>
+<text x="82" y="354" text-anchor="end" class="n">user16</text>
+<line x1="96" y1="350" x2="720" y2="350" class="grid"/>
+<circle cx="534.88" cy="350" r="1.7" class="f-soft"/>
+<circle cx="524.48" cy="350" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="541.12" cy="350" r="5" class="f-ink" stroke-width="0"/>
+<text x="552.12" y="354" class="v halo">0.43</text>
+<text x="513.48" y="354" text-anchor="end" class=" halo">0.41</text>
+<rect x="96" y="334" width="624" height="32" class="hit"><title>user16: EER 0.412 with the fallback, 0.428 with other people as reference</title></rect>
+<text x="96" y="386" text-anchor="middle">0.0</text>
+<text x="200" y="386" text-anchor="middle">0.1</text>
+<text x="304" y="386" text-anchor="middle">0.2</text>
+<text x="408" y="386" text-anchor="middle">0.3</text>
+<text x="512" y="386" text-anchor="middle">0.4</text>
+<text x="616" y="386" text-anchor="middle">0.5</text>
+<text x="720" y="386" text-anchor="middle">0.6</text>
+<circle cx="102" cy="20" r="5" class="f-bg s-ink" stroke-width="2"/>
+<text x="114" y="24">widened self-model</text>
+<circle cx="262" cy="20" r="5" class="f-ink" stroke-width="0"/>
+<text x="274" y="24">reference built from other people</text>
+<text x="408" y="412" text-anchor="middle" class="cap">SESSION EER · ONE BEAD = 0.01</text></svg>
