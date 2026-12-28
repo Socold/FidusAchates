@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -250,6 +251,17 @@ TEXT = {
 }
 
 
+def asset(name: str) -> str:
+    """Content of a style or script file."""
+    text = (ROOT / "site" / name).read_text(encoding="utf-8")
+    return text + figures.STYLE if name == "style.css" else text
+
+
+def versioned(name: str) -> str:
+    """Its address changes with its content, so a browser never pairs a new page with an old file."""
+    return f"{name}?v={hashlib.sha256(asset(name).encode()).hexdigest()[:10]}"
+
+
 def lang_of(url: str) -> str:
     return "fr" if url.startswith("fr/") else "en"
 
@@ -300,7 +312,7 @@ def shell(url: str, title: str, desc: str, main: str, extra: str = "", twin: boo
     alternates = "".join(f'<link rel="alternate" hreflang="{lg}" href="{SITE}{u}">\n' for lg, u in
                          (("en", path), ("fr", "fr/" + path), ("x-default", path))) if twin else ""
     full = title if "FidusAchates" in title else f"{title} | FidusAchates"
-    share = f'<script src="{up("share.js")}" defer></script>\n' if extra else ""
+    share = f'<script src="{up(versioned("share.js"))}" defer></script>\n' if extra else ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -313,7 +325,7 @@ def shell(url: str, title: str, desc: str, main: str, extra: str = "", twin: boo
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{url}">
 {alternates}<link rel="icon" href="{up('icon.svg')}" type="image/svg+xml">
-<link rel="stylesheet" href="{up('style.css')}">
+<link rel="stylesheet" href="{up(versioned('style.css'))}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="{'article' if extra else 'website'}">
@@ -431,8 +443,8 @@ def build(out: Path) -> dict[str, str]:
     files = {"index.html": home("", pages), "fr/index.html": home("fr/", pages)}
     for src, url in pages.items():
         files[url + "index.html"] = document(src, url, pages) if url.endswith("how/") else publication(src, url, pages, tables[lang_of(url)])
-    files["style.css"] = (ROOT / "site/style.css").read_text(encoding="utf-8") + figures.STYLE
-    files["share.js"] = (ROOT / "site/share.js").read_text(encoding="utf-8")
+    files["style.css"] = asset("style.css")
+    files["share.js"] = asset("share.js")
     files["icon.svg"] = ICON
     lost = "".join(f'<h1 lang="{k}">{TEXT[k]["missing"]}</h1><p lang="{k}"><a href="{SITE}{r}">{TEXT[k]["all"]}</a></p>' for k, r in (("en", ""), ("fr", "fr/")))
     page = shell("", "Page not found", "Page not found.", f'<div class="full">{lost}</div>', twin=False)

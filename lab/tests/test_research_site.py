@@ -64,6 +64,7 @@ def test_internal_links_and_anchors_resolve(site):
             if re.match(r"(https?|mailto):", href):
                 continue
             path, anchor = urldefrag(href)
+            path = path.partition("?")[0]
             target = (page.parent / path).resolve() if path else page
             if target.is_dir():
                 target /= "index.html"
@@ -76,7 +77,8 @@ def test_the_site_loads_nothing_from_elsewhere(site):
     out, pages = site
     for refs in pages.values():
         assert not [x for x in refs.loads if x.startswith(("http:", "//", "data:"))]
-        assert all(s == "application/ld+json" or re.fullmatch(r"(\.\./)*share\.js", s) for s in refs.scripts)
+        assert all(s == "application/ld+json" or re.fullmatch(r"(\.\./)*share\.js\?v=[0-9a-f]{10}", s) for s in refs.scripts)
+        assert any(re.search(r"style\.css\?v=[0-9a-f]{10}$", x) for x in refs.loads)
     css = (out / "style.css").read_text(encoding="utf-8")
     assert "url(" not in css and "@import" not in css
     script = (out / "share.js").read_text(encoding="utf-8")
