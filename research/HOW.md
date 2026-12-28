@@ -26,7 +26,7 @@ Typing and pointer movements are biometric data. The pilot recordings stay on on
 
 ## Use of AI
 
-AI is used for the French translation and for proofreading the articles.
+AI is used for the French translation and for proofreading the articles. Since 2026, AI has also assisted with writing and reviewing the code.
 
 ## Dates and corrections
 
