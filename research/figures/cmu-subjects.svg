@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" class="lf" role="img" aria-label="Equal error rate of each of the 51 CMU subjects, sorted, scaled Manhattan detector"><style>
-.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
 .lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
-.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
 .lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
 .lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
@@ -173,7 +172,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <circle cx="734" cy="53.49" r="5" class="f-ink" stroke-width="0"/>
 <rect x="727.2" y="36" width="13.6" height="240" class="hit"><title>Subject s047: EER 0.325</title></rect>
 <line x1="44" y1="210.17" x2="744" y2="210.17" class="ref"/>
-<text x="52" y="202.17" class="n halo">mean 0.096 · published 0.096</text>
+<text x="52" y="202.17" class="n halo">mean 0.096, published 0.096</text>
 <text x="54" y="257.83" text-anchor="middle" class="v halo">0.009</text>
 <text x="734" y="41.49" text-anchor="middle" class="v halo">0.325</text>
-<text x="394" y="306" text-anchor="middle" class="cap">ONE STEM = ONE SUBJECT, SORTED BY ERROR</text></svg>
+<text x="394" y="306" text-anchor="middle" class="cap">One line per person, sorted by error</text></svg>

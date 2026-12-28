@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" class="lf" role="img"><style>
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="372" class="bg"/><line x1="268" y1="34" x2="268" y2="322" class="grid"/>
+<text x="268" y="340" text-anchor="middle">0,0</text>
+<line x1="358.4" y1="34" x2="358.4" y2="322" class="grid"/>
+<text x="358.4" y="340" text-anchor="middle">0,1</text>
+<line x1="448.8" y1="34" x2="448.8" y2="322" class="grid"/>
+<text x="448.8" y="340" text-anchor="middle">0,2</text>
+<line x1="539.2" y1="34" x2="539.2" y2="322" class="grid"/>
+<text x="539.2" y="340" text-anchor="middle">0,3</text>
+<line x1="629.6" y1="34" x2="629.6" y2="322" class="grid"/>
+<text x="629.6" y="340" text-anchor="middle">0,4</text>
+<line x1="720" y1="34" x2="720" y2="322" class="grid"/>
+<text x="720" y="340" text-anchor="middle">0,5</text>
+<text x="12" y="38" class="cap">CMU, n = 51 personnes</text>
+<text x="258" y="64" text-anchor="end" class="n">Manhattan normalisée, 31 variables</text>
+<path d="M338.6 60 L372.79 60" class="line s-soft"/>
+<line x1="338.6" y1="55" x2="338.6" y2="65" class="s-soft" stroke-width="2"/>
+<line x1="372.79" y1="55" x2="372.79" y2="65" class="s-soft" stroke-width="2"/>
+<circle cx="354.78" cy="60" r="5" class="f-ink" stroke-width="0"/>
+<rect x="343.78" y="49" width="22" height="22" class="hit"><title>Manhattan normalisée, 31 variables: EER 0,096, IC à 95 % 0,078 à 0,116</title></rect>
+<text x="382.79" y="64" class="v halo">0,096</text>
+<text x="258" y="97" text-anchor="end" class="n">Manhattan normalisée, par classe</text>
+<path d="M359.14 93 L400.04 93" class="line s-soft"/>
+<line x1="359.14" y1="88" x2="359.14" y2="98" class="s-soft" stroke-width="2"/>
+<line x1="400.04" y1="88" x2="400.04" y2="98" class="s-soft" stroke-width="2"/>
+<circle cx="378.56" cy="93" r="5" class="f-ink" stroke-width="0"/>
+<rect x="367.56" y="82" width="22" height="22" class="hit"><title>Manhattan normalisée, par classe: EER 0,122, IC à 95 % 0,101 à 0,146</title></rect>
+<text x="410.04" y="97" class="v halo">0,122</text>
+<text x="258" y="130" text-anchor="end" class="n">Expert de frappe, vrais digraphes</text>
+<path d="M352.86 126 L392.61 126" class="line s-soft"/>
+<line x1="352.86" y1="121" x2="352.86" y2="131" class="s-soft" stroke-width="2"/>
+<line x1="392.61" y1="121" x2="392.61" y2="131" class="s-soft" stroke-width="2"/>
+<circle cx="372.14" cy="126" r="5" class="f-ink" stroke-width="0"/>
+<rect x="361.14" y="115" width="22" height="22" class="hit"><title>Expert de frappe, vrais digraphes: EER 0,115, IC à 95 % 0,094 à 0,138</title></rect>
+<text x="402.61" y="130" class="v halo">0,115</text>
+<text x="258" y="163" text-anchor="end" class="n">Expert de frappe, classes</text>
+<path d="M362.76 159 L406.57 159" class="line s-soft"/>
+<line x1="362.76" y1="154" x2="362.76" y2="164" class="s-soft" stroke-width="2"/>
+<line x1="406.57" y1="154" x2="406.57" y2="164" class="s-soft" stroke-width="2"/>
+<circle cx="384.34" cy="159" r="5" class="f-ink" stroke-width="0"/>
+<rect x="373.34" y="148" width="22" height="22" class="hit"><title>Expert de frappe, classes: EER 0,129, IC à 95 % 0,105 à 0,153</title></rect>
+<text x="416.57" y="163" class="v halo">0,129</text>
+<text x="258" y="196" text-anchor="end" class="n">Même expert, avant correction</text>
+<path d="M433.56 192 L497.26 192" class="line s-soft"/>
+<line x1="433.56" y1="187" x2="433.56" y2="197" class="s-soft" stroke-width="2"/>
+<line x1="497.26" y1="187" x2="497.26" y2="197" class="s-soft" stroke-width="2"/>
+<circle cx="465.52" cy="192" r="5" class="f-ink" stroke-width="0"/>
+<rect x="454.52" y="181" width="22" height="22" class="hit"><title>Même expert, avant correction: EER 0,218, IC à 95 % 0,183 à 0,254</title></rect>
+<text x="507.26" y="196" class="v halo">0,218</text>
+<text x="12" y="227" class="cap">Balabit, n = 10 personnes</text>
+<text x="258" y="251" text-anchor="end" class="n">Expert de pointeur, 1 segment</text>
+<path d="M545.84 247 L664.1 247" class="line s-soft"/>
+<line x1="545.84" y1="242" x2="545.84" y2="252" class="s-soft" stroke-width="2"/>
+<line x1="664.1" y1="242" x2="664.1" y2="252" class="s-soft" stroke-width="2"/>
+<circle cx="609.08" cy="247" r="5" class="f-ink" stroke-width="0"/>
+<rect x="598.08" y="236" width="22" height="22" class="hit"><title>Expert de pointeur, 1 segment: EER 0,377, IC à 95 % 0,307 à 0,438</title></rect>
+<text x="674.1" y="251" class="v halo">0,377</text>
+<text x="258" y="284" text-anchor="end" class="n">Expert de pointeur, 5 segments</text>
+<path d="M467.8 280 L621.9 280" class="line s-soft"/>
+<line x1="467.8" y1="275" x2="467.8" y2="285" class="s-soft" stroke-width="2"/>
+<line x1="621.9" y1="275" x2="621.9" y2="285" class="s-soft" stroke-width="2"/>
+<circle cx="548.51" cy="280" r="5" class="f-ink" stroke-width="0"/>
+<rect x="537.51" y="269" width="22" height="22" class="hit"><title>Expert de pointeur, 5 segments: EER 0,310, IC à 95 % 0,221 à 0,391</title></rect>
+<text x="631.9" y="284" class="v halo">0,310</text>
+<text x="258" y="317" text-anchor="end" class="n">Expert de pointeur, session</text>
+<path d="M440.39 313 L610.51 313" class="line s-soft"/>
+<line x1="440.39" y1="308" x2="440.39" y2="318" class="s-soft" stroke-width="2"/>
+<line x1="610.51" y1="308" x2="610.51" y2="318" class="s-soft" stroke-width="2"/>
+<circle cx="526.63" cy="313" r="5" class="f-ink" stroke-width="0"/>
+<rect x="515.63" y="302" width="22" height="22" class="hit"><title>Expert de pointeur, session: EER 0,286, IC à 95 % 0,191 à 0,379</title></rect>
+<text x="620.51" y="317" class="v halo">0,286</text>
+<text x="494" y="362" text-anchor="middle" class="cap">Taux d'erreur égal (0,5 : hasard)</text></svg>

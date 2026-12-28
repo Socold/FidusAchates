@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" class="lf" role="img" aria-label="Session error rate of each Balabit user with the self-referential fallback and with a population reference"><style>
-.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
 .lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
-.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
 .lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
 .lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
@@ -207,6 +206,6 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <text x="720" y="386" text-anchor="middle">0.6</text>
 <circle cx="102" cy="20" r="5" class="f-bg s-ink" stroke-width="2"/>
 <text x="114" y="24">widened self-model</text>
-<circle cx="262" cy="20" r="5" class="f-ink" stroke-width="0"/>
-<text x="274" y="24">reference built from other people</text>
-<text x="408" y="412" text-anchor="middle" class="cap">SESSION EER · ONE BEAD = 0.01</text></svg>
+<circle cx="330" cy="20" r="5" class="f-ink" stroke-width="0"/>
+<text x="342" y="24">reference built from other people</text>
+<text x="408" y="412" text-anchor="middle" class="cap">Session EER (one dot = 0.01)</text></svg>

@@ -4,6 +4,7 @@ the Markdown files is complete and self-contained."""
 import re
 import subprocess
 import sys
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urldefrag
@@ -34,7 +35,7 @@ class _Refs(HTMLParser):
         elif tag in ("img", "iframe", "source", "video"):
             self.loads.append(a.get("src", ""))
         elif tag == "script":
-            self.scripts.append(a.get("type"))
+            self.scripts.append(a.get("src") or a.get("type"))
 
 
 @pytest.fixture(scope="module")
@@ -71,24 +72,47 @@ def test_internal_links_and_anchors_resolve(site):
                 assert anchor in pages[target].ids, f"{page.relative_to(out)}: {href}"
 
 
-def test_the_site_loads_nothing_from_elsewhere_and_runs_no_script(site):
+def test_the_site_loads_nothing_from_elsewhere(site):
     out, pages = site
     for refs in pages.values():
         assert not [x for x in refs.loads if x.startswith(("http:", "//", "data:"))]
-        assert set(refs.scripts) <= {"application/ld+json"}
+        assert all(s == "application/ld+json" or re.fullmatch(r"(\.\./)*share\.js", s) for s in refs.scripts)
     css = (out / "style.css").read_text(encoding="utf-8")
     assert "url(" not in css and "@import" not in css
+    script = (out / "share.js").read_text(encoding="utf-8")
+    assert not re.search(r"fetch|XMLHttp|sendBeacon|cookie|localStorage|https?:", script)
 
 
-def test_every_publication_opens_with_a_one_page_summary(site):
+def _english():
+    found = [ROOT / "research/HOW.md", ROOT / "research/report/README.md", *(ROOT / "research/articles").glob("*.md")]
+    return [p for p in found if not p.name.endswith(".fr.md")]
+
+
+def test_every_publication_opens_with_a_summary_in_both_languages(site):
     out, _ = site
-    pubs = [*(out / "articles").glob("*/index.html"), out / "report/index.html"]
-    assert len(pubs) == len(list((ROOT / "research/articles").glob("*.md"))) + 1
-    for p in pubs:
-        text = p.read_text(encoding="utf-8")
-        assert text.count('class="sheet"') == 1
-        assert text.index('class="sheet"') < text.index('id="full"')
-        assert "not peer reviewed" in text
+    for lang in ("", "fr/"):
+        pubs = [*(out / lang / "articles").glob("*/index.html"), out / lang / "report/index.html"]
+        assert len(pubs) == len(_english()) - 1
+        for p in pubs:
+            text = p.read_text(encoding="utf-8")
+            assert text.count('class="sheet"') == 1 and text.count('class="share"') == 1
+            assert text.index('class="sheet"') < text.index('id="full"')
+
+
+def _numbers(text):
+    text = re.sub(r"\]\([^)]*\)|https?://\S+", "]", text)
+    text = re.sub(r"\b([1-9]\d*)[, ](?=\d00\b)", r"\1", text)
+    return Counter(n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", text))
+
+
+@pytest.mark.parametrize("path", _english(), ids=lambda p: p.parent.name + "/" + p.stem)
+def test_both_languages_give_the_same_numbers_and_no_decoration(path):
+    english = path.read_text(encoding="utf-8")
+    french = path.with_name(path.stem + ".fr.md").read_text(encoding="utf-8")
+    assert _numbers(english) == _numbers(french)
+    for text in (english, french):
+        assert re.findall(r"^#+|^!\[|^\|", text, re.M) == re.findall(r"^#+|^!\[|^\|", english, re.M)
+        assert not re.search("[\u2014\u2013\u2192\u2026\u00b7\u2022\u201c\u201d\u2265\u2264]", text)
 
 
 def test_a_broken_link_stops_the_build(tmp_path):

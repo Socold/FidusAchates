@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 338" class="lf" role="img"><style>
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="338" class="bg"/><line x1="458" y1="46" x2="458" y2="272" class="ref"/>
+<text x="464" y="44">0,5, hasard</text>
+<text x="182" y="66" text-anchor="end" class="n">Les six ensemble</text>
+<line x1="196" y1="62" x2="720" y2="62" class="grid"/>
+<circle cx="350.58" cy="62" r="1.7" class="f-soft"/>
+<circle cx="355.82" cy="62" r="1.7" class="f-soft"/>
+<circle cx="361.06" cy="62" r="1.7" class="f-soft"/>
+<circle cx="366.3" cy="62" r="1.7" class="f-soft"/>
+<circle cx="371.54" cy="62" r="1.7" class="f-soft"/>
+<circle cx="376.78" cy="62" r="1.7" class="f-soft"/>
+<circle cx="382.02" cy="62" r="1.7" class="f-soft"/>
+<circle cx="387.26" cy="62" r="1.7" class="f-soft"/>
+<circle cx="392.5" cy="62" r="1.7" class="f-soft"/>
+<circle cx="397.74" cy="62" r="1.7" class="f-soft"/>
+<circle cx="402.98" cy="62" r="1.7" class="f-soft"/>
+<circle cx="408.22" cy="62" r="1.7" class="f-soft"/>
+<circle cx="413.46" cy="62" r="1.7" class="f-soft"/>
+<circle cx="418.7" cy="62" r="1.7" class="f-soft"/>
+<circle cx="423.94" cy="62" r="1.7" class="f-soft"/>
+<circle cx="429.18" cy="62" r="1.7" class="f-soft"/>
+<circle cx="435.99" cy="62" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="345.34" cy="62" r="5" class="f-ink" stroke-width="0"/>
+<text x="446.99" y="66" class=" halo">0,46</text>
+<text x="334.34" y="66" text-anchor="end" class="v halo">0,28</text>
+<rect x="196" y="46" width="524" height="32" class="hit"><title>Les six ensemble: EER moyen 0,285, pire utilisateur 0,458</title></rect>
+<text x="182" y="98" text-anchor="end" class="n">Crans de molette par rafale</text>
+<line x1="196" y1="94" x2="720" y2="94" class="grid"/>
+<circle cx="370.49" cy="94" r="1.7" class="f-soft"/>
+<circle cx="375.73" cy="94" r="1.7" class="f-soft"/>
+<circle cx="380.97" cy="94" r="1.7" class="f-soft"/>
+<circle cx="386.21" cy="94" r="1.7" class="f-soft"/>
+<circle cx="391.45" cy="94" r="1.7" class="f-soft"/>
+<circle cx="396.69" cy="94" r="1.7" class="f-soft"/>
+<circle cx="401.93" cy="94" r="1.7" class="f-soft"/>
+<circle cx="407.17" cy="94" r="1.7" class="f-soft"/>
+<circle cx="412.41" cy="94" r="1.7" class="f-soft"/>
+<circle cx="417.65" cy="94" r="1.7" class="f-soft"/>
+<circle cx="422.89" cy="94" r="1.7" class="f-soft"/>
+<circle cx="428.13" cy="94" r="1.7" class="f-soft"/>
+<circle cx="433.37" cy="94" r="1.7" class="f-soft"/>
+<circle cx="438.61" cy="94" r="1.7" class="f-soft"/>
+<circle cx="443.85" cy="94" r="1.7" class="f-soft"/>
+<circle cx="449.09" cy="94" r="1.7" class="f-soft"/>
+<circle cx="454.33" cy="94" r="1.7" class="f-soft"/>
+<circle cx="457.48" cy="94" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="365.25" cy="94" r="5" class="f-ink" stroke-width="0"/>
+<text x="468.48" y="98" class=" halo">0,50</text>
+<text x="354.25" y="98" text-anchor="end" class="v halo">0,32</text>
+<rect x="196" y="78" width="524" height="32" class="hit"><title>Crans de molette par rafale: EER moyen 0,323, pire utilisateur 0,499</title></rect>
+<text x="182" y="130" text-anchor="end" class="n">Pause entre les rafales</text>
+<line x1="196" y1="126" x2="720" y2="126" class="grid"/>
+<circle cx="390.4" cy="126" r="1.7" class="f-soft"/>
+<circle cx="395.64" cy="126" r="1.7" class="f-soft"/>
+<circle cx="400.88" cy="126" r="1.7" class="f-soft"/>
+<circle cx="406.12" cy="126" r="1.7" class="f-soft"/>
+<circle cx="411.36" cy="126" r="1.7" class="f-soft"/>
+<circle cx="416.6" cy="126" r="1.7" class="f-soft"/>
+<circle cx="421.84" cy="126" r="1.7" class="f-soft"/>
+<circle cx="427.08" cy="126" r="1.7" class="f-soft"/>
+<circle cx="432.32" cy="126" r="1.7" class="f-soft"/>
+<circle cx="437.56" cy="126" r="1.7" class="f-soft"/>
+<circle cx="442.8" cy="126" r="1.7" class="f-soft"/>
+<circle cx="448.04" cy="126" r="1.7" class="f-soft"/>
+<circle cx="453.28" cy="126" r="1.7" class="f-soft"/>
+<circle cx="459.57" cy="126" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="385.16" cy="126" r="5" class="f-ink" stroke-width="0"/>
+<text x="470.57" y="130" class=" halo">0,50</text>
+<text x="374.16" y="130" text-anchor="end" class="v halo">0,36</text>
+<rect x="196" y="110" width="524" height="32" class="hit"><title>Pause entre les rafales: EER moyen 0,361, pire utilisateur 0,503</title></rect>
+<text x="182" y="162" text-anchor="end" class="n">Pointeur au repos</text>
+<line x1="196" y1="158" x2="720" y2="158" class="grid"/>
+<circle cx="400.88" cy="158" r="1.7" class="f-soft"/>
+<circle cx="406.12" cy="158" r="1.7" class="f-soft"/>
+<circle cx="411.36" cy="158" r="1.7" class="f-soft"/>
+<circle cx="416.6" cy="158" r="1.7" class="f-soft"/>
+<circle cx="421.84" cy="158" r="1.7" class="f-soft"/>
+<circle cx="427.08" cy="158" r="1.7" class="f-soft"/>
+<circle cx="432.32" cy="158" r="1.7" class="f-soft"/>
+<circle cx="437.56" cy="158" r="1.7" class="f-soft"/>
+<circle cx="442.8" cy="158" r="1.7" class="f-soft"/>
+<circle cx="448.04" cy="158" r="1.7" class="f-soft"/>
+<circle cx="453.28" cy="158" r="1.7" class="f-soft"/>
+<circle cx="458.52" cy="158" r="1.7" class="f-soft"/>
+<circle cx="463.76" cy="158" r="1.7" class="f-soft"/>
+<circle cx="469" cy="158" r="1.7" class="f-soft"/>
+<circle cx="474.24" cy="158" r="1.7" class="f-soft"/>
+<circle cx="479.48" cy="158" r="1.7" class="f-soft"/>
+<circle cx="484.72" cy="158" r="1.7" class="f-soft"/>
+<circle cx="489.96" cy="158" r="1.7" class="f-soft"/>
+<circle cx="497.3" cy="158" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="395.64" cy="158" r="5" class="f-ink" stroke-width="0"/>
+<text x="508.3" y="162" class=" halo">0,57</text>
+<text x="384.64" y="162" text-anchor="end" class="v halo">0,38</text>
+<rect x="196" y="142" width="524" height="32" class="hit"><title>Pointeur au repos: EER moyen 0,381, pire utilisateur 0,575</title></rect>
+<text x="182" y="194" text-anchor="end" class="n">Suivi de la ligne</text>
+<line x1="196" y1="190" x2="720" y2="190" class="grid"/>
+<circle cx="415.03" cy="190" r="1.7" class="f-soft"/>
+<circle cx="420.27" cy="190" r="1.7" class="f-soft"/>
+<circle cx="425.51" cy="190" r="1.7" class="f-soft"/>
+<circle cx="430.75" cy="190" r="1.7" class="f-soft"/>
+<circle cx="435.99" cy="190" r="1.7" class="f-soft"/>
+<circle cx="441.23" cy="190" r="1.7" class="f-soft"/>
+<circle cx="446.47" cy="190" r="1.7" class="f-soft"/>
+<circle cx="451.71" cy="190" r="1.7" class="f-soft"/>
+<circle cx="456.95" cy="190" r="1.7" class="f-soft"/>
+<circle cx="462.19" cy="190" r="1.7" class="f-soft"/>
+<circle cx="467.43" cy="190" r="1.7" class="f-soft"/>
+<circle cx="472.67" cy="190" r="1.7" class="f-soft"/>
+<circle cx="477.91" cy="190" r="1.7" class="f-soft"/>
+<circle cx="483.15" cy="190" r="1.7" class="f-soft"/>
+<circle cx="488.39" cy="190" r="1.7" class="f-soft"/>
+<circle cx="493.63" cy="190" r="1.7" class="f-soft"/>
+<circle cx="498.87" cy="190" r="1.7" class="f-soft"/>
+<circle cx="504.11" cy="190" r="1.7" class="f-soft"/>
+<circle cx="509.35" cy="190" r="1.7" class="f-soft"/>
+<circle cx="517.21" cy="190" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="409.79" cy="190" r="5" class="f-ink" stroke-width="0"/>
+<text x="528.21" y="194" class=" halo">0,61</text>
+<text x="398.79" y="194" text-anchor="end" class="v halo">0,41</text>
+<rect x="196" y="174" width="524" height="32" class="hit"><title>Suivi de la ligne: EER moyen 0,408, pire utilisateur 0,613</title></rect>
+<text x="182" y="226" text-anchor="end" class="n">Surlignage</text>
+<line x1="196" y1="222" x2="720" y2="222" class="grid"/>
+<circle cx="430.75" cy="222" r="1.7" class="f-soft"/>
+<circle cx="435.99" cy="222" r="1.7" class="f-soft"/>
+<circle cx="441.23" cy="222" r="1.7" class="f-soft"/>
+<circle cx="446.47" cy="222" r="1.7" class="f-soft"/>
+<circle cx="451.71" cy="222" r="1.7" class="f-soft"/>
+<circle cx="456.95" cy="222" r="1.7" class="f-soft"/>
+<circle cx="462.19" cy="222" r="1.7" class="f-soft"/>
+<circle cx="467.43" cy="222" r="1.7" class="f-soft"/>
+<circle cx="472.67" cy="222" r="1.7" class="f-soft"/>
+<circle cx="477.91" cy="222" r="1.7" class="f-soft"/>
+<circle cx="483.15" cy="222" r="1.7" class="f-soft"/>
+<circle cx="488.39" cy="222" r="1.7" class="f-soft"/>
+<circle cx="493.63" cy="222" r="1.7" class="f-soft"/>
+<circle cx="498.87" cy="222" r="1.7" class="f-soft"/>
+<circle cx="506.21" cy="222" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="425.51" cy="222" r="5" class="f-ink" stroke-width="0"/>
+<text x="517.21" y="226" class=" halo">0,59</text>
+<text x="414.51" y="226" text-anchor="end" class="v halo">0,44</text>
+<rect x="196" y="206" width="524" height="32" class="hit"><title>Surlignage: EER moyen 0,438, pire utilisateur 0,592</title></rect>
+<text x="182" y="258" text-anchor="end" class="n">Sens du défilement</text>
+<line x1="196" y1="254" x2="720" y2="254" class="grid"/>
+<circle cx="490.49" cy="254" r="1.7" class="f-soft"/>
+<circle cx="495.73" cy="254" r="1.7" class="f-soft"/>
+<circle cx="500.97" cy="254" r="1.7" class="f-soft"/>
+<circle cx="506.21" cy="254" r="1.7" class="f-soft"/>
+<circle cx="511.45" cy="254" r="1.7" class="f-soft"/>
+<circle cx="516.69" cy="254" r="1.7" class="f-soft"/>
+<circle cx="521.93" cy="254" r="1.7" class="f-soft"/>
+<circle cx="527.17" cy="254" r="1.7" class="f-soft"/>
+<circle cx="532.41" cy="254" r="1.7" class="f-soft"/>
+<circle cx="537.65" cy="254" r="1.7" class="f-soft"/>
+<circle cx="542.89" cy="254" r="1.7" class="f-soft"/>
+<circle cx="548.13" cy="254" r="1.7" class="f-soft"/>
+<circle cx="553.37" cy="254" r="1.7" class="f-soft"/>
+<circle cx="558.61" cy="254" r="1.7" class="f-soft"/>
+<circle cx="563.85" cy="254" r="1.7" class="f-soft"/>
+<circle cx="569.09" cy="254" r="1.7" class="f-soft"/>
+<circle cx="574.33" cy="254" r="1.7" class="f-soft"/>
+<circle cx="579.57" cy="254" r="1.7" class="f-soft"/>
+<circle cx="584.81" cy="254" r="1.7" class="f-soft"/>
+<circle cx="590.05" cy="254" r="1.7" class="f-soft"/>
+<circle cx="595.29" cy="254" r="1.7" class="f-soft"/>
+<circle cx="600.53" cy="254" r="1.7" class="f-soft"/>
+<circle cx="605.77" cy="254" r="1.7" class="f-soft"/>
+<circle cx="611.01" cy="254" r="1.7" class="f-soft"/>
+<circle cx="616.25" cy="254" r="1.7" class="f-soft"/>
+<circle cx="621.49" cy="254" r="1.7" class="f-soft"/>
+<circle cx="626.73" cy="254" r="1.7" class="f-soft"/>
+<circle cx="631.97" cy="254" r="1.7" class="f-soft"/>
+<circle cx="637.21" cy="254" r="1.7" class="f-soft"/>
+<circle cx="642.45" cy="254" r="1.7" class="f-soft"/>
+<circle cx="647.69" cy="254" r="1.7" class="f-soft"/>
+<circle cx="652.93" cy="254" r="1.7" class="f-soft"/>
+<circle cx="658.17" cy="254" r="1.7" class="f-soft"/>
+<circle cx="663.41" cy="254" r="1.7" class="f-soft"/>
+<circle cx="668.65" cy="254" r="1.7" class="f-soft"/>
+<circle cx="673.89" cy="254" r="1.7" class="f-soft"/>
+<circle cx="679.13" cy="254" r="1.7" class="f-soft"/>
+<circle cx="684.37" cy="254" r="1.7" class="f-soft"/>
+<circle cx="689.61" cy="254" r="1.7" class="f-soft"/>
+<circle cx="694.85" cy="254" r="1.7" class="f-soft"/>
+<circle cx="700.09" cy="254" r="1.7" class="f-soft"/>
+<circle cx="703.23" cy="254" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="485.25" cy="254" r="5" class="f-ink" stroke-width="0"/>
+<text x="714.23" y="258" class=" halo">0,97</text>
+<text x="474.25" y="258" text-anchor="end" class="v halo">0,55</text>
+<rect x="196" y="238" width="524" height="32" class="hit"><title>Sens du défilement: EER moyen 0,552, pire utilisateur 0,968</title></rect>
+<text x="196" y="294" text-anchor="middle">0,0</text>
+<text x="300.8" y="294" text-anchor="middle">0,2</text>
+<text x="405.6" y="294" text-anchor="middle">0,4</text>
+<text x="510.4" y="294" text-anchor="middle">0,6</text>
+<text x="615.2" y="294" text-anchor="middle">0,8</text>
+<text x="720" y="294" text-anchor="middle">1,0</text>
+<circle cx="202" cy="20" r="5" class="f-ink" stroke-width="0"/>
+<text x="214" y="24">moyenne des utilisateurs</text>
+<circle cx="390" cy="20" r="5" class="f-bg s-ink" stroke-width="2"/>
+<text x="402" y="24">pire utilisateur</text>
+<text x="458" y="324" text-anchor="middle" class="cap">EER sur dix épisodes (un point = 0,01)</text></svg>

@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" class="lf" role="img"><style>
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="330" class="bg"/><line x1="44" y1="207.43" x2="744" y2="207.43" class="grid"/>
+<text x="36" y="211.43" text-anchor="end">0,1</text>
+<line x1="44" y1="138.86" x2="744" y2="138.86" class="grid"/>
+<text x="36" y="142.86" text-anchor="end">0,2</text>
+<line x1="44" y1="70.29" x2="744" y2="70.29" class="grid"/>
+<text x="36" y="74.29" text-anchor="end">0,3</text>
+<text x="36" y="280" text-anchor="end">0</text>
+<line x1="44" y1="276" x2="744" y2="276" class="floor"/>
+<line x1="54" y1="276" x2="54" y2="269.83" class="s-soft" stroke-width="1.6"/>
+<circle cx="54" cy="269.83" r="5" class="f-ink" stroke-width="0"/>
+<rect x="47.2" y="36" width="13.6" height="240" class="hit"><title>Sujet s036: EER 0,009</title></rect>
+<line x1="67.6" y1="276" x2="67.6" y2="265.37" class="s-soft" stroke-width="1.6"/>
+<circle cx="67.6" cy="265.37" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="60.8" y="36" width="13.6" height="240" class="hit"><title>Sujet s043: EER 0,015</title></rect>
+<line x1="81.2" y1="276" x2="81.2" y2="265.37" class="s-soft" stroke-width="1.6"/>
+<circle cx="81.2" cy="265.37" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="74.4" y="36" width="13.6" height="240" class="hit"><title>Sujet s052: EER 0,015</title></rect>
+<line x1="94.8" y1="276" x2="94.8" y2="265.37" class="s-soft" stroke-width="1.6"/>
+<circle cx="94.8" cy="265.37" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="88" y="36" width="13.6" height="240" class="hit"><title>Sujet s055: EER 0,015</title></rect>
+<line x1="108.4" y1="276" x2="108.4" y2="262.29" class="s-soft" stroke-width="1.6"/>
+<circle cx="108.4" cy="262.29" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="101.6" y="36" width="13.6" height="240" class="hit"><title>Sujet s012: EER 0,020</title></rect>
+<line x1="122" y1="276" x2="122" y2="259.2" class="s-soft" stroke-width="1.6"/>
+<circle cx="122" cy="259.2" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="115.2" y="36" width="13.6" height="240" class="hit"><title>Sujet s010: EER 0,025</title></rect>
+<line x1="135.6" y1="276" x2="135.6" y2="256.11" class="s-soft" stroke-width="1.6"/>
+<circle cx="135.6" cy="256.11" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="128.8" y="36" width="13.6" height="240" class="hit"><title>Sujet s017: EER 0,029</title></rect>
+<line x1="149.2" y1="276" x2="149.2" y2="256.11" class="s-soft" stroke-width="1.6"/>
+<circle cx="149.2" cy="256.11" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="142.4" y="36" width="13.6" height="240" class="hit"><title>Sujet s022: EER 0,029</title></rect>
+<line x1="162.8" y1="276" x2="162.8" y2="256.11" class="s-soft" stroke-width="1.6"/>
+<circle cx="162.8" cy="256.11" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="156" y="36" width="13.6" height="240" class="hit"><title>Sujet s053: EER 0,029</title></rect>
+<line x1="176.4" y1="276" x2="176.4" y2="245.49" class="s-soft" stroke-width="1.6"/>
+<circle cx="176.4" cy="245.49" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="169.6" y="36" width="13.6" height="240" class="hit"><title>Sujet s005: EER 0,044</title></rect>
+<line x1="190" y1="276" x2="190" y2="245.49" class="s-soft" stroke-width="1.6"/>
+<circle cx="190" cy="245.49" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="183.2" y="36" width="13.6" height="240" class="hit"><title>Sujet s019: EER 0,044</title></rect>
+<line x1="203.6" y1="276" x2="203.6" y2="245.49" class="s-soft" stroke-width="1.6"/>
+<circle cx="203.6" cy="245.49" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="196.8" y="36" width="13.6" height="240" class="hit"><title>Sujet s026: EER 0,044</title></rect>
+<line x1="217.2" y1="276" x2="217.2" y2="245.49" class="s-soft" stroke-width="1.6"/>
+<circle cx="217.2" cy="245.49" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="210.4" y="36" width="13.6" height="240" class="hit"><title>Sujet s042: EER 0,044</title></rect>
+<line x1="230.8" y1="276" x2="230.8" y2="241.03" class="s-soft" stroke-width="1.6"/>
+<circle cx="230.8" cy="241.03" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="224" y="36" width="13.6" height="240" class="hit"><title>Sujet s024: EER 0,051</title></rect>
+<line x1="244.4" y1="276" x2="244.4" y2="234.86" class="s-soft" stroke-width="1.6"/>
+<circle cx="244.4" cy="234.86" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="237.6" y="36" width="13.6" height="240" class="hit"><title>Sujet s028: EER 0,060</title></rect>
+<line x1="258" y1="276" x2="258" y2="231.77" class="s-soft" stroke-width="1.6"/>
+<circle cx="258" cy="231.77" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="251.2" y="36" width="13.6" height="240" class="hit"><title>Sujet s008: EER 0,065</title></rect>
+<line x1="271.6" y1="276" x2="271.6" y2="231.77" class="s-soft" stroke-width="1.6"/>
+<circle cx="271.6" cy="231.77" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="264.8" y="36" width="13.6" height="240" class="hit"><title>Sujet s048: EER 0,065</title></rect>
+<line x1="285.2" y1="276" x2="285.2" y2="231.77" class="s-soft" stroke-width="1.6"/>
+<circle cx="285.2" cy="231.77" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="278.4" y="36" width="13.6" height="240" class="hit"><title>Sujet s049: EER 0,065</title></rect>
+<line x1="298.8" y1="276" x2="298.8" y2="228.69" class="s-soft" stroke-width="1.6"/>
+<circle cx="298.8" cy="228.69" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="292" y="36" width="13.6" height="240" class="hit"><title>Sujet s054: EER 0,069</title></rect>
+<line x1="312.4" y1="276" x2="312.4" y2="227.31" class="s-soft" stroke-width="1.6"/>
+<circle cx="312.4" cy="227.31" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="305.6" y="36" width="13.6" height="240" class="hit"><title>Sujet s011: EER 0,071</title></rect>
+<line x1="326" y1="276" x2="326" y2="227.31" class="s-soft" stroke-width="1.6"/>
+<circle cx="326" cy="227.31" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="319.2" y="36" width="13.6" height="240" class="hit"><title>Sujet s013: EER 0,071</title></rect>
+<line x1="339.6" y1="276" x2="339.6" y2="227.31" class="s-soft" stroke-width="1.6"/>
+<circle cx="339.6" cy="227.31" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="332.8" y="36" width="13.6" height="240" class="hit"><title>Sujet s027: EER 0,071</title></rect>
+<line x1="353.2" y1="276" x2="353.2" y2="227.31" class="s-soft" stroke-width="1.6"/>
+<circle cx="353.2" cy="227.31" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="346.4" y="36" width="13.6" height="240" class="hit"><title>Sujet s029: EER 0,071</title></rect>
+<line x1="366.8" y1="276" x2="366.8" y2="224.23" class="s-soft" stroke-width="1.6"/>
+<circle cx="366.8" cy="224.23" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="360" y="36" width="13.6" height="240" class="hit"><title>Sujet s025: EER 0,075</title></rect>
+<line x1="380.4" y1="276" x2="380.4" y2="224.23" class="s-soft" stroke-width="1.6"/>
+<circle cx="380.4" cy="224.23" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="373.6" y="36" width="13.6" height="240" class="hit"><title>Sujet s044: EER 0,075</title></rect>
+<line x1="394" y1="276" x2="394" y2="221.14" class="s-soft" stroke-width="1.6"/>
+<circle cx="394" cy="221.14" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="387.2" y="36" width="13.6" height="240" class="hit"><title>Sujet s004: EER 0,080</title></rect>
+<line x1="407.6" y1="276" x2="407.6" y2="221.14" class="s-soft" stroke-width="1.6"/>
+<circle cx="407.6" cy="221.14" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="400.8" y="36" width="13.6" height="240" class="hit"><title>Sujet s030: EER 0,080</title></rect>
+<line x1="421.2" y1="276" x2="421.2" y2="221.14" class="s-soft" stroke-width="1.6"/>
+<circle cx="421.2" cy="221.14" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="414.4" y="36" width="13.6" height="240" class="hit"><title>Sujet s056: EER 0,080</title></rect>
+<line x1="434.8" y1="276" x2="434.8" y2="218.06" class="s-soft" stroke-width="1.6"/>
+<circle cx="434.8" cy="218.06" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="428" y="36" width="13.6" height="240" class="hit"><title>Sujet s039: EER 0,085</title></rect>
+<line x1="448.4" y1="276" x2="448.4" y2="214.97" class="s-soft" stroke-width="1.6"/>
+<circle cx="448.4" cy="214.97" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="441.6" y="36" width="13.6" height="240" class="hit"><title>Sujet s038: EER 0,089</title></rect>
+<line x1="462" y1="276" x2="462" y2="210.51" class="s-soft" stroke-width="1.6"/>
+<circle cx="462" cy="210.51" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="455.2" y="36" width="13.6" height="240" class="hit"><title>Sujet s051: EER 0,096</title></rect>
+<line x1="475.6" y1="276" x2="475.6" y2="207.43" class="s-soft" stroke-width="1.6"/>
+<circle cx="475.6" cy="207.43" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="468.8" y="36" width="13.6" height="240" class="hit"><title>Sujet s041: EER 0,100</title></rect>
+<line x1="489.2" y1="276" x2="489.2" y2="201.26" class="s-soft" stroke-width="1.6"/>
+<circle cx="489.2" cy="201.26" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="482.4" y="36" width="13.6" height="240" class="hit"><title>Sujet s015: EER 0,109</title></rect>
+<line x1="502.8" y1="276" x2="502.8" y2="201.26" class="s-soft" stroke-width="1.6"/>
+<circle cx="502.8" cy="201.26" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="496" y="36" width="13.6" height="240" class="hit"><title>Sujet s033: EER 0,109</title></rect>
+<line x1="516.4" y1="276" x2="516.4" y2="201.26" class="s-soft" stroke-width="1.6"/>
+<circle cx="516.4" cy="201.26" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="509.6" y="36" width="13.6" height="240" class="hit"><title>Sujet s037: EER 0,109</title></rect>
+<line x1="530" y1="276" x2="530" y2="201.26" class="s-soft" stroke-width="1.6"/>
+<circle cx="530" cy="201.26" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="523.2" y="36" width="13.6" height="240" class="hit"><title>Sujet s050: EER 0,109</title></rect>
+<line x1="543.6" y1="276" x2="543.6" y2="199.89" class="s-soft" stroke-width="1.6"/>
+<circle cx="543.6" cy="199.89" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="536.8" y="36" width="13.6" height="240" class="hit"><title>Sujet s007: EER 0,111</title></rect>
+<line x1="557.2" y1="276" x2="557.2" y2="196.8" class="s-soft" stroke-width="1.6"/>
+<circle cx="557.2" cy="196.8" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="550.4" y="36" width="13.6" height="240" class="hit"><title>Sujet s021: EER 0,116</title></rect>
+<line x1="570.8" y1="276" x2="570.8" y2="196.8" class="s-soft" stroke-width="1.6"/>
+<circle cx="570.8" cy="196.8" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="564" y="36" width="13.6" height="240" class="hit"><title>Sujet s057: EER 0,116</title></rect>
+<line x1="584.4" y1="276" x2="584.4" y2="190.63" class="s-soft" stroke-width="1.6"/>
+<circle cx="584.4" cy="190.63" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="577.6" y="36" width="13.6" height="240" class="hit"><title>Sujet s018: EER 0,124</title></rect>
+<line x1="598" y1="276" x2="598" y2="180" class="s-soft" stroke-width="1.6"/>
+<circle cx="598" cy="180" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="591.2" y="36" width="13.6" height="240" class="hit"><title>Sujet s003: EER 0,140</title></rect>
+<line x1="611.6" y1="276" x2="611.6" y2="180" class="s-soft" stroke-width="1.6"/>
+<circle cx="611.6" cy="180" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="604.8" y="36" width="13.6" height="240" class="hit"><title>Sujet s020: EER 0,140</title></rect>
+<line x1="625.2" y1="276" x2="625.2" y2="176.91" class="s-soft" stroke-width="1.6"/>
+<circle cx="625.2" cy="176.91" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="618.4" y="36" width="13.6" height="240" class="hit"><title>Sujet s034: EER 0,144</title></rect>
+<line x1="638.8" y1="276" x2="638.8" y2="176.91" class="s-soft" stroke-width="1.6"/>
+<circle cx="638.8" cy="176.91" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="632" y="36" width="13.6" height="240" class="hit"><title>Sujet s046: EER 0,144</title></rect>
+<line x1="652.4" y1="276" x2="652.4" y2="169.37" class="s-soft" stroke-width="1.6"/>
+<circle cx="652.4" cy="169.37" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="645.6" y="36" width="13.6" height="240" class="hit"><title>Sujet s040: EER 0,155</title></rect>
+<line x1="666" y1="276" x2="666" y2="152.57" class="s-soft" stroke-width="1.6"/>
+<circle cx="666" cy="152.57" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="659.2" y="36" width="13.6" height="240" class="hit"><title>Sujet s016: EER 0,180</title></rect>
+<line x1="679.6" y1="276" x2="679.6" y2="141.94" class="s-soft" stroke-width="1.6"/>
+<circle cx="679.6" cy="141.94" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="672.8" y="36" width="13.6" height="240" class="hit"><title>Sujet s035: EER 0,196</title></rect>
+<line x1="693.2" y1="276" x2="693.2" y2="111.43" class="s-soft" stroke-width="1.6"/>
+<circle cx="693.2" cy="111.43" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="686.4" y="36" width="13.6" height="240" class="hit"><title>Sujet s002: EER 0,240</title></rect>
+<line x1="706.8" y1="276" x2="706.8" y2="90.17" class="s-soft" stroke-width="1.6"/>
+<circle cx="706.8" cy="90.17" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="700" y="36" width="13.6" height="240" class="hit"><title>Sujet s032: EER 0,271</title></rect>
+<line x1="720.4" y1="276" x2="720.4" y2="87.09" class="s-soft" stroke-width="1.6"/>
+<circle cx="720.4" cy="87.09" r="3.4" class="f-data" stroke-width="0"/>
+<rect x="713.6" y="36" width="13.6" height="240" class="hit"><title>Sujet s031: EER 0,276</title></rect>
+<line x1="734" y1="276" x2="734" y2="53.49" class="s-soft" stroke-width="1.6"/>
+<circle cx="734" cy="53.49" r="5" class="f-ink" stroke-width="0"/>
+<rect x="727.2" y="36" width="13.6" height="240" class="hit"><title>Sujet s047: EER 0,325</title></rect>
+<line x1="44" y1="210.17" x2="744" y2="210.17" class="ref"/>
+<text x="52" y="202.17" class="n halo">moyenne 0,096, publié 0,096</text>
+<text x="54" y="257.83" text-anchor="middle" class="v halo">0,009</text>
+<text x="734" y="41.49" text-anchor="middle" class="v halo">0,325</text>
+<text x="394" y="306" text-anchor="middle" class="cap">Un trait par personne, par erreur croissante</text></svg>

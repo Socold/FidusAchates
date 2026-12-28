@@ -3,9 +3,10 @@
 
     python3 site/build.py --out _site
 
-The Markdown under `research/` is the only source: nothing is written twice.
-Standard library only. The site loads nothing from another host and runs no
-script. The build fails on a link to a file that does not exist.
+The Markdown under `research/` is the only source: `X.md` in English, `X.fr.md`
+in French. Standard library only. The site loads nothing from another host; its
+only script is the share menu. The build fails on a link to a file that does not
+exist, and on a publication without its French version.
 """
 
 from __future__ import annotations
@@ -18,7 +19,9 @@ import os
 import re
 import shutil
 import sys
+import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "research" / "figures"))
@@ -27,9 +30,9 @@ import build as figures  # noqa: E402
 REPO = "https://github.com/Socold/FidusAchates"
 SITE = "https://socold.github.io/FidusAchates/"
 AUTHOR = "Socold"
-LICENCE = "https://polyformproject.org/licenses/noncommercial/1.0.0"
+LICENCE = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+CODE_LICENCE = "https://polyformproject.org/licenses/noncommercial/1.0.0"
 REPORT = "research/report/README.md"
-SUMMARY = "One-page summary"
 
 
 class BuildError(Exception):
@@ -38,19 +41,22 @@ class BuildError(Exception):
 
 def sources() -> dict[str, str]:
     """Repository path of each published Markdown file, and its folder on the site."""
-    pages = {REPORT: "report/", "research/EVALUATION-PROTOCOL.md": "method/",
-             "research/DATA-DICTIONARY.md": "data/", "research/OPEN-SCIENCE.md": "open-science/",
-             "research/TRACE-FORMAT.md": "trace-format/", "research/TIMELINE.md": "timeline/"}
+    pages = {REPORT: "report/", "research/HOW.md": "how/"}
     for p in sorted((ROOT / "research/articles").glob("*.md")):
-        pages[f"research/articles/{p.name}"] = f"articles/{p.stem}/"
-    for p in sorted((ROOT / "research/results").glob("*/README.md")):
-        pages[f"research/results/{p.parent.name}/README.md"] = f"results/{p.parent.name}/"
+        if not p.name.endswith(".fr.md"):
+            pages[f"research/articles/{p.name}"] = f"articles/{p.stem}/"
+    for src, url in list(pages.items()):
+        fr = src.removesuffix(".md") + ".fr.md"
+        if not (ROOT / fr).exists():
+            raise BuildError(f"{src}: no French version")
+        pages[fr] = "fr/" + url
     return pages
 
 
 # --- Markdown ---------------------------------------------------------------------
 
 def slugify(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", re.sub(r"<[^>]+>|&\w+;", "", text).lower()).strip("-")
 
 
@@ -93,7 +99,7 @@ class Page:
         text = re.sub(r"(?<![\"\w/=])(https?://[^\s<>()\x00]+[^\s<>().,;:\x00])", lambda m: keep(f'<a href="{m[1]}">{m[1]}</a>'), text)
         text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text, flags=re.S)
         text = re.sub(r"(?<![\w*])\*(?=\S)(.+?)(?<=\S)\*(?![\w*])", r"<em>\1</em>", text, flags=re.S)
-        text = re.sub(r"(\d) %", "\\1\u00a0%", text)
+        text = re.sub(r"(?<=\S) (?=[%:;?!»](?:\W|$))|(?<=«) ", "\u00a0", text)
         while "\x00" in text:
             text = re.sub(r"\x00(\d+)\x00", lambda m: kept[int(m[1])], text)
         return text
@@ -169,7 +175,7 @@ class Page:
                 else:
                     i += 1
                 caption = self.inline(" ".join(cap).strip("*"))
-                out.append(self.figure(m[1], m[2], re.sub(r"^(Figure \d+\.)", r"<strong>\1</strong>", caption)))
+                out.append(self.figure(m[1], m[2], caption))
             elif m := item.match(line):
                 indent, ordered = len(m[1]), m[2][0].isdigit()
                 items, loose = [], False
@@ -206,207 +212,232 @@ class Page:
 
 # --- pages ------------------------------------------------------------------------
 
+MONTHS = {"en": "January February March April May June July August September October November December".split(),
+          "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()}
+TEXT = {
+    "en": {"summary": ("Summary", "Question", "Method", "Results", "Conclusion", "Limits"),
+           "home": "Publications", "report": "Report", "how": "How this research is done", "other": "Français", "skip": "Skip to content",
+           "brand": "FidusAchates research", "contents": "Contents", "full": "Full study", "cite": "How to cite", "history": "Version history",
+           "values": "Values of figure {}", "data": "Figure data", "missing": "Page not found", "all": "All publications",
+           "share": "Share", "mail": "E-mail", "copy": "Copy the link", "copied": "Link copied",
+           "title": "Continuous authentication from typing and pointer movements",
+           "name": "Fidus Achates: the faithful companion of Aeneas. The one who walks alongside, who recognises, and who warns.",
+           "lead": "FidusAchates studies whether a computer can tell, on its own, that its user has changed. "
+                   "It works on one machine, without a network and without recording what is typed. "
+                   "This site publishes the results, including those that did not work.",
+           "articles": "Articles", "order": "Each publication starts with a one-page summary, followed by the full study.",
+           "about": "Independent research on continuous authentication from behaviour. The articles are not peer reviewed.",
+           "site": "Site", "project": "Project", "code": "Source code", "issue": "Report an error", "results": "Results and data",
+           "licence": "Licence", "terms": "Texts, figures and results", "software": "Code",
+           "nc": "Free to use for research, with attribution. No commercial use.",
+           "privacy": "This site uses no cookie and no tracker."},
+    "fr": {"summary": ("Résumé", "Question", "Méthode", "Résultats", "Conclusion", "Limites"),
+           "home": "Publications", "report": "Rapport", "how": "Comment cette recherche est menée", "other": "English", "skip": "Aller au contenu",
+           "brand": "Recherche FidusAchates", "contents": "Sommaire", "full": "Étude complète", "cite": "Comment citer", "history": "Historique des versions",
+           "values": "Valeurs de la figure {}", "data": "Données des figures", "missing": "Page introuvable", "all": "Toutes les publications",
+           "share": "Partager", "mail": "E-mail", "copy": "Copier le lien", "copied": "Lien copié",
+           "title": "Authentification continue par la frappe et les mouvements du pointeur",
+           "name": "Fidus Achates : le fidèle compagnon d'Énée. Celui qui marche à ses côtés, qui reconnaît et qui prévient.",
+           "lead": "FidusAchates étudie si un ordinateur peut constater seul que son utilisateur a changé. "
+                   "Il fonctionne sur une seule machine, sans réseau et sans enregistrer ce qui est tapé. "
+                   "Ce site publie les résultats, y compris ceux qui n'ont pas fonctionné.",
+           "articles": "Articles", "order": "Chaque publication commence par un résumé d'une page, suivi de l'étude complète.",
+           "about": "Recherche indépendante sur l'authentification continue par le comportement. Les articles ne sont pas relus par des pairs.",
+           "site": "Site", "project": "Projet", "code": "Code source", "issue": "Signaler une erreur", "results": "Résultats et données",
+           "licence": "Licence", "terms": "Textes, figures et résultats", "software": "Code",
+           "nc": "Utilisation libre pour la recherche, en citant l'auteur. Pas d'usage commercial.",
+           "privacy": "Ce site n'utilise ni cookie ni traceur."},
+}
+
+
+def lang_of(url: str) -> str:
+    return "fr" if url.startswith("fr/") else "en"
+
+
+def day(d: dt.date, lang: str) -> str:
+    number = "1er" if lang == "fr" and d.day == 1 else d.day
+    return f"{number} {MONTHS[lang][d.month - 1]} {d.year}"
+
+
 def parse(src: str) -> dict:
-    """Title, byline, date, one-page summary and body of a publication."""
+    """Title, byline, dates, summary and body of a publication."""
+    lang = "fr" if src.endswith(".fr.md") else "en"
     text = (ROOT / src).read_text(encoding="utf-8")
-    m = re.match(r"# ([^\n]+)\n+(?:\*(?!\*)(.+?)\*\n)?", text, re.S)
-    title, by = m[1], (m[2] or "")
-    dates = [dt.datetime.strptime(x, "%d %B %Y").date() for x in re.findall(r"\d{1,2} [A-Z][a-z]+ 20\d\d", by)]
-    study, last = (dates[0], dates[-1]) if dates else (None, None)
-    # "Study of A, written up on B" was published on B; "First published on A" on A.
-    published = study if "First published" in by else last
-    body, summary = text[m.end():], {}
-    if f"## {SUMMARY}" in body:
-        _, _, rest = body.partition(f"## {SUMMARY}\n")
-        cut = rest.index("\n## ")
-        first, *parts = re.split(r"\n### ", rest[:cut])
-        summary = {"kpi": first.strip()}
-        for part in parts:
-            name, _, content = part.partition("\n")
-            summary[name.strip()] = content.strip()
-        body = rest[cut:]
-    return {"title": title, "by": by, "date": study, "published": published, "last": last, "summary": summary, "body": body}
+    m = re.match(r"# ([^\n]+)\n+\*(?!\*)(.+?)\*\n", text, re.S)
+    if not m:
+        raise BuildError(f"{src}: needs a title and a dated line")
+    dates = [dt.date(int(y), MONTHS[lang].index(mo) + 1, int(d)) for d, mo, y in
+             re.findall(rf"(\d{{1,2}}) ({'|'.join(MONTHS[lang])}) (20\d\d)", m[2])]
+    name, *parts = TEXT[lang]["summary"]
+    before, mark, rest = text[m.end():].partition(f"## {name}\n")
+    cut = rest.find("\n## ")
+    found = dict(p.partition("\n")[::2] for p in re.split(r"(?:^|\n)### ", rest[:cut])[1:])
+    if not dates or not mark or before.strip() or [k for k in found] != parts or not all(v.strip() for v in found.values()):
+        raise BuildError(f"{src}: needs a date, then a summary with {', '.join(parts)}")
+    written_later = re.search("written up|rédigée", m[2])
+    return {"title": m[1], "by": m[2], "date": dates[0], "published": dates[-1] if written_later else dates[0], "last": dates[-1],
+            "summary": found, "body": rest[cut:], "lang": lang}
 
 
 def plain(md: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[*`]|\[([^\]]+)\]\([^)]+\)", r"\1", md)).strip()
 
 
-NAV = (("", "Publications"), ("report/", "Report"), ("timeline/", "Timeline"), ("method/", "Method"), ("data/", "Data"), ("open-science/", "Open science"))
+def shell(url: str, title: str, desc: str, main: str, extra: str = "", twin: bool = True) -> str:
+    lang = lang_of(url)
+    t, root = TEXT[lang], "fr/" if lang == "fr" else ""
+    path = url.removeprefix("fr/")
+    other, other_lang = (path, "en") if lang == "fr" else ("fr/" + path, "fr")
 
+    def up(target: str) -> str:
+        return os.path.relpath(target or ".", url or ".") + ("/" if not target or target.endswith("/") else "")
 
-def shell(url: str, title: str, desc: str, main: str, extra: str = "", cls: str = "") -> str:
-    def up(t: str) -> str:
-        return os.path.relpath(t or ".", url or ".") + ("/" if not t or t.endswith("/") else "")
+    def item(target: str, name: str) -> str:
+        return f'<a href="{up(root + target)}"{" aria-current=page" if target == path else ""}>{name}</a>'
 
-    nav = "".join(f'<a href="{up(t)}"{" aria-current=page" if t == url else ""}>{n}</a>' for t, n in NAV)
-    full = title if title.startswith("FidusAchates") else f"{title} · FidusAchates"
+    pages = [item("", t["home"]), item("report/", t["report"]), item("how/", t["how"])]
+    switch = f'<a href="{up(other)}" hreflang="{other_lang}" lang="{other_lang}">{t["other"]}</a>'
+    alternates = "".join(f'<link rel="alternate" hreflang="{lg}" href="{SITE}{u}">\n' for lg, u in
+                         (("en", path), ("fr", "fr/" + path), ("x-default", path))) if twin else ""
+    full = title if "FidusAchates" in title else f"{title} | FidusAchates"
+    share = f'<script src="{up("share.js")}" defer></script>\n' if extra else ""
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>{html.escape(full)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{url}">
-<link rel="icon" href="{up('icon.svg')}" type="image/svg+xml">
+{alternates}<link rel="icon" href="{up('icon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="{up('style.css')}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="{'article' if extra else 'website'}">
 <meta property="og:url" content="{SITE}{url}">
-{extra}</head>
-<body class="{cls}">
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="{up('')}">FidusAchates <span>Research</span></a><nav aria-label="Main">{nav}</nav></header>
+{extra}{share}</head>
+<body>
+<a class="skip" href="#main">{t['skip']}</a>
+<header class="top"><div><a class="brand" href="{up(root)}">FidusAchates</a><nav>{"".join(pages)}{switch}</nav></div></header>
 <main id="main">
 {main}
 </main>
-<footer class="end">
-<p>Working papers, not peer reviewed. Texts, figures, data and code: <a href="{LICENCE}">PolyForm Noncommercial 1.0.0</a>. Figure style adapted from <a href="https://github.com/larashero3-dotcom/lieflat-charts">Lieflat Charts</a>.</p>
-<p><a href="{REPO}">Source repository</a> · <a href="{REPO}/issues">Report an error</a> · This site sets no cookie, runs no script and loads nothing from another host.</p>
-</footer>
+<footer class="end"><div>
+<section><h2>FidusAchates</h2><p>{t['about']}</p><p>{t['privacy']}</p></section>
+<section><h2>{t['site']}</h2><ul>{"".join(f"<li>{p}</li>" for p in pages)}<li>{switch}</li></ul></section>
+<section><h2>{t['project']}</h2><ul><li><a href="{REPO}">{t['code']}</a></li><li><a href="{REPO}/tree/main/research/results">{t['results']}</a></li><li><a href="{REPO}/issues">{t['issue']}</a></li></ul></section>
+<section><h2>{t['licence']}</h2><p>{t['nc']}</p><ul><li>{t['terms']}{"&nbsp;" if lang == "fr" else ""}: <a href="{LICENCE}{'deed.fr' if lang == 'fr' else ''}">CC BY-NC-SA 4.0</a></li><li>{t['software']}{"&nbsp;" if lang == "fr" else ""}: <a href="{CODE_LICENCE}">PolyForm Noncommercial 1.0.0</a></li></ul></section>
+<p class="copy">Copyright {max(2026, dt.date.today().year)} {AUTHOR}</p>
+</div></footer>
 </body>
 </html>
 """
 
 
-def citation(p: dict, url: str) -> str:
-    return f'{AUTHOR} ({p["published"].year}). {p["title"]}. FidusAchates research, working paper, version of {p["last"]:%-d %B %Y}.'
-
-
 def scholar(p: dict, url: str, desc: str) -> str:
     ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": p["title"], "description": desc,
-          "author": {"@type": "Person", "name": AUTHOR}, "datePublished": p["published"].isoformat(), "dateModified": p["last"].isoformat(), "inLanguage": "en",
-          "url": SITE + url, "license": LICENCE, "isAccessibleForFree": True, "creativeWorkStatus": "Working paper, not peer reviewed"}
+          "author": {"@type": "Person", "name": AUTHOR}, "datePublished": p["published"].isoformat(), "dateModified": p["last"].isoformat(),
+          "inLanguage": p["lang"], "url": SITE + url, "license": LICENCE, "isAccessibleForFree": True}
     return (f'<meta name="citation_title" content="{html.escape(p["title"])}">\n<meta name="citation_author" content="{AUTHOR}">\n'
             f'<meta name="citation_publication_date" content="{p["published"]:%Y/%m/%d}">\n'
-            f'<meta name="citation_language" content="en">\n'
-            f'<script type="application/ld+json">{json.dumps(ld).replace("</", "<" + chr(92) + "/")}</script>\n')
+            f'<meta name="citation_language" content="{p["lang"]}">\n'
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>\n')
 
 
-def contents(toc: list[tuple[int, str, str]]) -> str:
-    rows = "".join(f'<li><a href="#{i}">{re.sub(r"</?a[^>]*>", "", t)}</a></li>' for lvl, i, t in toc if lvl == 2)
-    return f'<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol>{rows}</ol></nav>' if rows else ""
+def share_menu(title: str, url: str, t: dict) -> str:
+    """Plain links, so it works without the script; the script adds the system menu and the copy button."""
+    link, text = quote(SITE + url, safe=""), quote(title, safe="")
+    rows = ((f"mailto:?subject={text}&amp;body={link}", t["mail"]), (f"https://www.linkedin.com/sharing/share-offsite/?url={link}", "LinkedIn"),
+            (f"https://bsky.app/intent/compose?text={text}%20{link}", "Bluesky"), (f"https://x.com/intent/post?text={text}&amp;url={link}", "X"))
+    items = "".join(f'<li><a href="{h}" rel="noopener noreferrer">{n}</a></li>' for h, n in rows)
+    return (f'<details class="share"><summary>{t["share"]}</summary><ul>'
+            f'<li hidden><button type="button" data-copied="{t["copied"]}">{t["copy"]}</button></li>{items}</ul></details>')
 
 
-def figure_data(names: list[str], tables: dict, page: Page) -> str:
-    out = []
-    for n, name in enumerate(names, 1):
-        if name in tables:
-            out.append(f"<details><summary>Figure {n}: values drawn</summary>{page.table(tables[name])}</details>")
-    return ('<h2 id="figure-data">Figure data</h2><p>Every value drawn, as a table.</p>' + "".join(out)) if out else ""
+def contents(toc: list[tuple[int, str, str]], t: dict) -> str:
+    rows = "".join(f'<li><a href="#{i}">{re.sub(r"</?a[^>]*>", "", name)}</a></li>' for lvl, i, name in toc if lvl == 2)
+    return f'<nav class="toc" aria-label="{t["contents"]}"><h2>{t["contents"]}</h2><ul>{rows}</ul></nav>' if rows else ""
 
 
 def publication(src: str, url: str, pages: dict, tables: dict) -> str:
-    """One A4 sheet with the essentials, then the whole study."""
-    p, page = parse(src), Page(src, url, pages)
-    s = p["summary"]
-    need = ("kpi", "Question", "Method", "Results", "What it means", "Limits")
-    if not p["date"] or any(not s.get(k) for k in need):
-        raise BuildError(f"{src}: needs a date and a one-page summary with {', '.join(need[1:])}")
-    rows = [[c.strip() for c in r.strip("|").split("|")] for r in s["kpi"].split("\n")]
-    kpi = "".join(f"<div><dt>{page.inline(b)}</dt><dd>{page.inline(a)}</dd></div>" for a, b in zip(rows[0], rows[2], strict=True))
-    parts = {k: page.blocks(s[k]) for k in need[1:]}
+    """One A4 page with the essentials, then the whole study."""
+    p, page, t = parse(src), Page(src, url, pages), TEXT[lang_of(url)]
+    q, m, r, c, li = (f"<section><h3>{k}</h3>{page.blocks(v)}</section>" for k, v in p["summary"].items())
     page.toc.clear()
-
-    def sec(name: str) -> str:
-        return f'<section><h2>{name}</h2>{parts[name]}</section>'
-
-    if p["published"] != p["date"]:
-        dated = f"Study of {p['date']:%-d %B %Y}, written up on {p['last']:%-d %B %Y}"
-    elif p["last"] != p["date"]:
-        dated = f"Revised on {p['last']:%-d %B %Y}"
-    else:
-        dated = "First version"
-    kind = "Research report" if src == REPORT else "Article"
-    sheet = f"""<article class="sheet" aria-label="{SUMMARY}">
-<p class="kicker"><span>{kind} · {SUMMARY}</span><time datetime="{p['date']}">{p['date']:%-d %B %Y}</time></p>
-<h1>{page.inline(p['title'])}</h1>
-<p class="status">{AUTHOR} · Working paper, not peer reviewed · {dated}</p>
-<dl class="kpi">{kpi}</dl>
-<div class="pair">{sec('Question')}{sec('Method')}</div>
-{sec('Results').replace('<section>', '<section class="results">', 1)}
-<div class="pair">{sec('What it means')}{sec('Limits')}</div>
-<p class="cite">{html.escape(SITE + url)}</p>
-</article>
-<p class="more"><a href="#full">Read the full study</a></p>"""
+    title = page.inline(p["title"])
+    sheet = f"""<article class="sheet">
+<h1>{title}</h1>
+<div class="by"><p>{AUTHOR}. {page.inline(p['by'])}</p>{share_menu(p['title'], url, t)}</div>
+<h2>{t['summary'][0]}</h2>
+<div class="pair">{q}{m}</div>
+{r}
+<div class="pair">{c}{li}</div>
+</article>"""
     body = page.blocks(p["body"])
-    data = figure_data(page.figures, tables, page)
-    if data:
-        page.toc.append((2, "figure-data", "Figure data"))
-    page.toc.append((2, "cite", "How to cite"))
-    links = f'<p class="by">{page.inline(p["by"])}</p>' if p["by"] else ""
-    cite = (f'<h2 id="cite">How to cite</h2><p>{html.escape(citation(p, url))} <a href="{SITE}{url}">{SITE}{url}</a></p>'
-            f'<p>This address is not a persistent identifier. Cite the date, and the <a href="{REPO}/commits/main/{src}">version history</a> of the text if it matters.</p>')
-    main = f'{sheet}\n<div class="full" id="full">\n<p class="kicker">Full study</p>{links}{contents(page.toc)}<div class="prose">{body}{data}{cite}</div></div>'
-    desc = plain(s["Question"])
-    return shell(url, p["title"], desc, main, scholar(p, url, desc), "pub")
+    shown = [(n, name) for n, name in enumerate(page.figures, 1) if name in tables]
+    data = f'<h2 id="figure-data">{t["data"]}</h2>' + "".join(
+        f'<details><summary>{t["values"].format(n)}</summary>{page.table(tables[name])}</details>' for n, name in shown) if shown else ""
+    page.toc += ([(2, "figure-data", t["data"])] if data else []) + [(2, "cite", t["cite"])]
+    cite = (f'<h2 id="cite">{t["cite"]}</h2><p>{AUTHOR} ({p["published"].year}). {title}. FidusAchates, {day(p["last"], p["lang"])}. '
+            f'<a href="{SITE}{url}">{SITE}{url}</a></p><p><a href="{REPO}/commits/main/{src}">{t["history"]}</a></p>')
+    main = f'{sheet}\n<div class="full" id="full"><h2 class="start">{t["full"]}</h2>{contents(page.toc, t)}{body}{data}{cite}</div>'
+    desc = plain(p["summary"]["Question"])
+    return shell(url, p["title"], desc, main, scholar(p, url, desc))
 
 
 def document(src: str, url: str, pages: dict) -> str:
     text = (ROOT / src).read_text(encoding="utf-8")
     page = Page(src, url, pages)
-    title = plain(re.match(r"# (.+)", text)[1])
-    body = page.blocks(text)
-    toc = contents(page.toc) if sum(t[0] == 2 for t in page.toc) > 3 else ""
-    source = f'<p class="by"><a href="{REPO}/blob/main/{src}">Source file</a></p>'
-    extra = ""
-    if url == "data/":
-        rows = "".join(f'<li><a href="../{u}">{plain((ROOT / s).read_text(encoding="utf-8").split(chr(10))[0][2:])}</a>'
-                       f' <span class="date">{u.split("/")[1][:10]}</span></li>' for s, u in pages.items() if u.startswith("results/"))
-        extra = f'<h2 id="results-by-study">Results by study</h2><p>Conditions, commands, limits and files.</p><ul>{rows}</ul>'
-    head, sep, rest = body.partition("</h1>")
-    return shell(url, title, f"{title}. FidusAchates research.", f'<div class="full doc"><div class="prose">{head}{sep}{source}{toc}{rest}{extra}</div></div>')
+    title, lead = plain(re.match(r"# (.+)", text)[1]), plain(text.split("\n\n")[1])
+    return shell(url, title, lead, f'<div class="full">{page.blocks(text)}</div>')
 
 
-def home(pages: dict) -> str:
-    page = Page("research/README.md", "", pages)
-    pubs = sorted(((parse(s), u) for s, u in pages.items() if u.startswith("articles/")), key=lambda x: (x[0]["date"], x[1]), reverse=True)
-    rep = parse(REPORT)
-    kpis = [[c.strip() for c in r.strip("|").split("|")] for r in rep["summary"]["kpi"].split("\n")]
-    kpi = "".join(f"<div><dt>{page.inline(b)}</dt><dd>{page.inline(a)}</dd></div>" for a, b in zip(kpis[0], kpis[2], strict=True))
-    cards = "".join(f'<li><time datetime="{p["date"]}">{p["date"]:%-d %b %Y}</time><div><h3><a href="{u}">{page.inline(p["title"])}</a></h3>'
-                    f'<p>{page.inline(p["summary"]["Question"])}</p></div></li>' for p, u in pubs)
-    main = f"""<div class="full home">
-<h1>Can a computer tell, on its own, that its user has changed?</h1>
-<p class="lead">FidusAchates studies continuous authentication from typing and pointer movements, on one computer, without recording content and without a network. These pages publish what was measured, including what did not work.</p>
-<section class="feature"><p class="kicker"><span>Research report</span><time datetime="{rep['date']}">{rep['date']:%-d %B %Y}</time></p>
-<h2><a href="report/">{page.inline(rep['title'])}</a></h2>
-<dl class="kpi">{kpi}</dl>
-<p>{page.inline(rep['summary']['What it means'])}</p></section>
-<h2 id="articles">Articles</h2>
-<p>Each one opens with a single A4 page holding the essentials, followed by the full study. Dates are those of the studies; the <a href="timeline/">timeline</a> lists the studies in order.</p>
-<ol class="list">{cards}</ol>
-<h2 id="principles">How this research is done</h2>
-<ul>
-<li><strong>Error rates come from public corpora</strong> that anyone can download. Results from the single-participant pilot are case-study observations and are labelled as such. <a href="method/">Evaluation protocol</a></li>
-<li><strong>Every figure is redrawn from committed data</strong>, with seeds and commands. <a href="data/">Data dictionary and results</a></li>
-<li><strong>Negative results and limits are published</strong>, and so are the practices not yet in place. <a href="open-science/">Open science plan</a></li>
-</ul></div>"""
-    return shell("", "FidusAchates research", "Working papers on local, content-free continuous authentication from typing and pointer dynamics.", main)
+def home(url: str, pages: dict) -> str:
+    lang = lang_of(url)
+    t = TEXT[lang]
+    page = Page("research/README.md", url, pages)
+    mine = {u.removeprefix(url): parse(s) for s, u in pages.items() if lang_of(u) == lang and not u.endswith("how/")}
+    order = sorted((u for u in mine if u != "report/"), key=lambda u: (mine[u]["date"], u), reverse=True)
+
+    def entry(u: str) -> str:
+        p = mine[u]
+        return (f'<li><h3><a href="{u}">{page.inline(p["title"])}</a></h3><p class="by"><time datetime="{p["date"]}">{day(p["date"], lang)}</time></p>'
+                f'<p>{page.inline(p["summary"]["Question"].strip())}</p></li>')
+
+    main = f"""<div class="full">
+<h1>{t['title']}</h1>
+<p class="name">{page.inline(t['name'])}</p>
+<p class="lead">{t['lead']}</p>
+<h2 id="report">{t['report']}</h2>
+<ul class="list">{entry('report/')}</ul>
+<h2 id="articles">{t['articles']}</h2>
+<p>{t['order']}</p>
+<ul class="list">{"".join(entry(u) for u in order)}</ul>
+</div>"""
+    return shell(url, t["brand"], t["lead"], main)
 
 
-ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#081F5C"/>'
-        '<path d="M8 23V13M13 23V9M18 23V15M23 23V7" stroke="#BAD6EB" stroke-width="2.6" stroke-linecap="round"/></svg>\n')
+ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#081F5C"/>'
+        '<path d="M11 25V7h12M11 16h9" stroke="#fff" stroke-width="3.4" fill="none"/></svg>\n')
 
 
 def build(out: Path) -> dict[str, str]:
     pages = sources()
-    tables = json.loads((ROOT / "research/figures/data.json").read_text(encoding="utf-8"))
-    files = {"index.html": home(pages)}
+    data = {"en": "data.json", "fr": "fr/data.json"}
+    tables = {k: json.loads((ROOT / "research/figures" / v).read_text(encoding="utf-8")) for k, v in data.items()}
+    files = {"index.html": home("", pages), "fr/index.html": home("fr/", pages)}
     for src, url in pages.items():
-        full = url.startswith(("articles/", "report/"))
-        files[url + "index.html"] = publication(src, url, pages, tables) if full else document(src, url, pages)
+        files[url + "index.html"] = document(src, url, pages) if url.endswith("how/") else publication(src, url, pages, tables[lang_of(url)])
     files["style.css"] = (ROOT / "site/style.css").read_text(encoding="utf-8") + figures.STYLE
+    files["share.js"] = (ROOT / "site/share.js").read_text(encoding="utf-8")
     files["icon.svg"] = ICON
-    files["404.html"] = shell("", "Page not found", "Page not found.",
-                              f'<div class="full"><h1>Page not found</h1><p><a href="{SITE}">All publications</a></p></div>').replace(
-                                  'href="./', f'href="{SITE}').replace('href="style.css"', f'href="{SITE}style.css"')
-    urls = "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in ["", *pages.values()])
+    lost = "".join(f'<h1 lang="{k}">{TEXT[k]["missing"]}</h1><p lang="{k}"><a href="{SITE}{r}">{TEXT[k]["all"]}</a></p>' for k, r in (("en", ""), ("fr", "fr/")))
+    page = shell("", "Page not found", "Page not found.", f'<div class="full">{lost}</div>', twin=False)
+    files["404.html"] = re.sub(r'href="(?!https?:|#|mailto:)(?:\./)?', f'href="{SITE}', page)
+    urls = "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in ["", "fr/", *pages.values()])
     files["sitemap.xml"] = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
     files["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n"
     files[".nojekyll"] = ""

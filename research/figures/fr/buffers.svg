@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" class="lf" role="img"><style>
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="372" class="bg"/><line x1="48" y1="233.5" x2="740" y2="233.5" class="grid"/>
+<text x="40" y="237.5" text-anchor="end">20 %</text>
+<line x1="48" y1="167" x2="740" y2="167" class="grid"/>
+<text x="40" y="171" text-anchor="end">40 %</text>
+<line x1="48" y1="100.5" x2="740" y2="100.5" class="grid"/>
+<text x="40" y="104.5" text-anchor="end">60 %</text>
+<line x1="48" y1="34" x2="740" y2="34" class="grid"/>
+<text x="40" y="38" text-anchor="end">80 %</text>
+<line x1="48" y1="300" x2="740" y2="300" class="floor"/>
+<line x1="66" y1="300" x2="66" y2="293" class="floor"/>
+<text x="66" y="318" text-anchor="middle">0</text>
+<line x1="182.85" y1="300" x2="182.85" y2="293" class="floor"/>
+<text x="182.85" y="318" text-anchor="middle">50 ms</text>
+<line x1="299.69" y1="300" x2="299.69" y2="293" class="floor"/>
+<text x="299.69" y="318" text-anchor="middle">200 ms</text>
+<line x1="435.5" y1="300" x2="435.5" y2="293" class="floor"/>
+<text x="435.5" y="318" text-anchor="middle">0,5 s</text>
+<line x1="588.56" y1="300" x2="588.56" y2="293" class="floor"/>
+<text x="588.56" y="318" text-anchor="middle">1 s</text>
+<line x1="706" y1="300" x2="706" y2="293" class="floor"/>
+<text x="706" y="318" text-anchor="middle">1,5 s</text>
+<line x1="66" y1="300" x2="66" y2="51.59" class="floor"/>
+<line x1="123.72" y1="300" x2="123.72" y2="50.29" class="floor"/>
+<line x1="148.95" y1="300" x2="148.95" y2="55.51" class="floor"/>
+<line x1="186.42" y1="300" x2="186.42" y2="72.47" class="floor"/>
+<line x1="248.6" y1="300" x2="248.6" y2="127.23" class="floor"/>
+<line x1="155.29" y1="300" x2="155.29" y2="219.8" class="floor"/>
+<line x1="323.75" y1="300" x2="323.75" y2="254.35" class="floor"/>
+<line x1="543.59" y1="300" x2="543.59" y2="271.31" class="floor"/>
+<line x1="292.03" y1="300" x2="292.03" y2="252.42" class="floor"/>
+<line x1="685.86" y1="300" x2="685.86" y2="295.44" class="floor"/>
+<circle cx="66" cy="51.59" r="5" class="f-bg s-data" stroke-width="2"/>
+<rect x="55" y="40.59" width="22" height="22" class="hit"><title>sans défense: retard moyen 0 ms, 74,7 % identifiés</title></rect>
+<text x="66" y="38.59" class="n halo">sans défense, 75 %</text>
+<circle cx="123.72" cy="50.29" r="5" class="f-bg s-data" stroke-width="2"/>
+<rect x="112.72" y="39.29" width="22" height="22" class="hit"><title>kloak 25 ms: retard moyen 12 ms, 75,1 % identifiés</title></rect>
+<circle cx="148.95" cy="55.51" r="5" class="f-bg s-data" stroke-width="2"/>
+<rect x="137.95" y="44.51" width="22" height="22" class="hit"><title>kloak 50 ms: retard moyen 25 ms, 73,5 % identifiés</title></rect>
+<circle cx="186.42" cy="72.47" r="5" class="f-bg s-data" stroke-width="2"/>
+<rect x="175.42" y="61.47" width="22" height="22" class="hit"><title>kloak 100 ms: retard moyen 53 ms, 68,4 % identifiés</title></rect>
+<text x="188.42" y="60.47" class="n halo">kloak 100 ms, 68 %</text>
+<circle cx="248.6" cy="127.23" r="5" class="f-bg s-data" stroke-width="2"/>
+<rect x="237.6" y="116.23" width="22" height="22" class="hit"><title>kloak 200 ms: retard moyen 122 ms, 52,0 % identifiés</title></rect>
+<text x="250.6" y="115.23" class="n halo">kloak 200 ms, 52 %</text>
+<circle cx="155.29" cy="219.8" r="5" class="f-ink" stroke-width="0"/>
+<rect x="144.29" y="208.8" width="22" height="22" class="hit"><title>horloge 150 ms: retard moyen 29 ms, 24,1 % identifiés</title></rect>
+<text x="157.29" y="207.8" class="n halo">horloge 150 ms, 24 %</text>
+<circle cx="323.75" cy="254.35" r="5" class="f-ink" stroke-width="0"/>
+<rect x="312.75" y="243.35" width="22" height="22" class="hit"><title>horloge 250 ms: retard moyen 243 ms, 13,7 % identifiés</title></rect>
+<text x="335.75" y="269.35" class="n halo">horloge 250 ms, 14 %</text>
+<circle cx="543.59" cy="271.31" r="5" class="f-ink" stroke-width="0"/>
+<rect x="532.59" y="260.31" width="22" height="22" class="hit"><title>horloge 400 ms: retard moyen 835 ms, 8,6 % identifiés</title></rect>
+<text x="545.59" y="259.31" class="n halo">horloge 400 ms, 9 %</text>
+<circle cx="292.03" cy="252.42" r="5" class="f-ink" stroke-width="0"/>
+<rect x="281.03" y="241.42" width="22" height="22" class="hit"><title>donneur médian: retard moyen 187 ms, 14,3 % identifiés</title></rect>
+<text x="294.03" y="240.42" class="n halo">donneur médian, 14 %</text>
+<circle cx="685.86" cy="295.44" r="5" class="f-ink" stroke-width="0"/>
+<rect x="674.86" y="284.44" width="22" height="22" class="hit"><title>donneur le plus lent: retard moyen 1407 ms, 1,4 % identifiés</title></rect>
+<text x="709.86" y="283.44" text-anchor="end" class="n halo">donneur le plus lent, 1 %</text>
+<circle cx="420" cy="20" r="5" class="f-bg s-data" stroke-width="2"/>
+<text x="432" y="24">délai aléatoire (kloak)</text>
+<circle cx="612" cy="20" r="5" class="f-ink" stroke-width="0"/>
+<text x="624" y="24">tampon</text>
+<text x="394" y="348" text-anchor="middle" class="cap">Retard moyen ajouté à chaque touche (échelle en racine carrée)</text></svg>

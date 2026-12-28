@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" class="lf" role="img"><style>
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="250" class="bg"/><rect x="12" y="40" width="128" height="78" rx="4" class="box"/>
+<text x="76" y="64" text-anchor="middle" class="v">Capture</text>
+<text x="76" y="86" text-anchor="middle" class="cap">événements evdev</text>
+<text x="76" y="103" text-anchor="middle" class="cap">ni root, ni réseau</text>
+<rect x="164" y="40" width="128" height="78" rx="4" class="box"/>
+<text x="228" y="64" text-anchor="middle" class="v">Réduction</text>
+<text x="228" y="86" text-anchor="middle" class="cap">durées, classes,</text>
+<text x="228" y="103" text-anchor="middle" class="cap">déplacements</text>
+<path d="M143 79 L160 79" class="line s-data"/>
+<path d="M155 74 L160 79 L155 84" class="line s-data"/>
+<rect x="316" y="40" width="128" height="78" rx="4" class="box"/>
+<text x="380" y="64" text-anchor="middle" class="v">Experts</text>
+<text x="380" y="86" text-anchor="middle" class="cap">log-vraisemblance</text>
+<text x="380" y="103" text-anchor="middle" class="cap">par signal, limitée</text>
+<path d="M295 79 L312 79" class="line s-data"/>
+<path d="M307 74 L312 79 L307 84" class="line s-data"/>
+<rect x="468" y="40" width="128" height="78" rx="4" class="box"/>
+<text x="532" y="64" text-anchor="middle" class="v">Fusion</text>
+<text x="532" y="86" text-anchor="middle" class="cap">somme des preuves</text>
+<text x="532" y="103" text-anchor="middle" class="cap">en décibans</text>
+<path d="M447 79 L464 79" class="line s-data"/>
+<path d="M459 74 L464 79 L459 84" class="line s-data"/>
+<rect x="620" y="40" width="128" height="78" rx="4" class="box"/>
+<text x="684" y="64" text-anchor="middle" class="v">CUSUM</text>
+<text x="684" y="86" text-anchor="middle" class="cap">S = max(0, S + E)</text>
+<text x="684" y="103" text-anchor="middle" class="cap">alarme à S = 35 dB</text>
+<path d="M599 79 L616 79" class="line s-data"/>
+<path d="M611 74 L616 79 L611 84" class="line s-data"/>
+<path d="M228 118 L228 168" class="line s-soft"/>
+<text x="228" y="188" text-anchor="middle" class="v">Supprimé ici</text>
+<text x="228" y="207" text-anchor="middle" class="cap">codes, texte,</text>
+<text x="228" y="224" text-anchor="middle" class="cap">saisie secrète</text>
+<path d="M380 118 L380 168" class="line s-ink"/>
+<text x="380" y="188" text-anchor="middle" class="v">Attribution</text>
+<text x="380" y="207" text-anchor="middle" class="cap">humain ou machine ?</text>
+<text x="380" y="224" text-anchor="middle" class="cap">sans apprentissage</text>
+<path d="M684 118 L684 168" class="line s-ink"/>
+<text x="684" y="188" text-anchor="middle" class="v">Identité</text>
+<text x="684" y="207" text-anchor="middle" class="cap">même personne ?</text>
+<text x="684" y="224" text-anchor="middle" class="cap">alarme, puis question</text></svg>
