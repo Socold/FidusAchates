@@ -26,11 +26,11 @@ Typing and pointer movements are biometric data. The pilot recordings stay on on
 
 ## Use of AI
 
-AI is used for the French translation and for proofreading the articles. Since 2026, AI has also assisted with writing and reviewing the code.
+AI is used for the English translation and for proofreading the articles. Since 2026, AI has also assisted with writing and reviewing the code.
 
 ## Dates and corrections
 
-Each article carries the date of its study. When the text was written or revised later, the article says so. To report an error, open an [issue](https://github.com/Socold/FidusAchates/issues). A correction that changes a result is stated in the article.
+Each article carries the month of its study. The exact day is in the [source files](https://github.com/Socold/FidusAchates/tree/main/research/articles). When the text was written or revised later, the article says so. To report an error, open an [issue](https://github.com/Socold/FidusAchates/issues). A correction that changes a result is stated in the article.
 
 ## Licence
 

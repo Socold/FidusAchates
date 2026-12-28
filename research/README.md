@@ -58,4 +58,4 @@ The figures and the site need the Python standard library only.
 
 See [CITATION.cff](../CITATION.cff). Texts, figures and results are under CC BY-NC-SA 4.0, code under PolyForm Noncommercial 1.0.0 ([LICENSE.md](LICENSE.md)).
 
-Each article has a French version, `<name>.fr.md`. AI is used for the French translation and for proofreading the articles. Since 2026, AI has also assisted with writing and reviewing the code.
+Each article has a French version, `<name>.fr.md`. AI is used for the English translation and for proofreading the articles. Since 2026, AI has also assisted with writing and reviewing the code.
