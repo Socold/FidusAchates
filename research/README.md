@@ -9,7 +9,7 @@ Start with the **[research report](report/README.md)**, which brings the results
 Two rules apply throughout:
 
 - **A claim is a measurement or it is a note.** Every figure links to a results folder with the corpus, the seed and the script that produced it. The protocol is [EVALUATION-PROTOCOL.md](EVALUATION-PROTOCOL.md); the input format the lab replays is [TRACE-FORMAT.md](TRACE-FORMAT.md).
-- **Statistical claims come from public corpora.** Error rates use the CMU keystroke benchmark and the Balabit mouse corpus, so they can be checked by anyone. Results from the single-participant pilot (n = 1) are case-study observations, labelled as such, and support no claim about other people.
+- **Statistical claims come from public corpora.** Error rates use published corpora (CMU, Aalto and neuroQWERTY for typing, Balabit and SapiMouse for the mouse, Tappy for daily use), so they can be checked by anyone. Results from the single-participant pilot (n = 1) are case-study observations, labelled as such, and support no claim about other people.
 
 ## Articles
 
@@ -27,6 +27,8 @@ Two rules apply throughout:
 | 2026-11-14 | [Why a guest on the same mouse was never reported](articles/2026-11-14-mouse-vouching.md) | Why did a consenting guest never raise an alarm? | Without a population, any hand on the same mouse resembles the owner; capping that evidence helps here and hurts on Balabit. |
 | 2026-12-28 | [Causes and reduction of false alarms](articles/2026-12-28-false-alarms.md) | What raised the false alarms? | 8.0 to 0.6 per 8 hours in the pilot, with fewer impostors caught. |
 | 2026-12-28 | [Do opening and reading habits identify a person?](articles/2026-12-28-habits.md) | Do habits identify a person? | Mostly not: opening routine not proven, reading signals weak. |
+| 2026-12-28 | [Authentication without content, and from one device to another](articles/2026-12-28-transfer.md) | What does recognition lose without the keys, and does a model travel? | Little without the keys (EER 0.039 against 0.025). A mouse model does not travel. |
+| 2026-12-28 | [What the use of a computer reveals about a person](articles/2026-12-28-exposure.md) | What does timing alone say about someone? | Identity, number of users and habits, yes; traits, partly; Parkinson's disease, hardly. |
 
 The input-path study that several of these draw on is [docs/09-STUDY-INPUT-PATH.md](../docs/09-STUDY-INPUT-PATH.md).
 

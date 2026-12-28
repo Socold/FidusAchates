@@ -4,7 +4,7 @@ FidusAchates est un projet de recherche indépendant. Cette page explique d'où 
 
 ## Données
 
-Les taux d'erreur sont mesurés sur deux corpus publics : CMU pour la frappe (51 personnes) et Balabit pour le pointeur (10 personnes). Chacun peut les télécharger et refaire le même calcul. Ils ne sont pas copiés ici.
+Les taux d'erreur sont mesurés sur des corpus publics. Les premières études utilisent CMU pour la frappe (51 personnes) et Balabit pour le pointeur (10 personnes). Depuis décembre 2026, Aalto, neuroQWERTY et Tappy s'y ajoutent pour la frappe, et SapiMouse pour le pointeur. Chacun peut les télécharger et refaire le même calcul. Ils ne sont pas copiés ici.
 
 Un pilote à un seul participant sert à mesurer l'usage quotidien, comme le nombre de fausses alarmes. Il décrit un cas et ne s'applique pas à d'autres personnes. Chaque article indique les données qu'il utilise.
 
@@ -18,7 +18,7 @@ Les résultats qui ne fonctionnent pas sont publiés avec les autres.
 
 Le code et les résultats se trouvent dans le [dépôt public](https://github.com/Socold/FidusAchates). Chaque [dossier de résultats](results) donne la commande, les graines aléatoires et les limites de l'étude. Les figures sont tracées à partir de ces fichiers, et un test automatique vérifie qu'elles y correspondent. Le [dictionnaire des données](DATA-DICTIONARY.md) (en anglais) explique les champs.
 
-Les articles n'ont pas été relus par des pairs, et les études n'ont pas été préenregistrées.
+Les articles n'ont pas été relus par des pairs, et les études n'ont pas été préenregistrées. Pour les deux études sur le transfert et sur ce que révèle un ordinateur, le plan d'analyse a été déposé dans le dépôt avant le premier résultat.
 
 ## Données personnelles
 

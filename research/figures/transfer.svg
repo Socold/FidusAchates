@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 362" class="lf" role="img" aria-label="Equal error rate when impostors or reference people come from other hardware"><style>
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="362" class="bg"/><line x1="300" y1="12" x2="300" y2="312" class="grid"/>
+<text x="300" y="330" text-anchor="middle">0.0</text>
+<line x1="403" y1="12" x2="403" y2="312" class="grid"/>
+<text x="403" y="330" text-anchor="middle">0.1</text>
+<line x1="506" y1="12" x2="506" y2="312" class="grid"/>
+<text x="506" y="330" text-anchor="middle">0.2</text>
+<line x1="609" y1="12" x2="609" y2="312" class="grid"/>
+<text x="609" y="330" text-anchor="middle">0.3</text>
+<line x1="712" y1="12" x2="712" y2="312" class="grid"/>
+<text x="712" y="330" text-anchor="middle">0.4</text>
+<text x="12" y="24" class="cap">Keyboard: laptop or full size (Aalto)</text>
+<text x="288" y="52" text-anchor="end" class="n">Impostors, same hardware</text>
+<path d="M335.95 48 L345.11 48" class="line s-soft"/>
+<line x1="335.95" y1="43" x2="335.95" y2="53" class="s-soft" stroke-width="2"/>
+<line x1="345.11" y1="43" x2="345.11" y2="53" class="s-soft" stroke-width="2"/>
+<circle cx="340.38" cy="48" r="5" class="f-ink" stroke-width="0"/>
+<rect x="329.38" y="37" width="22" height="22" class="hit"><title>Impostors, same hardware: 0.039, 95% CI 0.035 to 0.044</title></rect>
+<text x="354.11" y="52" class="v halo">0.039</text>
+<text x="288" y="82" text-anchor="end" class="n">Impostors, other hardware</text>
+<path d="M335.02 78 L343.57 78" class="line s-soft"/>
+<line x1="335.02" y1="73" x2="335.02" y2="83" class="s-soft" stroke-width="2"/>
+<line x1="343.57" y1="73" x2="343.57" y2="83" class="s-soft" stroke-width="2"/>
+<circle cx="340.17" cy="78" r="5" class="f-ink" stroke-width="0"/>
+<rect x="329.17" y="67" width="22" height="22" class="hit"><title>Impostors, other hardware: 0.039, 95% CI 0.034 to 0.042</title></rect>
+<text x="352.57" y="82" class="v halo">0.039</text>
+<text x="288" y="112" text-anchor="end" class="n">Reference, same hardware</text>
+<path d="M336.05 108 L348.1 108" class="line s-soft"/>
+<line x1="336.05" y1="103" x2="336.05" y2="113" class="s-soft" stroke-width="2"/>
+<line x1="348.1" y1="103" x2="348.1" y2="113" class="s-soft" stroke-width="2"/>
+<circle cx="341.2" cy="108" r="5" class="f-ink" stroke-width="0"/>
+<rect x="330.2" y="97" width="22" height="22" class="hit"><title>Reference, same hardware: 0.040, 95% CI 0.035 to 0.047</title></rect>
+<text x="357.1" y="112" class="v halo">0.040</text>
+<text x="288" y="142" text-anchor="end" class="n">Reference, other hardware</text>
+<path d="M336.05 138 L347.48 138" class="line s-soft"/>
+<line x1="336.05" y1="133" x2="336.05" y2="143" class="s-soft" stroke-width="2"/>
+<line x1="347.48" y1="133" x2="347.48" y2="143" class="s-soft" stroke-width="2"/>
+<circle cx="341.2" cy="138" r="5" class="f-ink" stroke-width="0"/>
+<rect x="330.2" y="127" width="22" height="22" class="hit"><title>Reference, other hardware: 0.040, 95% CI 0.035 to 0.046</title></rect>
+<text x="356.48" y="142" class="v halo">0.040</text>
+<text x="12" y="174" class="cap">Pointer: SapiMouse or Balabit</text>
+<text x="288" y="202" text-anchor="end" class="n">Impostors, same hardware</text>
+<path d="M441.62 198 L557.19 198" class="line s-soft"/>
+<line x1="441.62" y1="193" x2="441.62" y2="203" class="s-soft" stroke-width="2"/>
+<line x1="557.19" y1="193" x2="557.19" y2="203" class="s-soft" stroke-width="2"/>
+<circle cx="506" cy="198" r="5" class="f-ink" stroke-width="0"/>
+<rect x="495" y="187" width="22" height="22" class="hit"><title>Impostors, same hardware: 0.200, 95% CI 0.138 to 0.250</title></rect>
+<text x="566.19" y="202" class="v halo">0.200</text>
+<text x="288" y="232" text-anchor="end" class="n">Impostors, other hardware</text>
+<path d="M300 228 L303.09 228" class="line s-soft"/>
+<line x1="300" y1="223" x2="300" y2="233" class="s-soft" stroke-width="2"/>
+<line x1="303.09" y1="223" x2="303.09" y2="233" class="s-soft" stroke-width="2"/>
+<circle cx="301.44" cy="228" r="5" class="f-ink" stroke-width="0"/>
+<rect x="290.44" y="217" width="22" height="22" class="hit"><title>Impostors, other hardware: 0.001, 95% CI 0.000 to 0.003</title></rect>
+<text x="312.09" y="232" class="v halo">0.001</text>
+<text x="288" y="262" text-anchor="end" class="n">Reference, same hardware</text>
+<path d="M415.57 258 L511.77 258" class="line s-soft"/>
+<line x1="415.57" y1="253" x2="415.57" y2="263" class="s-soft" stroke-width="2"/>
+<line x1="511.77" y1="253" x2="511.77" y2="263" class="s-soft" stroke-width="2"/>
+<circle cx="467.38" cy="258" r="5" class="f-ink" stroke-width="0"/>
+<rect x="456.38" y="247" width="22" height="22" class="hit"><title>Reference, same hardware: 0.163, 95% CI 0.112 to 0.206</title></rect>
+<text x="520.77" y="262" class="v halo">0.163</text>
+<text x="288" y="292" text-anchor="end" class="n">Reference, other hardware</text>
+<path d="M545.24 288 L659.57 288" class="line s-soft"/>
+<line x1="545.24" y1="283" x2="545.24" y2="293" class="s-soft" stroke-width="2"/>
+<line x1="659.57" y1="283" x2="659.57" y2="293" class="s-soft" stroke-width="2"/>
+<circle cx="598.7" cy="288" r="5" class="f-ink" stroke-width="0"/>
+<rect x="587.7" y="277" width="22" height="22" class="hit"><title>Reference, other hardware: 0.290, 95% CI 0.238 to 0.349</title></rect>
+<text x="668.57" y="292" class="v halo">0.290</text>
+<text x="506" y="352" text-anchor="middle" class="cap">Equal error rate (0.5 is chance)</text></svg>

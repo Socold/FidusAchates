@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 422" class="lf" role="img"><style>
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="422" class="bg"/><line x1="300" y1="12" x2="300" y2="372" class="grid"/>
+<text x="300" y="390" text-anchor="middle">0,0</text>
+<line x1="506" y1="12" x2="506" y2="372" class="grid"/>
+<text x="506" y="390" text-anchor="middle">0,1</text>
+<line x1="712" y1="12" x2="712" y2="372" class="grid"/>
+<text x="712" y="390" text-anchor="middle">0,2</text>
+<text x="12" y="24" class="cap">Aalto, 1000 personnes, même séance</text>
+<text x="288" y="52" text-anchor="end" class="n">Touches, main et durées</text>
+<path d="M344.5 48 L358.3 48" class="line s-soft"/>
+<line x1="344.5" y1="43" x2="344.5" y2="53" class="s-soft" stroke-width="2"/>
+<line x1="358.3" y1="43" x2="358.3" y2="53" class="s-soft" stroke-width="2"/>
+<circle cx="351.29" cy="48" r="5" class="f-ink" stroke-width="0"/>
+<rect x="340.29" y="37" width="22" height="22" class="hit"><title>Touches, main et durées: 0,025, IC à 95 % 0,022 à 0,028</title></rect>
+<text x="367.3" y="52" class="v halo">0,025</text>
+<text x="288" y="82" text-anchor="end" class="n">Touches et durées</text>
+<path d="M429.78 78 L456.77 78" class="line s-soft"/>
+<line x1="429.78" y1="73" x2="429.78" y2="83" class="s-soft" stroke-width="2"/>
+<line x1="456.77" y1="73" x2="456.77" y2="83" class="s-soft" stroke-width="2"/>
+<circle cx="444.41" cy="78" r="5" class="f-ink" stroke-width="0"/>
+<rect x="433.41" y="67" width="22" height="22" class="hit"><title>Touches et durées: 0,070, IC à 95 % 0,063 à 0,076</title></rect>
+<text x="465.77" y="82" class="v halo">0,070</text>
+<text x="288" y="112" text-anchor="end" class="n">Types de touches et durées</text>
+<path d="M396.82 108 L420.1 108" class="line s-soft"/>
+<line x1="396.82" y1="103" x2="396.82" y2="113" class="s-soft" stroke-width="2"/>
+<line x1="420.1" y1="103" x2="420.1" y2="113" class="s-soft" stroke-width="2"/>
+<circle cx="409.39" cy="108" r="5" class="f-ink" stroke-width="0"/>
+<rect x="398.39" y="97" width="22" height="22" class="hit"><title>Types de touches et durées: 0,053, IC à 95 % 0,047 à 0,058</title></rect>
+<text x="429.1" y="112" class="v halo">0,053</text>
+<text x="288" y="142" text-anchor="end" class="n">Main et durées</text>
+<path d="M370.25 138 L388.58 138" class="line s-soft"/>
+<line x1="370.25" y1="133" x2="370.25" y2="143" class="s-soft" stroke-width="2"/>
+<line x1="388.58" y1="133" x2="388.58" y2="143" class="s-soft" stroke-width="2"/>
+<circle cx="380.34" cy="138" r="5" class="f-ink" stroke-width="0"/>
+<rect x="369.34" y="127" width="22" height="22" class="hit"><title>Main et durées: 0,039, IC à 95 % 0,034 à 0,043</title></rect>
+<text x="397.58" y="142" class="v halo">0,039</text>
+<text x="288" y="172" text-anchor="end" class="n">Durées seules</text>
+<path d="M396.82 168 L421.54 168" class="line s-soft"/>
+<line x1="396.82" y1="163" x2="396.82" y2="173" class="s-soft" stroke-width="2"/>
+<line x1="421.54" y1="163" x2="421.54" y2="173" class="s-soft" stroke-width="2"/>
+<circle cx="408.77" cy="168" r="5" class="f-ink" stroke-width="0"/>
+<rect x="397.77" y="157" width="22" height="22" class="hit"><title>Durées seules: 0,053, IC à 95 % 0,047 à 0,059</title></rect>
+<text x="430.54" y="172" class="v halo">0,053</text>
+<text x="12" y="204" class="cap">neuroQWERTY, 31 personnes, un autre jour, même portable</text>
+<text x="288" y="232" text-anchor="end" class="n">Touches, main et durées</text>
+<path d="M353.15 228 L474.89 228" class="line s-soft"/>
+<line x1="353.15" y1="223" x2="353.15" y2="233" class="s-soft" stroke-width="2"/>
+<line x1="474.89" y1="223" x2="474.89" y2="233" class="s-soft" stroke-width="2"/>
+<circle cx="424.01" cy="228" r="5" class="f-ink" stroke-width="0"/>
+<rect x="413.01" y="217" width="22" height="22" class="hit"><title>Touches, main et durées: 0,060, IC à 95 % 0,026 à 0,085</title></rect>
+<text x="483.89" y="232" class="v halo">0,060</text>
+<text x="288" y="262" text-anchor="end" class="n">Touches et durées</text>
+<path d="M309.89 258 L549.26 258" class="line s-soft"/>
+<line x1="309.89" y1="253" x2="309.89" y2="263" class="s-soft" stroke-width="2"/>
+<line x1="549.26" y1="253" x2="549.26" y2="263" class="s-soft" stroke-width="2"/>
+<circle cx="432.87" cy="258" r="5" class="f-ink" stroke-width="0"/>
+<rect x="421.87" y="247" width="22" height="22" class="hit"><title>Touches et durées: 0,065, IC à 95 % 0,005 à 0,121</title></rect>
+<text x="558.26" y="262" class="v halo">0,065</text>
+<text x="288" y="292" text-anchor="end" class="n">Types de touches et durées</text>
+<path d="M375.4 288 L543.7 288" class="line s-soft"/>
+<line x1="375.4" y1="283" x2="375.4" y2="293" class="s-soft" stroke-width="2"/>
+<line x1="543.7" y1="283" x2="543.7" y2="293" class="s-soft" stroke-width="2"/>
+<circle cx="434.11" cy="288" r="5" class="f-ink" stroke-width="0"/>
+<rect x="423.11" y="277" width="22" height="22" class="hit"><title>Types de touches et durées: 0,065, IC à 95 % 0,037 à 0,118</title></rect>
+<text x="552.7" y="292" class="v halo">0,065</text>
+<text x="288" y="322" text-anchor="end" class="n">Main et durées</text>
+<path d="M369.83 318 L539.17 318" class="line s-soft"/>
+<line x1="369.83" y1="313" x2="369.83" y2="323" class="s-soft" stroke-width="2"/>
+<line x1="539.17" y1="313" x2="539.17" y2="323" class="s-soft" stroke-width="2"/>
+<circle cx="441.73" cy="318" r="5" class="f-ink" stroke-width="0"/>
+<rect x="430.73" y="307" width="22" height="22" class="hit"><title>Main et durées: 0,069, IC à 95 % 0,034 à 0,116</title></rect>
+<text x="548.17" y="322" class="v halo">0,069</text>
+<text x="288" y="352" text-anchor="end" class="n">Durées seules</text>
+<path d="M366.54 348 L585.72 348" class="line s-soft"/>
+<line x1="366.54" y1="343" x2="366.54" y2="353" class="s-soft" stroke-width="2"/>
+<line x1="585.72" y1="343" x2="585.72" y2="353" class="s-soft" stroke-width="2"/>
+<circle cx="499.41" cy="348" r="5" class="f-ink" stroke-width="0"/>
+<rect x="488.41" y="337" width="22" height="22" class="hit"><title>Durées seules: 0,097, IC à 95 % 0,032 à 0,139</title></rect>
+<text x="594.72" y="352" class="v halo">0,097</text>
+<text x="506" y="412" text-anchor="middle" class="cap">Taux d'erreur égal (0,5 : hasard)</text></svg>
