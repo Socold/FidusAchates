@@ -12,6 +12,7 @@ exist, and on a publication without its French version.
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import hashlib
 import html
@@ -220,7 +221,7 @@ TEXT = {
            "home": "Publications", "report": "Report", "how": "How this research is done", "other": "Français", "skip": "Skip to content",
            "brand": "FidusAchates research", "contents": "Contents", "full": "Full study", "cite": "How to cite", "history": "Version history",
            "values": "Values of figure {}", "data": "Figure data", "missing": "Page not found", "all": "All publications",
-           "share": "Share on ", "mail": "E-mail", "copy": "Copy the link", "copied": "Link copied",
+           "share": "Share on ", "pdf": "Download as PDF", "mail": "E-mail", "copy": "Copy the link", "copied": "Link copied",
            "title": "Continuous authentication from typing and pointer movements",
            "name": "Fidus Achates: the faithful companion of Aeneas. The one who walks alongside, who recognises, and who warns.",
            "lead": "FidusAchates studies whether a computer can tell, on its own, that its user has changed. "
@@ -236,7 +237,7 @@ TEXT = {
            "home": "Publications", "report": "Rapport", "how": "Comment cette recherche est menée", "other": "English", "skip": "Aller au contenu",
            "brand": "Recherche FidusAchates", "contents": "Sommaire", "full": "Étude complète", "cite": "Comment citer", "history": "Historique des versions",
            "values": "Valeurs de la figure {}", "data": "Données des figures", "missing": "Page introuvable", "all": "Toutes les publications",
-           "share": "Partager : ", "mail": "E-mail", "copy": "Copier le lien", "copied": "Lien copié",
+           "share": "Partager : ", "pdf": "Télécharger en PDF", "mail": "E-mail", "copy": "Copier le lien", "copied": "Lien copié",
            "title": "Authentification continue par la frappe et les mouvements du pointeur",
            "name": "Fidus Achates : le fidèle compagnon d'Énée. Celui qui marche à ses côtés, qui reconnaît et qui prévient.",
            "lead": "FidusAchates étudie si un ordinateur peut constater seul que son utilisateur a changé. "
@@ -252,14 +253,14 @@ TEXT = {
 
 
 def asset(name: str) -> str:
-    """Content of a style or script file."""
+    """Content of a style or script file. It goes inside each page: a browser can then
+    never pair a page with the style of another version."""
     text = (ROOT / "site" / name).read_text(encoding="utf-8")
     return text + figures.STYLE if name == "style.css" else text
 
 
-def versioned(name: str) -> str:
-    """Its address changes with its content, so a browser never pairs a new page with an old file."""
-    return f"{name}?v={hashlib.sha256(asset(name).encode()).hexdigest()[:10]}"
+def csp_hash(text: str) -> str:
+    return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode()).digest()).decode() + "'"
 
 
 def lang_of(url: str) -> str:
@@ -312,20 +313,22 @@ def shell(url: str, title: str, desc: str, main: str, extra: str = "", twin: boo
     alternates = "".join(f'<link rel="alternate" hreflang="{lg}" href="{SITE}{u}">\n' for lg, u in
                          (("en", path), ("fr", "fr/" + path), ("x-default", path))) if twin else ""
     full = title if "FidusAchates" in title else f"{title} | FidusAchates"
-    share = f'<script src="{up(versioned("share.js"))}" defer></script>\n' if extra else ""
+    style, script = asset("style.css"), asset("share.js") if extra else ""
+    share = f"<script type=\"module\">{script}</script>\n" if extra else ""
+    allowed = f"style-src {csp_hash(style)}; img-src 'self'" + (f"; script-src {csp_hash(script)}" if extra else "")
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; {allowed}; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <title>{html.escape(full)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{url}">
 {alternates}<link rel="icon" href="{up('icon.svg')}" type="image/svg+xml">
-<link rel="stylesheet" href="{up(versioned('style.css'))}">
+<style>{style}</style>
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="{'article' if extra else 'website'}">
@@ -371,6 +374,11 @@ ICONS = {
 }
 
 
+def pdf_name(url: str) -> str:
+    """File written by `site/pdf.py` next to the page."""
+    return f"fidusachates-{url.strip('/').split('/')[-1]}{'-fr' if lang_of(url) == 'fr' else ''}.pdf"
+
+
 def share_links(title: str, url: str, t: dict) -> str:
     """One icon per destination: plain links, nothing is loaded from the networks."""
     link, text = quote(SITE + url, safe=""), quote(title, safe="")
@@ -385,7 +393,8 @@ def share_links(title: str, url: str, t: dict) -> str:
 
     items = "".join(f'<li><a href="{h}" rel="noopener noreferrer" aria-label="{t["share"]}{n}" title="{n}">{icon(k)}</a></li>' for k, n, h in rows)
     copy = f'<li hidden><button type="button" aria-label="{t["copy"]}" title="{t["copy"]}">{icon("link")}</button><span role="status" data-copied="{t["copied"]}"></span></li>'
-    return f'<ul class="share">{items}{copy}</ul>'
+    pdf = f'<li class="pdf"><a href="{pdf_name(url)}" download title="{t["pdf"]}">PDF</a></li>'
+    return f'<ul class="share">{pdf}{items}{copy}</ul>'
 
 
 def thumbnail(name: str) -> str:
@@ -503,8 +512,6 @@ def build(out: Path) -> dict[str, str]:
     files = {"index.html": home("", pages), "fr/index.html": home("fr/", pages)}
     for src, url in pages.items():
         files[url + "index.html"] = document(src, url, pages) if url.endswith("how/") else publication(src, url, pages, tables[lang_of(url)])
-    files["style.css"] = asset("style.css")
-    files["share.js"] = asset("share.js")
     files["icon.svg"] = logo()
     for name in thumbnails(pages).values():
         files[f"thumbs/{name}.svg"] = thumbnail(name)
