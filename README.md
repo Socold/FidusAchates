@@ -31,8 +31,9 @@ interfaces (the GNOME top-bar indicator and the local web console) exist. The
 research build runs live (ADR-0013): it learns from its user's
 activity and shows, in the console, how long it needs to know them and how fast it
 catches someone else. It judges each window in the usage it was typed in
-(playing, writing, browsing...), with its own templates per usage. It has been
-measured on two public corpora (CMU keystroke, Balabit mouse).
+(playing, writing, browsing...), with its own templates per usage. Its signals
+have been measured on public corpora of typing and of mouse use
+([how the research is done](research/HOW.md)).
 
 **Evidence so far.** In a single-participant pilot (79 hours, replayed), the
 engine raises 0.6 false alarm per 8 hours (95 % interval 0.2 to 1.3) and catches
@@ -135,8 +136,9 @@ probability when someone else is likely at the keyboard. Its menu has a
 the next login) and opens the console, which
 shows the current session, a timeline of learning and recognition over the
 last 30 days (it survives restarts), the learning curves, and the guest sessions: hand the
-computer to someone who agrees to it for ten minutes, and their activity becomes
-the impostor population and the real detection numbers. Everything is kept 30
+computer to someone who agrees to it for about 15 minutes, and their activity
+serves to measure detection. From two sessions on, which should be of two different
+people, it also serves as the reference the user is compared with. Everything is kept 30
 days in `~/.local/share/fidusachates/`, then deleted, except the last fitted
 model (`model.json`, parameters only): after a month away it stands in until
 the fresh data is as good again.
@@ -167,8 +169,10 @@ synthetic validations, the usage-aware comparison, the public corpora
 (`python3 -m fidus_lab.public_eval`, data kept out of the repository), and what
 the kloak anonymiser does to them (`python3 -m fidus_lab.kloak_eval`), whether
 re-timing buffers hide a typist and a remote hop can be seen
-(`fidus_lab.input_paths_eval`), and what a stolen or observed rhythm is worth
-to a forger (`fidus_lab.mimicry_eval`), written up in
+(`fidus_lab.input_paths_eval`), what a stolen or observed rhythm is worth
+to a forger (`fidus_lab.mimicry_eval`), how many other people a detector needs and
+how long a mouse model lasts (`fidus_lab.long_run_eval`), and where the false
+alarms of the pilot come from (`fidus_lab.calibration_eval`), written up in
 [research/articles](research/articles). See
 [shell-extension/README.md](shell-extension/README.md) and
 [research/TRACE-FORMAT.md](research/TRACE-FORMAT.md).
@@ -181,7 +185,7 @@ to a forger (`fidus_lab.mimicry_eval`), written up in
 | [01 - Requirements](docs/01-REQUIREMENTS.md) | Numbered, verifiable requirements (FR, NFR, INS, PR, SR), acceptance criteria |
 | [02 - Architecture](docs/02-ARCHITECTURE.md) | Components, flows, storage, portability |
 | [03 - Decision engine](docs/03-DECISION-ENGINE.md) | LLR fusion, CUSUM, levels, calibration, counting users |
-| [04 - Signal catalogue](docs/04-SIGNAL-CATALOGUE.md) | About a hundred candidate signals in 8 families, of which about fifteen are meant to survive measurement |
+| [04 - Signal catalogue](docs/04-SIGNAL-CATALOGUE.md) | About 120 candidate signals in 8 families, of which about fifteen are meant to survive measurement |
 | [05 - Privacy](docs/05-PRIVACY.md) | Processing register, legal qualification, ethics, risk of misuse |
 | [06 - Roadmap](docs/06-ROADMAP.md) | Work packages and acceptance criteria |
 | [07 - Design review](docs/07-DESIGN-REVIEW.md) | Critical re-reading of the design: errors found, decisions reopened, gaps |

@@ -92,9 +92,9 @@ This is a technical reading, not legal advice.
 
 | # | Addition | Why | Mode | When |
 |---|---|---|---|---|
-| 1 | **Reference population built from public data**, limited to signals that depend little on hardware | Gives a comparison point to someone with no guests. Can mislead if it only recognises foreign mice, so it is judged against real guests and dropped if it does not help | Strict | Before or with step 1 |
+| 1 | **Reference population built from public data**, limited to signals that depend little on hardware | Gives a comparison point to someone with no guests. Can mislead if it only recognises foreign mice, so it is judged against real guests and dropped if it does not help | Strict | Measured, kept off until real guests decide ([results](../research/results/2026-12-28-habits/README.md)) |
 | 2 | **Stricter evaluation**: split in time, impostors never seen in training, false alarms per day, worst impostor and not only the mean | Every later choice depends on it | Strict | With step 1 |
-| 3 | **Pointer rest and scroll style first**, line following and highlighting second | Section 3.3 | Strict | Step 1 |
+| 3 | **Pointer rest and scroll style first**, line following and highlighting second | Section 3.3 | Strict | Measured, not live: weak without other people ([results](../research/results/2026-12-28-habits/README.md)) |
 | 4 | **Path shape**: speed profile, curvature, straightness | Weakest expert today, no new data needed | Strict | After step 1 |
 | 5 | **Click with no approach movement**, for attribution | Cheap signal against agents | Strict | After step 1 |
 | 6 | **Audit log**: signed entries, sealed quiet periods, two keys, Timesketch export, configurable retention | Sections 4 and 5 | Both | Done ([design](design/2026-12-28-audit-timeline.md)) |

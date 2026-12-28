@@ -19,7 +19,7 @@ Open the console from the indicator, right of the clock: **Open console**. The l
 | Now | Who the detector thinks is typing, window by window, and why |
 | Timeline | The last 30 days: hours of use, alarms, how the model evolves, and the audit journal |
 | Questions | Each alarm asks "is it you?". The answers measure how often it is wrong. A wrong answer can be corrected here |
-| Learning | How much activity it needs to know me, and how fast it would catch someone else |
+| Learning | How much activity it needs to know me, and how fast it would catch someone else. It also says how often the programmed mouse buttons are used, which has no say in the detection |
 | Guests | Lend the computer to someone who agrees: the only real measure of detection |
 | Protection | My key, the audit journal and the fine mode |
 
@@ -60,7 +60,17 @@ The **audit journal**, once unlocked, is more complete: doubts that went away, u
 
 Timeline, **Audit journal**, give a reason and if needed a period, **Download**. The zip holds `timeline.jsonl`, in the format Timesketch reads, and `manifest.json`, which says whether the journal is intact. The reason is written in the journal. The zip itself is not encrypted.
 
-## 6. Stop, delete
+## 6. Record guests
+
+Without other people to compare with, the detector knows that something is unusual, not that it is someone else. Guests are what improves it most.
+
+1. In **Guests**, give a label, read them what is recorded, tick their agreement, then **Start guest session**.
+2. Let them type **and** use the mouse for about 15 minutes, on this keyboard and this mouse.
+3. **Stop**, before taking the computer back.
+
+Record at least **two different people**, five if possible. The console counts sessions, not people: two sessions of the same person would switch the comparison on with a single person, which can make the detector worse. With a reference, more strangers are caught, but false alarms may rise too: look at the learning curve afterwards.
+
+## 7. Stop, delete
 
 | To | Do |
 |---|---|
@@ -72,7 +82,7 @@ Timeline, **Audit journal**, give a reason and if needed a period, **Download**.
 
 Everything else is deleted after 30 days, except the last fitted model and the pooled guest reference.
 
-## 7. From a terminal
+## 8. From a terminal
 
 The console covers everyday use. These remain, for a passphrase of my own choosing or an auditor's key:
 
@@ -87,11 +97,12 @@ python3 -m fidus_lab.audit init --company KEY.pub  # then on the company compute
 
 After one of these changes something, restart the detector: `systemctl --user restart fidusachates`.
 
-## 8. When something looks wrong
+## 9. When something looks wrong
 
 | Sign | Likely cause |
 |---|---|
 | "The shell extension does not answer" | The new version is not loaded: log out and in |
 | The indicator is grey without text | The detector is not running: `systemctl --user status fidusachates` |
 | "this setup was interrupted" | The detector restarted during the setup: begin again, with new secrets |
+| Several false alarms in a day | It happens: 1.2 per 8 hours in the pilot, more on some days. Answer "It is me" to each question, and record guests |
 | No confidence for a minute or two after a start | The first fit is being computed |
