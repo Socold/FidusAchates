@@ -430,6 +430,7 @@ _PAGE = """<!doctype html>
   border-radius:6px;padding:6px 8px;font:inherit}
  .hidden{display:none}
  td.reasons{white-space:normal;min-width:280px}
+ #q-rows td.reasons{min-width:140px}
  .out-alert{color:var(--critical);font-weight:600}.out-tag{color:var(--warning)}
 </style></head><body>
 <header><h1>FidusAchates</h1>
@@ -639,8 +640,10 @@ function renderStatus() {
   const p = last ? last.p_impostor : null;
   let state = st.ready ? (p != null && p > 0.5 ? 'alert' : 'recognized') : 'learning';
   if (!st.phase || st.phase === 'starting') state = 'waiting';
+  if (st.paused) state = 'alert';
   const color = {learning: 'var(--neutral)', recognized: 'var(--good)', alert: 'var(--critical)'}[state] || 'var(--neutral)';
   const label = state === 'learning' ? `Learning ${Math.round((st.progress || 0) * 100)} %` :
+                st.paused ? 'Someone else: paused' :
                 state === 'alert' ? `Someone else? ${Math.round(p * 100)} %` : (STATE_TEXT[state] || 'waiting');
   $('state-pill').innerHTML = `<i class="dot" style="background:${color}"></i>`;
   $('state-pill').append(label);
