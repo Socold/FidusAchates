@@ -9,9 +9,9 @@ The strict mode records categories and movements, never where on the screen or i
 
 ## Decision
 
-1. **One codebase, two modes.** The fine mode is off until `python -m fidus_lab.fine init`. Without it nothing below runs or is stored.
+1. **One codebase, two modes.** The fine mode is off until I turn it on, in the console or with `python -m fidus_lab.fine init`. Without it nothing below runs or is stored.
 2. **Two observations, no more**: which ninth of its monitor a click lands in, and a keyed fingerprint of the application in focus, computed inside the shell extension. No position, title, name, site or path.
-3. **Sealed to a public key.** The daemon writes at any time and cannot read back. The private key opens with a passphrase, or with a recovery key shown once. The keyring key that protects the strict data does not open it. At work both stay with the employee: neither the auditor nor the employer gets them.
+3. **Sealed to a public key.** The daemon writes at any time and cannot read back. The private key opens with a passphrase, or with a recovery key shown once. The keyring key that protects the strict data does not open it. At home the same key opens the audit journal: one passphrase to keep is one that gets kept. At work the journal goes to the auditor's key, and this one stays with the employee: neither the auditor nor the employer gets it.
 4. **What it teaches stays in memory**, and goes when I lock it or the daemon stops.
 5. **No say without proof.** Its evidence reaches the engine only when, on at least five days of mine and two guests who agreed to it, it catches at least 10 % more of the guests' stretches and raises no more alarms on me. Otherwise it is shown and not counted.
 

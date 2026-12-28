@@ -2,7 +2,7 @@
 
     python -m fidus_lab.fine init | status | passwd | forget
 
-Off until `init`. It then records, and nothing else (ADR-0016):
+Off until I set it up, here or in the console. It then records, and nothing else (ADR-0016):
 
 - **where I click, on a 3 by 3 grid** of the screen under the pointer;
 - **which application** I am in, as a keyed fingerprint computed inside the
@@ -10,8 +10,8 @@ Off until `init`. It then records, and nothing else (ADR-0016):
 
 **The key works like a disk's.** Observations are sealed to a public key, so
 the computer writes them at any time and cannot read them back. Reading and
-learning need the private key, which my passphrase opens from the console, or
-the recovery key printed once by `init`. It then stays in memory until I lock
+learning need the private key (fidus_lab.owner_key), which my passphrase or the
+recovery key opens from the console. It then stays in memory until I lock
 it or the daemon stops. The keyring key, which protects the strict data, does
 not open these, and nothing learned from them is ever written.
 
@@ -30,7 +30,6 @@ import json
 import os
 import queue
 import re
-import secrets
 import sys
 import threading
 from collections import Counter
@@ -40,12 +39,12 @@ from pathlib import Path
 
 from . import vault
 from .evidence import deciban_from_logpdf, pooled
+from .owner_key import OwnerKey, new_recovery
 from .privacy import ask_secret
-from .sealbox import b64, check_passphrase, new_private, open_with, private_from, seal_to
+from .sealbox import b64, open_with, seal_to
 from .segment import Segment
 from .stats import Categorical
 
-FORMAT = 1
 _INFO = b"fidusachates fine v1"
 N_ZONES = 9
 _TAG_RE = re.compile(r"^[0-9a-f]{16}$")
@@ -74,93 +73,28 @@ class FineEvent:
 # --- the sealed store ------------------------------------------------------------------
 
 
-def _kek(secret: bytes, salt: bytes) -> bytes:
-    import hashlib
-
-    # About 128 MiB: it runs once per unlock, and slows down guessing on a copy.
-    return hashlib.scrypt(secret, salt=salt, n=2 ** 17, r=8, p=1,
-                          maxmem=256 * 1024 * 1024, dklen=32)
-
-
-def _wrap(secret: bytes, raw: bytes) -> dict:
-    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-
-    salt, nonce = os.urandom(16), os.urandom(12)
-    return {"salt": b64(salt), "nonce": b64(nonce),
-            "key": b64(AESGCM(_kek(secret, salt)).encrypt(nonce, raw, _INFO))}
-
-
-def _unwrap(secret: bytes, w: dict) -> bytes | None:
-    from cryptography.exceptions import InvalidTag
-    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-
-    d = {k: base64.b64decode(v) for k, v in w.items()}
-    try:
-        return AESGCM(_kek(secret, d["salt"])).decrypt(d["nonce"], d["key"], _INFO)
-    except InvalidTag:
-        return None
-
-
-def _recovery_form(text: str) -> bytes:
-    return re.sub(r"[^A-Z2-7]", "", text.upper()).encode("ascii")
-
-
 class FineStore:
-    """`<data>/fine/`: the wrapped key, the fingerprint key (under the keyring
-    key: it is needed to write) and sealed observations, one file per day and
-    per guest session."""
+    """`<data>/fine/`: the fingerprint key (under the keyring key: it is needed
+    to write) and sealed observations, one file per day and per guest session."""
 
     def __init__(self, root: Path) -> None:
         self.dir = Path(root) / "fine"
+        self.key = OwnerKey(root)
 
     @property
     def exists(self) -> bool:
-        return (self.dir / "key.json").exists()
+        return (self.dir / "tag-key").exists() and self.key.exists
 
-    def _info(self) -> dict:
-        return json.loads((self.dir / "key.json").read_text(encoding="utf-8"))
-
-    def _save_info(self, info: dict) -> None:
-        tmp = self.dir / "key.tmp"
-        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            json.dump(info, fh)
-            fh.flush()
-            os.fsync(fh.fileno())
-        os.replace(tmp, self.dir / "key.json")
-
-    def create(self, passphrase: bytes) -> str:
-        """Start the fine mode; returns the recovery key, shown once."""
+    def create(self) -> None:
+        """Start the fine mode, sealed to my key, which must exist."""
         if self.exists:
             raise ValueError("the fine mode is already set up here")
-        check_passphrase(passphrase)
+        if not self.key.exists:
+            raise ValueError("the fine mode needs my key first")
         if vault.active() is None:
             raise ValueError("the fine mode needs the keyring key")
         self.dir.mkdir(parents=True, exist_ok=True, mode=0o700)
         vault.write_bytes(self.dir / "tag-key", os.urandom(32))
-        private = new_private()
-        raw = private.private_bytes_raw()
-        code = base64.b32encode(secrets.token_bytes(20)).decode("ascii")  # 160 bits
-        self._save_info({"format": FORMAT, "public": b64(private.public_key().public_bytes_raw()),
-                         "passphrase": _wrap(passphrase, raw),
-                         "recovery": _wrap(code.encode("ascii"), raw)})
-        return "-".join(code[i:i + 4] for i in range(0, 32, 4))
-
-    def open(self, secret: bytes):
-        """The private key, from the passphrase or the recovery key."""
-        info = self._info()
-        raw = _unwrap(secret, info["passphrase"])
-        if raw is None:
-            code = _recovery_form(secret.decode("utf-8", errors="ignore"))
-            raw = _unwrap(code, info["recovery"]) if len(code) == 32 else None
-        if raw is None:
-            raise ValueError("wrong passphrase or recovery key")
-        return private_from(raw)
-
-    def change_passphrase(self, secret: bytes, new: bytes) -> None:
-        check_passphrase(new)
-        raw = self.open(secret).private_bytes_raw()
-        self._save_info(self._info() | {"passphrase": _wrap(new, raw)})
 
     def tag_key(self) -> bytes:
         return vault.read_bytes(self.dir / "tag-key")
@@ -169,7 +103,7 @@ class FineStore:
         if not _FILE_RE.match(f"{name}.jsonl"):
             raise ValueError("neither a day nor a guest session")
         plain = json.dumps([[e.time_us, e.app, e.zone] for e in events]).encode("utf-8")
-        line = b64(seal_to(base64.b64decode(self._info()["public"]), plain, _INFO))
+        line = b64(seal_to(self.key.public, plain, _INFO))
         fd = os.open(self.dir / f"{name}.jsonl", os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
         with os.fdopen(fd, "a", encoding="ascii") as fh:
             fh.write(line + "\n")
@@ -195,11 +129,12 @@ class FineStore:
         return sorted(m.group(1) for p in self.dir.iterdir() if (m := _FILE_RE.match(p.name)))
 
     def forget(self) -> None:
-        """Delete everything, the keys first: what a disk may still hold of the
-        rest then opens for nobody."""
-        names = ["key.json", "tag-key", "key.tmp", "tag-key.tmp"]
-        for name in names + [f"{f}.jsonl" for f in self.files()]:
+        """Delete everything, and my key when nothing else is sealed to it."""
+        for name in ["tag-key", "tag-key.tmp"]:
             (self.dir / name).unlink(missing_ok=True)
+        self.key.forget_if_unused()
+        for name in self.files():
+            (self.dir / f"{name}.jsonl").unlink(missing_ok=True)
         with contextlib.suppress(OSError):
             self.dir.rmdir()
 
@@ -386,6 +321,8 @@ class FineMode:
         self.write(force=True)
         self.lock()
         tag_path().unlink(missing_ok=True)
+        with contextlib.suppress(queue.Full):
+            self._asked.put_nowait(None)
 
     # --- observing ---
 
@@ -395,8 +332,8 @@ class FineMode:
             self._asked.put_nowait((name, at_us, click))
 
     def _work(self) -> None:
-        while True:
-            self.answer(*self._asked.get())
+        while (asked := self._asked.get()) is not None:
+            self.answer(*asked)
 
     def answer(self, name: str, at_us: int, click: bool) -> None:
         got = self._observe()
@@ -447,8 +384,8 @@ class FineMode:
     def unlocked(self) -> bool:
         return self._private is not None
 
-    def unlock(self, secret: bytes) -> None:
-        self._private = self.store.open(secret)
+    def unlock(self, private) -> None:
+        self._private = private
 
     def lock(self) -> None:
         self._private = self.template = self.proof = None
@@ -497,6 +434,17 @@ class FineMode:
 # --- command line -------------------------------------------------------------------------
 
 
+def create_key(key: OwnerKey, passphrase: bytes | None = None) -> None:
+    """Make my key from the terminal, unless it is already there."""
+    if key.exists:
+        print("Sealed to the key that already exists here: same passphrase.")
+        return
+    recovery = new_recovery()
+    key.create(passphrase or ask_secret("Passphrase: ", twice=True), recovery)
+    print(f"\nRecovery key, shown only now: {recovery}\nWrite it down off this computer. "
+          "Without it and the passphrase, what is sealed is lost.")
+
+
 def main(argv: list[str]) -> int:
     from .storage import default_root
 
@@ -514,10 +462,10 @@ def main(argv: list[str]) -> int:
                 raise ValueError("the fine mode is already set up here")
             print("The fine mode also records which ninth of the screen I click in, and a\n"
                   "fingerprint of the application I use. Sealed: only my passphrase opens them.")
-            code = store.create(ask_secret("Fine mode passphrase: ", twice=True))
-            print(f"\nRecovery key, shown only now: {code}\nWrite it down off this computer. "
-                  "Without it and the passphrase, these data are lost.\n\nRestart the detector: "
-                  "systemctl --user restart fidusachates\nThen unlock in the console, tab Fine mode.")
+            create_key(store.key)
+            store.create()
+            print("\nRestart the detector: systemctl --user restart fidusachates\n"
+                  "Then unlock in the console, tab Protection.")
         elif not store.exists:
             print("The fine mode is off. To start it: python -m fidus_lab.fine init")
             return 1
@@ -527,11 +475,11 @@ def main(argv: list[str]) -> int:
                   f"{sum(f.startswith('guest-') for f in files)} guest session(s) of sealed "
                   f"observations, last written {files[-1] if files else 'never'}.")
         elif args.cmd == "passwd":
-            store.change_passphrase(ask_secret("Current passphrase or recovery key: "),
+            store.key.change_passphrase(ask_secret("Current passphrase or recovery key: "),
                                     ask_secret("New passphrase: ", twice=True))
-            print("Passphrase changed. The recovery key is the same.")
+            print("Passphrase changed, for the audit journal too. The recovery key is the same.")
         else:
-            if input("Delete every fine observation and its keys? Type yes: ").strip() != "yes":
+            if input("Delete every fine observation? Type yes: ").strip() != "yes":
                 return 1
             store.forget()
             print("Deleted. Restart the detector: systemctl --user restart fidusachates")

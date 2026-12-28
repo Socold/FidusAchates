@@ -29,6 +29,8 @@ PAUSE_US = 15 * 60 * 1_000_000
 # A question left this long is about a moment I no longer remember.
 ANSWER_WITHIN_US = 2 * 60 * 1_000_000
 TOP_SIGNALS = 3
+# How many the console's timeline is given.
+MAX_MOMENTS = 200
 
 
 def label(signal: str) -> str:
@@ -64,6 +66,10 @@ def summary(doubts: list[dict], history: list[dict], shown: int = 10) -> dict:
         "rate": alarm_rate(history, answers[OTHER]),
         "last": [{"id": d["id"], "at": d["w"], "answer": d.get("a"),
                   "why": [label(k) for k in d["why"]]} for d in reversed(doubts[-shown:])],
+        # For the timeline. Older questions did not keep when the rise began.
+        "moments": [{"from": d.get("b", d["w"]), "to": d["w"], "kind": "alarm",
+                     "answer": d.get("a"), "why": [label(k) for k in d["why"]]}
+                    for d in doubts[-MAX_MOMENTS:]],
     }
 
 

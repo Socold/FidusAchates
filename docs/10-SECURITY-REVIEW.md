@@ -15,16 +15,17 @@ Nothing sensitive is committed to the repository. The data the tool keeps on the
 machine is biometric and is treated as such: sealed at rest with a key that never
 touches the disk in clear, under a threat model that is stated plainly rather
 than oversold. The network isolation is a structural property enforced by the
-process, not a promise. Three residual findings remain, all about the edges of
-the at-rest sealing, and one operational point: the sealing code is not yet
-committed, so the published tree does not have it.
+process, not a promise.
 
 | # | Finding | Severity | State |
 |---|---|---|---|
-| F1 | Cleartext fallback when no keyring is available is near-silent and not opt-in | Medium | Open |
+| F1 | Cleartext fallback when no keyring is available was near-silent and not opt-in | Medium | **Fixed**: the daemon refuses, unless given a passphrase file or `--allow-clear-at-rest` |
 | F2 | Today's trace and context stay in clear until the daily seal | Low | Accepted, documented |
-| F3 | `cryptography` is an optional import; its absence must degrade, not crash | Low | To verify |
-| F4 | At-rest sealing (`vault.py` and its wiring) is uncommitted and unpushed | Operational | Open |
+| F3 | `cryptography` is an optional import; its absence must degrade, not crash | Low | Open: the daemon stops with an import error. Nothing is half-sealed |
+| F4 | At-rest sealing was uncommitted | Operational | **Fixed**: committed |
+| F5 | Opening the console asks for no re-authentication (SR-10) | Medium | Open: section 5 |
+
+> Updated on 2026-12-28 for the console, the audit journal and the fine mode.
 
 ---
 
@@ -84,25 +85,12 @@ not a gap to close but a boundary to state. On a machine whose `/home` is alread
 encrypted at the block level, sealing adds the copies that block encryption does
 not follow.
 
-### F1 - Cleartext fallback is near-silent and not opt-in (Medium)
+### F1 - Cleartext fallback (fixed)
 
-When there is no keyring to ask (no session bus, a locked or absent keyring, no
-libsecret), `keyring_key()` returns `None`, `vault.active()` is `None`, and
-`write_bytes` writes **in clear**. The only signal is one line on stderr
-(`daemon.py`: "no keyring key, templates and traces stay in clear"). The vault's
-own docstring says the template "holds the means and spreads of my rhythm" and a
-day of trace "holds every hold and gap it was fitted from" — data the stolen-rhythm
-article shows is enough to impersonate the user. Writing that in clear should not
-be a quiet default.
-
-Recommendation, in order of preference:
-
-1. Make clear persistence **opt-in**: without a key, refuse to persist and run
-   from memory only, unless started with an explicit `--allow-clear-at-rest`.
-2. Failing that, offer a **passphrase-derived key** (Argon2id) as a fallback when
-   no keyring is present, so a headless session still seals.
-3. At minimum, make the warning loud and durable: surface it in the console as a
-   standing banner, not only on stderr, so the state is visible while it lasts.
+Without a keyring, templates used to be written in clear after one line on
+stderr. The daemon now refuses to start in that case, unless it is given
+`--passphrase-file` (a derived key) or `--allow-clear-at-rest` (clear storage,
+chosen on purpose, with a warning at each start).
 
 ### F2 - Today's files stay in clear until the daily seal (Low)
 
@@ -115,11 +103,25 @@ day boundary.
 
 ### F3 - `cryptography` is an optional import (Low)
 
-`Vault.__init__` imports `cryptography` lazily. If the keyring returns a key but
-`cryptography` is not installed, constructing the vault raises `ImportError`. The
-daemon must treat that like "no key" (degrade to the F1 path and say so), never
-crash or, worse, half-seal. To verify in `daemon.py` where the vault is
-configured, and to cover with a test that simulates the missing dependency.
+`Vault.__init__` imports `cryptography` when it is built. If the keyring has a
+key and the package is missing, for instance after a new version of Python, the
+daemon stops with an import error. That is safe, nothing is written in clear, but
+the message does not say what to do.
+
+### My own key
+
+The fine mode and, at home, the audit journal are sealed to a second key, which
+the session does not hold ([ADR-0016](adr/0016-fine-mode.md)).
+
+- The private half is stored wrapped twice (scrypt with 128 MiB, AES-256-GCM): by
+  a generated passphrase of about 75 bits, and by a recovery key of 160.
+- It is in the daemon's memory between unlock and lock. A process running as me
+  can read it then, or show me a false passphrase field. This protects a locked
+  computer, a disk and a backup, not a session that is already taken over.
+- One key opens both at home. An auditor's key, at work, is separate and opens
+  the journal only.
+- The setup shows the two secrets once, over the loopback and to a logged-in page,
+  and asks for them back before anything is created.
 
 ---
 
@@ -160,9 +162,17 @@ tests in CI (`crates/fidus-agent/tests/content_free.rs`, `lockdown.rs`). No gap.
   re-arms on use (`console.py`); the page carries no secret, checked by test
   (`test_console.py`). Good. Confirm the bind is never `0.0.0.0` on any platform
   port.
+  Its actions (POST) need the session cookie and a loopback `Origin`. They can
+  now also delete the journal or the fine data, without the passphrase: someone
+  with my open session could delete the files anyway. **It asks for no
+  re-authentication** (F5): whoever sits at my open session can read why the
+  detector doubts, and correct answers. What is sealed to my own key stays closed.
+- **Browser**: the clipboard holds a secret after "copy", and the downloaded
+  extract is not encrypted. Both are said in the console or the user guide.
 - **UNIX socket / console link**: `0600`, in `$XDG_RUNTIME_DIR`. Good.
 - **D-Bus to the GNOME extension**: carries focus category and overlay state, no
-  content. In scope for the WP3 attack bench, still to be run.
+  content. With the fine mode on, any program of my session can also ask for the
+  ninth of the screen the pointer is in and the application's fingerprint. In scope for the WP3 attack bench, still to be run.
 - **Shell hook** (`contrib/shell/fidus-actions.bash`, ADR-0014): sends action
   **classes** only, never the command or its arguments, to a `0600` file in the
   runtime dir, read once and truncated past 1 MB. Good. The hook is the one piece

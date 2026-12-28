@@ -30,6 +30,7 @@ from typing import Callable
 from urllib.parse import parse_qs, urlparse
 
 from .analyze import SegmentReport
+from .audit import MESSAGES
 
 ALLOWED_HOSTS = {"127.0.0.1", "localhost"}
 COOKIE_NAME = "fidus_session"
@@ -185,7 +186,8 @@ def render_page(initial: dict | None = None) -> str:
     of waiting for the event stream. `</` is escaped so no value can close the
     script element."""
     blob = json.dumps(initial or {}).replace("</", "<\\/")
-    return _PAGE.replace("/*INITIAL*/{}", blob)
+    return (_PAGE.replace("/*AUDIT_MESSAGES*/{}", json.dumps(MESSAGES))
+            .replace("/*INITIAL*/{}", blob))
 
 
 def make_handler(bootstrap: "Bootstrap", session: str, state: ConsoleState):
@@ -290,7 +292,7 @@ def make_handler(bootstrap: "Bootstrap", session: str, state: ConsoleState):
                 if not isinstance(body, dict):
                     raise ValueError("body must be an object")
                 result = action(body)
-            except (ValueError, KeyError) as e:
+            except (ValueError, KeyError, OSError) as e:
                 return self._reject(400, str(e))
             out = json.dumps(result or {}).encode()
             self.send_response(200)
@@ -429,6 +431,11 @@ _PAGE = """<!doctype html>
  input{background:var(--surface-0);border:1px solid var(--border);color:var(--text-primary);
   border-radius:6px;padding:6px 8px;font:inherit}
  .hidden{display:none}
+ .pick{display:block;margin:8px 0}
+ code{background:var(--surface-0);border:1px solid var(--border);border-radius:6px;padding:4px 8px;
+  font-size:14px;display:inline-block;max-width:100%;overflow-wrap:anywhere;user-select:all}
+ button:disabled{opacity:.4;cursor:default}
+ .legend i.box{width:12px;height:12px;border-radius:2px}
  td.reasons{white-space:normal;min-width:280px}
  #q-rows td.reasons{min-width:140px}
  .out-alert{color:var(--critical);font-weight:600}.out-tag{color:var(--warning)}
@@ -436,7 +443,7 @@ _PAGE = """<!doctype html>
 <header><h1>FidusAchates</h1>
  <nav><button data-tab="now" class="on">Now</button><button data-tab="timeline">Timeline</button>
  <button data-tab="questions">Questions</button><button data-tab="learning">Learning</button><button data-tab="guests">Guests</button>
- <button data-tab="fine">Fine mode</button></nav>
+ <button data-tab="protection">Protection</button></nav>
  <span id="state-pill" class="pill"><i class="dot" style="background:var(--neutral)"></i>waiting</span>
 </header>
 <main>
@@ -480,6 +487,20 @@ _PAGE = """<!doctype html>
   <button class="range" data-range="1">24 h</button><button class="range" data-range="7">7 days</button>
   <button class="range on" data-range="30">30 days</button></nav>
   <span class="muted" id="tl-note"></span></div>
+ <div class="card" style="margin-bottom:16px"><h2>Day by day</h2>
+  <p class="sub">Each line is a day, from midnight to midnight. Green: hours of use, stronger when I was well
+  recognised. The marks are the alarms I was asked about, with my answer</p><div id="tl-map"></div></div>
+ <div class="card" style="margin-bottom:16px"><h2>Audit journal</h2><p class="sub" id="audit-line"></p>
+  <button class="act hidden" id="audit-open" onclick="openAudit()">Open the journal</button>
+  <p class="note" id="audit-error"></p>
+  <div id="audit-view" class="hidden"><p id="audit-state"></p><div id="audit-map"></div>
+   <form id="audit-form" style="margin:14px 0"><b>Extract</b> <input id="audit-reason" placeholder="reason (required)" required>
+    <input type="date" id="audit-since" aria-label="from"> <input type="date" id="audit-until" aria-label="to">
+    <button class="act">Download</button> <span class="muted" id="audit-done"></span>
+    <p class="sub" style="margin-top:6px">A zip with the timeline (readable by Timesketch) and a manifest saying
+    whether the journal is intact. No date: everything. The zip is not encrypted.</p></form>
+   <div class="scroll" style="max-height:360px;overflow-y:auto"><table><thead><tr><th>when</th><th>what</th>
+    <th>confidence it is me</th><th>what weighed</th></tr></thead><tbody id="audit-rows"></tbody></table></div></div></div>
  <div class="grid">
   <div class="card"><h2>Learning</h2>
    <p class="sub">Overall progress and each enrolment criterion, after every refit</p><div id="tl-learn"></div></div>
@@ -499,7 +520,6 @@ _PAGE = """<!doctype html>
    <div id="tl-perf"></div></div>
   <div class="card"><h2>Time to recognise me</h2>
    <p class="sub">From each learning curve: median seconds of my activity before -20 dB</p><div id="tl-ttr"></div></div>
-  <div class="card"><h2>Audit journal</h2><p class="sub" id="audit-line"></p></div>
  </div>
 </section>
 <section id="tab-learning" class="hidden">
@@ -551,19 +571,41 @@ _PAGE = """<!doctype html>
    <button class="link" id="pop-forget" onclick="if (confirm('Forget the pooled guest reference?')) act('population_forget')">forget it</button></div>
  </div>
 </section>
-<section id="tab-fine" class="hidden">
+<section id="tab-protection" class="hidden">
  <div class="grid">
-  <div class="card"><h2>Fine mode</h2><div class="hero" id="fine-hero">-</div>
-   <p class="sub" id="fine-sub"></p>
-   <form id="fine-form" class="hidden"><input type="password" id="fine-secret" autocomplete="off"
-     placeholder="passphrase or recovery key"> <button class="act">Unlock</button>
-     <p class="note" id="fine-error"></p></form>
-   <button class="act stop hidden" id="fine-lock" onclick="act('fine_lock')">Lock</button></div>
-  <div class="card"><h2>What it is worth</h2><p class="sub" id="fine-proof"></p></div>
-  <div class="card"><h2>What it records</h2><p class="sub">On top of the strict mode: which ninth of the screen I
-   click in, and a keyed fingerprint of the application, whose name never leaves the shell. Never a position, a
-   title or a content. Sealed: this computer writes them and only the passphrase opens them. Kept as long as the
-   traces. To delete everything: python -m fidus_lab.fine forget</p></div>
+  <div class="card"><h2>My key</h2><div class="hero" id="key-hero">-</div><p class="sub" id="key-sub"></p>
+   <form id="key-form" class="hidden"><input type="password" id="key-secret" class="secret" autocomplete="off" size="30"
+     placeholder="passphrase or recovery key" aria-label="passphrase or recovery key">
+     <button class="act">Unlock</button></form>
+   <button class="act hidden" id="key-lock" onclick="act('protect_lock')">Lock</button>
+   <div id="setup-1" class="hidden"><p><b>Step 1 of 3.</b> What to turn on:</p>
+    <label class="pick"><input type="checkbox" id="setup-audit" checked> <b>Audit journal</b>: a sealed record of
+     doubts and alarms, to check afterwards what happened</label>
+    <label class="pick"><input type="checkbox" id="setup-fine" checked> <b>Fine mode</b>: also learn where on the
+     screen I click and which application I use</label>
+    <button class="act" onclick="setupBegin()">Generate my passphrase</button></div>
+   <div id="setup-2" class="hidden"><p><b>Step 2 of 3.</b> Save these two now. They are not kept anywhere and cannot
+     be shown again.</p>
+    <p class="sub">Passphrase, for every day: in a password manager</p>
+    <p><code id="setup-pass"></code> <button class="link" onclick="copy('setup-pass')">copy</button></p>
+    <p class="sub">Recovery key, if the passphrase is lost: on paper, away from this computer</p>
+    <p><code id="setup-rec"></code> <button class="link" onclick="copy('setup-rec')">copy</button></p>
+    <label class="pick"><input type="checkbox" id="setup-saved" onchange="$('setup-next').disabled = !this.checked">
+     I have saved both</label>
+    <button class="act" id="setup-next" onclick="setupStep(3)" disabled>Next</button></div>
+   <form id="setup-3" class="hidden"><p><b>Step 3 of 3.</b> Give them back, from where you saved them.</p>
+    <p><input type="password" id="setup-pass2" class="secret" autocomplete="off" size="36" placeholder="passphrase" aria-label="passphrase"></p>
+    <p><input id="setup-rec2" class="secret" autocomplete="off" maxlength="4" size="26" placeholder="last 4 characters of the recovery key" aria-label="last 4 characters of the recovery key"></p>
+    <button type="button" class="link" onclick="setupStep(2)">back</button> <button class="act">Finish</button></form>
+   <p class="note" id="key-error"></p></div>
+  <div class="card"><h2>Audit journal</h2><p class="sub" id="prot-audit"></p>
+   <button class="act hidden" id="audit-on" onclick="protect('protect_enable', {what: 'audit'})">Turn on</button>
+   <button class="link hidden" id="audit-off" onclick="forget('audit', 'Turn the audit journal off and delete every entry?')">turn off and delete</button></div>
+  <div class="card"><h2>Fine mode</h2><p class="sub" id="fine-sub"></p><p class="sub" id="fine-proof"></p>
+   <button class="act hidden" id="fine-on" onclick="protect('protect_enable', {what: 'fine'})">Turn on</button>
+   <button class="link hidden" id="fine-off" onclick="forget('fine', 'Turn the fine mode off and delete all it recorded?')">turn off and delete</button>
+   <p class="sub" style="margin-top:10px">Records which ninth of the screen I click in, and a keyed fingerprint of
+   the application, whose name never leaves the shell. Never a position, a title or a content.</p></div>
  </div>
 </section>
 </main>
@@ -571,7 +613,7 @@ _PAGE = """<!doctype html>
 <script>
 const $ = id => document.getElementById(id);
 const S = {segments: [], status: {}, learning: null, guests: [], history: [], live_hour: null};
-const TABS = ['now', 'timeline', 'questions', 'learning', 'guests', 'fine'];
+const TABS = ['now', 'timeline', 'questions', 'learning', 'guests', 'protection'];
 let rangeDays = 30;
 function showTab(name) {
   document.querySelectorAll('nav button[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === name));
@@ -674,9 +716,6 @@ function renderStatus() {
     (st.population_reference ? ', guest population in use' : '') +
     (st.restored_from ? ', restored model: the stored days no longer support a fresh one' : '')
     : 'waiting for the first fit';
-  $('audit-line').textContent = st.audit ? 'On. Decisions are sealed to the audit key: this computer writes ' +
-    'them and cannot read them back. To open them: python -m fidus_lab.audit extract' :
-    'Off. To keep a sealed record of doubts and alarms, run: python -m fidus_lab.audit init';
   const c = st.criteria || {}, names = {volume: 'C1 volume', stability: 'C2 stability',
     coverage: 'C4 days covered', performance: 'C3 measured performance'};
   $('criteria').innerHTML = '';
@@ -728,6 +767,7 @@ function renderTimeline() {
   const fits = of('fit'), hours = of('hour'), curves = of('curve');
   const first = S.history.length ? fmtWhen(new Date(S.history[0].w).getTime()) : null;
   $('tl-note').textContent = first ? ` history kept since ${first}` : ' no history yet: it fills after the first refit';
+  renderMoments(hours, from);
   const xf = rangeDays > 1 ? fmtDay : fmtWhen;
   const base = xs => ({xs, xFmt: xf, xLabel: 'when', gap: rangeDays > 1 ? 6 * HOUR : 2 * HOUR});
   const fx = fits.map(l => l.x), c = l => l.criteria || {};
@@ -815,29 +855,156 @@ function renderGuests() {
     ((S.status || {}).population_reference ? '' : ' Not used yet: one person is not a population, it takes two sessions.');
   $('pop-forget').classList.toggle('hidden', !pop);
 }
-$('fine-secret').onfocus = () => act('secret_typed');
-$('fine-form').onsubmit = async e => {
-  e.preventDefault();
-  const secret = $('fine-secret').value; $('fine-secret').value = '';
-  $('fine-error').textContent = 'Checking...';
-  const r = await fetch('/api/action/fine_unlock', {method: 'POST',
-    headers: {'Content-Type': 'application/json'}, body: JSON.stringify({secret})});
-  $('fine-error').textContent = r.ok ? '' : await r.text();
-};
-function renderFine() {
-  const f = (S.status || {}).fine, p = f && f.proof;
-  $('fine-hero').textContent = !f ? 'Off' : f.unlocked ? 'Unlocked' : 'Locked';
-  $('fine-sub').textContent = !f ? 'To set it up, in a terminal: python -m fidus_lab.fine init' :
+// --- my key, the fine mode and the audit journal
+async function post(name, body) {
+  const r = await fetch('/api/action/' + name, {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body || {})});
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function protect(name, body, busy) {
+  $('key-error').textContent = busy || '';
+  try { const r = await post(name, body); $('key-error').textContent = ''; return r; }
+  catch (e) { $('key-error').textContent = e.message; return null; }
+}
+function forget(what, question) {
+  if (!confirm(question + ' This cannot be undone.')) return;
+  if (what === 'audit') closeAudit();
+  protect('protect_forget', {what});
+}
+// Keys typed in these fields stay out of the recording.
+document.querySelectorAll('input.secret').forEach(x => x.onfocus = () => act('secret_typed'));
+$('key-form').onsubmit = e => { e.preventDefault();
+  const secret = $('key-secret').value; $('key-secret').value = '';
+  protect('protect_unlock', {secret}, 'Checking...'); };
+let step = 1;
+function setupStep(n) { step = n; $('key-error').textContent = ''; render();
+  if (n === 3) $('setup-pass2').focus(); }
+async function setupBegin() {
+  if (!$('setup-fine').checked && !$('setup-audit').checked) {
+    $('key-error').textContent = 'Choose at least one.'; return; }
+  const r = await protect('protect_begin'); if (!r) return;
+  $('setup-pass').textContent = r.passphrase; $('setup-rec').textContent = r.recovery;
+  $('setup-saved').checked = false; $('setup-next').disabled = true; setupStep(2);
+}
+async function copy(id) {
+  const r = document.createRange(); r.selectNodeContents($(id));
+  getSelection().removeAllRanges(); getSelection().addRange(r);
+  try { await navigator.clipboard.writeText($(id).textContent); } catch { document.execCommand('copy'); }
+}
+$('setup-3').onsubmit = async e => { e.preventDefault();
+  const r = await protect('protect_finish', {passphrase: $('setup-pass2').value, recovery: $('setup-rec2').value,
+    fine: $('setup-fine').checked, audit: $('setup-audit').checked}, 'Checking...');
+  if (!r) return;
+  for (const id of ['setup-pass', 'setup-rec']) $(id).textContent = '';
+  for (const id of ['setup-pass2', 'setup-rec2']) $(id).value = '';
+  setupStep(1); };
+function renderProtection() {
+  const st = S.status || {}, k = st.protection, f = st.fine, p = f && f.proof;
+  const show = (id, on) => $(id).classList.toggle('hidden', !on);
+  $('key-hero').textContent = !k ? '-' : !k.key ? 'Not set up' : k.unlocked ? 'Unlocked' : 'Locked';
+  $('key-sub').textContent = !k ? 'Only with the live detector.' : !k.key ?
+    'Two options, off by default. What they record is sealed: this computer writes it and only my passphrase opens it.' :
+    k.unlocked ? 'The detector may read what is sealed, until I lock it or it restarts.' :
+    'Recording goes on, but nothing sealed can be read: the fine mode does not learn and the journal stays closed. ' +
+    'Give the passphrase once after each start of the detector.';
+  for (const n of [1, 2, 3]) show('setup-' + n, k && !k.key && step === n);
+  show('key-form', k && k.key && !k.unlocked); show('key-lock', k && k.unlocked);
+  const audit = k && k.audit;
+  $('prot-audit').textContent = audit === 'elsewhere' ? 'On, sealed to an auditor who opens it on their own computer.' :
+    audit ? 'On. To read it or take an extract: Timeline tab.' :
+    'Off. A sealed record of doubts and alarms; changing or removing an entry shows.';
+  show('audit-on', k && k.key && !audit); show('audit-off', audit);
+  show('fine-on', k && k.key && !f); show('fine-off', f);
+  $('fine-sub').textContent = !f ? 'Off.' :
     (f.answers === false ? 'The shell extension does not answer: log out and in again to load its new version. ' : '') +
-    (f.unlocked ? `${f.clicks} clicks and ${f.apps} applications learned, over ${f.days} day(s).` :
-     `Recording, sealed, ${f.days} day(s) so far. Nothing is learned from it until it is unlocked.`);
-  $('fine-form').classList.toggle('hidden', !f || f.unlocked);
-  $('fine-lock').classList.toggle('hidden', !f || !f.unlocked);
-  $('fine-proof').textContent = !f ? 'Nothing measured: the mode is off.' :
-    !p ? 'Not measured yet.' : !p.stretches ?
-    `Not measurable yet: ${p.days} of 5 days, ${p.guests} of 2 guests who agreed to it. Until then it has no say.` :
+    (f.unlocked ? `On: ${f.clicks} clicks and ${f.apps} applications learned, over ${f.days} day(s).` :
+     `On: ${f.days} day(s) recorded, learned from once unlocked.`);
+  $('fine-proof').textContent = !f ? '' :
+    !p ? 'What it is worth: not measured yet, so it has no say.' : !p.stretches ?
+    `What it is worth: not measurable yet, ${p.days} of 5 days and ${p.guests} of 2 guests who agreed to it. Until then it has no say.` :
     `Guests caught: ${p.caught_strict} of ${p.stretches} without it, ${p.caught_fine} with it. False alarms on me: ` +
     `${p.alarms_strict} without, ${p.alarms_fine} with. ` + (p.stands ? 'It counts.' : 'Not enough: it has no say.');
+}
+
+// --- one line per day: hours of use, and the moments that looked like someone else
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const MARKS = {other: ['not me', 'var(--critical)'], unsure: ['alarm, no answer', 'var(--warning)'],
+  me: ['alarm, it was me', 'var(--text-muted)'], doubt: ['doubt, lifted', 'var(--series-2)'],
+  guest: ['declared guest', 'var(--series-1)']};
+const markOf = m => m.kind !== 'alarm' ? m.kind : m.guest ? 'guest' : MARKS[m.answer] ? m.answer : 'unsure';
+function dayMap(el, hours, moments, from) {
+  const L = 60, R = 8, T = 18, ROW = 20, W = Math.max(el.clientWidth || 800, 320), X = h => L + h / 24 * (W - L - R);
+  const start = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const next = d => { const n = new Date(d); n.setDate(n.getDate() + 1); return n.getTime(); };
+  const at = t => { const d = new Date(t); return d.getHours() + d.getMinutes() / 60; };
+  hours = hours.filter(h => h.x >= from);
+  moments = moments.map(m => ({...m, a: new Date(m.from).getTime(), b: new Date(m.to).getTime()})).filter(m => m.b >= from);
+  const all = hours.map(h => h.x).concat(moments.map(m => m.a));
+  if (!all.length) { el.innerHTML = '<p class="muted">Nothing over this period.</p>'; return; }
+  const days = []; for (let d = start(Math.min(...all)); d <= Date.now(); d = next(d)) days.push(d);
+  days.reverse();
+  const y = new Map(days.map((d, i) => [d, T + i * ROW])), H = T + days.length * ROW + 4;
+  let g = '';
+  for (let h = 0; h <= 24; h += 3) g += `<line x1="${X(h)}" x2="${X(h)}" y1="${T}" y2="${H - 4}" stroke="var(--grid)"/>` +
+    `<text x="${X(h)}" y="12" text-anchor="${h === 24 ? 'end' : 'middle'}">${h} h</text>`;
+  for (const d of days) g += `<text x="${L - 8}" y="${y.get(d) + 14}" text-anchor="end">${esc(fmtDay(d))}</text>`;
+  for (const h of hours) { const top = y.get(start(h.x)); if (top == null) continue;
+    const tip = `${fmtWhen(h.x)}\\nconfidence it is me: ${pct(h.conf)}` + (h.alarms ? `\\nalarms: ${h.alarms}` : '');
+    g += `<rect x="${X(new Date(h.x).getHours())}" y="${top + 3}" width="${(W - L - R) / 24 - 1}" height="${ROW - 6}" rx="2" ` +
+      `fill="var(--series-3)" fill-opacity="${(0.15 + 0.6 * Math.max(0, h.conf ?? 0)).toFixed(2)}" data-tip="${esc(tip)}"/>`; }
+  const seen = new Set();
+  for (const m of moments) { const k = markOf(m), [name, color] = MARKS[k]; seen.add(k);
+    const tip = `${name}\\n${fmtWhen(m.a)}` + (m.b > m.a ? ` to ${fmtWhen(m.b)}` : '') + (m.why && m.why.length ? '\\n' + m.why.join(', ') : '');
+    for (let d = start(m.a); d <= m.b; d = next(d)) { const top = y.get(d); if (top == null) continue;
+      const x0 = X(m.a > d ? at(m.a) : 0), x1 = X(m.b < next(d) ? at(m.b) : 24), w = Math.max(5, x1 - x0);
+      g += `<rect x="${Math.min(x0, W - R - w)}" y="${top + 1}" width="${w}" height="${ROW - 2}" rx="2" fill="${color}" ` +
+        `stroke="var(--surface-1)" data-tip="${esc(tip)}"/>`; } }
+  el.innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="one line per day">${g}</svg><div class="legend">` +
+    `<span><i class="box" style="background:var(--series-3)"></i>in use</span>` + [...seen].map(k =>
+    `<span><i class="box" style="background:${MARKS[k][1]}"></i>${MARKS[k][0]}</span>`).join('') + '</div>';
+}
+let audit = null;
+const KIND_TEXT = /*AUDIT_MESSAGES*/{};
+const weighedText = w => Object.entries(w || {}).map(([k, v]) => `${k} ${v} dB`);
+function closeAudit() { audit = null; $('audit-view').classList.add('hidden'); }
+async function openAudit() {
+  $('audit-error').textContent = 'Opening...';
+  try { audit = await post('audit_open'); $('audit-error').textContent = ''; }
+  catch (e) { $('audit-error').textContent = e.message; return; }
+  const rows = $('audit-rows'); rows.innerHTML = '';
+  for (const e of [...audit.entries].reverse()) { if (e.k === 'hour') continue;
+    const tr = document.createElement('tr');
+    tr.append(td(new Date(e.t).toLocaleString([], {dateStyle: 'short', timeStyle: 'short'})),
+      td((KIND_TEXT[e.k] || e.k) + (e.answer ? ': ' + (ANSWER[e.answer] || e.answer) : '') + (e.reason ? ': ' + e.reason : '') +
+        (e.guest ? ' (guest)' : ''), 'reasons'),
+      td(e.confidence == null ? '' : e.confidence + ' %'), td(weighedText(e.weighed).join(', '), 'muted reasons'));
+    rows.append(tr); }
+  render();
+}
+$('audit-form').onsubmit = async e => { e.preventDefault(); $('audit-done').textContent = '';
+  try { const r = await post('audit_extract', {reason: $('audit-reason').value, since: $('audit-since').value, until: $('audit-until').value});
+    const a = document.createElement('a'); a.download = r.name; a.href = 'data:application/zip;base64,' + r.zip; a.click();
+    $('audit-done').textContent = `${r.entries} entries, journal ${r.intact ? 'intact' : 'NOT intact'}`;
+  } catch (err) { $('audit-done').textContent = err.message; } };
+function renderMoments(hours, from) {
+  const k = (S.status || {}).protection || {}, q = (S.status || {}).doubts || {};
+  dayMap($('tl-map'), hours, q.moments || [], from);
+  if (audit && !k.unlocked) closeAudit();
+  const mine = k.audit === 'mine';
+  $('audit-line').textContent = !k.audit ? 'Off. To keep a sealed record of doubts and alarms: Protection tab.' :
+    !mine ? 'On, sealed to an auditor who opens it on their own computer.' :
+    k.unlocked ? 'The sealed record: more complete than the map above, and it shows if someone changed it.' :
+    'On and locked. Unlock it in the Protection tab to read it.';
+  $('audit-open').classList.toggle('hidden', !(mine && k.unlocked));
+  $('audit-open').textContent = audit ? 'Read it again' : 'Open the journal';
+  $('audit-view').classList.toggle('hidden', !audit);
+  if (!audit) return;
+  $('audit-state').textContent = audit.problems.length ? 'NOT intact: ' + audit.problems.join('; ') :
+    `Intact. ${audit.entries.length} entries.`;
+  $('audit-state').className = audit.problems.length ? 'out-alert' : '';
+  dayMap($('audit-map'), audit.entries.filter(e => e.k === 'hour').map(e => ({x: new Date(e.hour).getTime(), conf: e.confidence / 100})),
+    audit.moments.map(m => ({...m, why: weighedText(m.weighed)})), from);
 }
 const ANSWER = {me: 'me', other: 'not me', none: 'no answer'};
 function renderQuestions() {
@@ -863,7 +1030,7 @@ function render() { if (pending) return; pending = true; requestAnimationFrame((
   if (!$('tab-timeline').classList.contains('hidden')) renderTimeline();
   if (!$('tab-questions').classList.contains('hidden')) renderQuestions();
   if (!$('tab-learning').classList.contains('hidden')) renderLearning();
-  if (!$('tab-fine').classList.contains('hidden')) renderFine();
+  if (!$('tab-protection').classList.contains('hidden')) renderProtection();
   if (!$('tab-guests').classList.contains('hidden')) renderGuests(); }); }
 Object.assign(S, /*INITIAL*/{}); S.status = S.status || {}; S.guests = S.guests || [];
 S.segments = S.segments || []; S.history = S.history || []; render();

@@ -1,15 +1,18 @@
 """The audit journal: what the detector decided, for someone to check later.
 
-    python -m fidus_lab.audit init                     at home: makes my audit key
+    python -m fidus_lab.audit init                     at home: sealed to my own key
     python -m fidus_lab.audit init --company AUDITOR.pub    the auditor made theirs
     python -m fidus_lab.audit keygen KEY.pem           what the auditor runs, elsewhere
     python -m fidus_lab.audit status
-    python -m fidus_lab.audit extract --key KEY.pem --reason TEXT --out DIR
+    python -m fidus_lab.audit extract [--key KEY.pem] --reason TEXT --out DIR
 
-Off until `init`. The computer then writes entries it cannot read back: each
-one is sealed to the audit public key, and only the private key, behind its
-own passphrase, opens them. That key opens nothing else: not my model, not my
-traces, which stay under the keyring key.
+At home the console does all of it (tab Protection, then Timeline); the key is
+mine (fidus_lab.owner_key), the one of the fine mode.
+
+Off until I set it up. The computer then writes entries it cannot read back: each
+one is sealed to a public key, and only the private key, behind a passphrase,
+opens them. An auditor's key opens nothing else: not my model, not my traces,
+which stay under the keyring key.
 
 **Tampering.** Each entry carries a MAC whose key is replaced by its own hash
 right after use. Whoever takes over my session finds the current key only:
@@ -48,6 +51,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import vault
+from .owner_key import OwnerKey
 from .privacy import ask_secret
 from .sealbox import b64 as _b64
 from .sealbox import load_key, make_key, open_with, seal_to
@@ -154,7 +158,7 @@ class Journal:
             {"n": n, "key": _b64(key), "said": said or {}}).encode("utf-8"))
 
     @contextlib.contextmanager
-    def _locked(self) -> Iterator[None]:
+    def locked(self) -> Iterator[None]:
         # The daemon and the command line both write.
         fd = os.open(self.dir / "lock", os.O_WRONLY | os.O_CREAT, 0o600)
         try:
@@ -200,7 +204,7 @@ class Journal:
         if info["profile"] == COMPANY and kind == "running":
             now = now.replace(hour=0, minute=0)  # the day only, not the first login
         entry = {"t": now.strftime("%Y-%m-%dT%H:%MZ"), "k": kind} | fields
-        with self._locked():
+        with self.locked():
             state = json.loads(vault.read_bytes(self.dir / "state"))
             n, key = int(state["n"]), base64.b64decode(state["key"])
             said = state.get("said") or {}
@@ -229,6 +233,17 @@ class Journal:
         for p in old:
             p.unlink()
         return old
+
+    def delete(self) -> None:
+        """Remove the journal, and my key when nothing else is sealed to it."""
+        with self.locked():
+            for name in ["journal.json", "journal.tmp", "state", "state.tmp",
+                         *(f"{d}.jsonl" for d in self.days())]:
+                (self.dir / name).unlink(missing_ok=True)
+        (self.dir / "lock").unlink(missing_ok=True)
+        with contextlib.suppress(OSError):
+            self.dir.rmdir()
+        OwnerKey(self.dir.parent).forget_if_unused()
 
     def read(self, private, today: dt.date | None = None) -> "Reading":
         """Every entry that proves genuine, and what is wrong with the rest."""
@@ -290,6 +305,54 @@ class Reading:
     problems: list[str]
 
 
+def moments(entries: list[dict]) -> list[dict]:
+    """The stretches worth looking at, for a timeline: each doubt until it was
+    lifted or became an alarm, with the answer given, and the guest sessions."""
+    out: list[dict] = []
+    doubt = alarm = guest = None
+
+    def close(m: dict | None, at: str) -> None:
+        if m is not None:
+            m["to"] = at
+            out.append(m)
+
+    for e in entries:
+        k, t = e["k"], e["t"]
+        if k == "doubt":
+            close(doubt, t)
+            doubt = {"from": t, "kind": "doubt", "weighed": e.get("weighed", {}),
+                     "guest": bool(e.get("guest"))}
+        elif k == "alarm":
+            alarm = (doubt or {"from": t}) | {"kind": "alarm", "weighed": e.get("weighed", {}),
+                                              "guest": bool(e.get("guest")), "answer": None,
+                                              "at": t}
+            doubt = None
+            close(alarm, t)
+        elif k == "answer":
+            if "asked" in e:  # an earlier answer, corrected
+                about = [m for m in out if m["kind"] == "alarm" and m["at"] <= e["asked"]]
+                if about:
+                    about[-1]["answer"] = e.get("answer")
+                    if e.get("answer") != "other":
+                        about[-1]["to"] = about[-1]["at"]
+            elif alarm is not None:
+                alarm["answer"] = e.get("answer")
+                if alarm["answer"] == "other":
+                    alarm["to"] = t  # they were there until I said so
+        elif k == "guest_start":
+            guest = {"from": t, "kind": "guest"}
+        elif k == "guest_stop":
+            close(guest, t)
+            guest = None
+        elif k in ("cleared", "stop", "start"):
+            # After a crash there is no "stop": the doubt ended before this.
+            close(doubt, doubt["from"] if doubt and k == "start" else t)
+            doubt = None
+    for m in (doubt, guest):
+        close(m, entries[-1]["t"] if entries else "")
+    return sorted(out, key=lambda m: m["from"])
+
+
 # --- the extract -----------------------------------------------------------------------
 
 
@@ -304,9 +367,10 @@ def timesketch(e: dict, journal_id: str) -> dict:
             "journal": journal_id} | rest
 
 
-def extract(reading: Reading, out: Path, reason: str, since: str | None = None,
-            until: str | None = None, now: dt.datetime | None = None) -> dict:
-    """Write `timeline.jsonl` and `manifest.json` into a new folder."""
+def build_extract(reading: Reading, reason: str, since: str | None = None,
+                  until: str | None = None,
+                  now: dt.datetime | None = None) -> tuple[dict, dict[str, str]]:
+    """The manifest, and the two files of an extract by name."""
     if not reason.strip():
         raise ValueError("an extract needs a reason")
     for d in (since, until):
@@ -328,9 +392,16 @@ def extract(reading: Reading, out: Path, reason: str, since: str | None = None,
         "note": "Pseudonymous data about one person. A doubt or an alarm is a statistical "
                 "statement about behaviour, not proof of who was there.",
     }
+    return manifest, {"timeline.jsonl": body,
+                      "manifest.json": json.dumps(manifest, indent=2) + "\n"}
+
+
+def extract(reading: Reading, out: Path, reason: str, since: str | None = None,
+            until: str | None = None, now: dt.datetime | None = None) -> dict:
+    """Write `timeline.jsonl` and `manifest.json` into a new folder."""
+    manifest, files = build_extract(reading, reason, since, until, now)
     out.mkdir(parents=True, mode=0o700)  # never into an existing folder
-    for name, text in (("timeline.jsonl", body), ("manifest.json",
-                                                  json.dumps(manifest, indent=2) + "\n")):
+    for name, text in files.items():
         fd = os.open(out / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write(text)
@@ -354,9 +425,11 @@ def _init(args, journal: Journal) -> None:
         if len(public) != 32:
             raise ValueError("not an audit public key")
     else:
-        public = make_key(Path(args.key), _passphrase(args.passphrase_file, twice=True))
-        print(f"Audit key: {args.key}\nCopy it off this computer. Without it and its "
-              "passphrase, nobody can read the journal.")
+        from .fine import create_key
+
+        key = OwnerKey(journal.dir.parent)
+        create_key(key, _passphrase(args.passphrase_file) if args.passphrase_file else None)
+        public = key.public
     jid = journal.create(public, COMPANY if args.company else HOME, args.keep_days)
     print(f"Journal id: {jid}\nKeep this id elsewhere: another id later means the journal "
           "was replaced.\nRestart the detector to start writing: "
@@ -371,8 +444,6 @@ def main(argv: list[str]) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("init", help="start a journal on this computer")
     p.add_argument("--company", metavar="AUDITOR.pub", help="seal to this auditor's public key")
-    p.add_argument("--key", default=str(Path.home() / "fidusachates-audit-key.pem"),
-                   help="where to write my audit key (at home)")
     p.add_argument("--keep-days", type=int, default=KEEP_DAYS)
     p.add_argument("--passphrase-file")
     p = sub.add_parser("keygen", help="make an auditor's key pair")
@@ -380,7 +451,7 @@ def main(argv: list[str]) -> int:
     p.add_argument("--passphrase-file")
     sub.add_parser("status")
     p = sub.add_parser("extract", help="open the journal and write a timeline")
-    p.add_argument("--key", required=True)
+    p.add_argument("--key", help="the auditor's private key; without it, my own key")
     p.add_argument("--reason", required=True)
     p.add_argument("--out", required=True, help="a new folder")
     p.add_argument("--since", metavar="YYYY-MM-DD")
@@ -408,7 +479,9 @@ def main(argv: list[str]) -> int:
             print(f"journal {i['id']}, {i['profile']}, kept {i['keep_days']} days, "
                   f"{len(journal.days())} day(s) of sealed entries")
         else:
-            reading = journal.read(load_key(Path(args.key), _passphrase(args.passphrase_file)))
+            secret = _passphrase(args.passphrase_file)
+            reading = journal.read(load_key(Path(args.key), secret) if args.key else
+                                   OwnerKey(Path(args.data)).open(secret))
             m = extract(reading, Path(args.out), args.reason, args.since, args.until)
             try:
                 journal.write("opened", reason=args.reason.strip(), since=args.since,
