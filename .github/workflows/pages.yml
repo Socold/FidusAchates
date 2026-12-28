@@ -25,6 +25,10 @@ jobs:
         run: python3 research/figures/build.py --check
       - name: Build
         run: python3 site/build.py --out _site
+      - name: Fonts and PDF tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-noto-core poppler-utils
+      - name: PDF of each publication
+        run: python3 site/pdf.py --site _site --chrome "google-chrome --no-sandbox"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

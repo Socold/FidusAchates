@@ -1,6 +1,9 @@
 """The published figures match the committed results, and the web site built from
 the Markdown files is complete and self-contained."""
 
+import base64
+import hashlib
+import importlib.util
 import re
 import subprocess
 import sys
@@ -12,6 +15,13 @@ from urllib.parse import urldefrag
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def site_build():
+    spec = importlib.util.spec_from_file_location("site_build", ROOT / "site/build.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def _run(script, *args):
@@ -64,7 +74,9 @@ def test_internal_links_and_anchors_resolve(site):
             if re.match(r"(https?|mailto):", href):
                 continue
             path, anchor = urldefrag(href)
-            path = path.partition("?")[0]
+            if path.endswith(".pdf"):  # printed later by site/pdf.py
+                assert path == site_build().pdf_name(str(page.parent.relative_to(out)))
+                continue
             target = (page.parent / path).resolve() if path else page
             if target.is_dir():
                 target /= "index.html"
@@ -77,12 +89,21 @@ def test_the_site_loads_nothing_from_elsewhere(site):
     out, pages = site
     for refs in pages.values():
         assert not [x for x in refs.loads if x.startswith(("http:", "//", "data:"))]
-        assert all(s == "application/ld+json" or re.fullmatch(r"(\.\./)*share\.js\?v=[0-9a-f]{10}", s) for s in refs.scripts)
-        assert any(re.search(r"style\.css\?v=[0-9a-f]{10}$", x) for x in refs.loads)
-    css = (out / "style.css").read_text(encoding="utf-8")
+        assert set(refs.scripts) <= {"application/ld+json", "module"}
+    css = (ROOT / "site/style.css").read_text(encoding="utf-8")
     assert "url(" not in css and "@import" not in css
-    script = (out / "share.js").read_text(encoding="utf-8")
+    script = (ROOT / "site/share.js").read_text(encoding="utf-8")
     assert not re.search(r"fetch|XMLHttp|sendBeacon|cookie|localStorage|https?:", script)
+
+
+def test_each_page_carries_its_own_style_and_allows_nothing_else(site):
+    out, pages = site
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        assert 'rel="stylesheet"' not in text and "<script src" not in text
+        inside = re.findall(r'<style>(.*?)</style>|<script type="module">(.*?)</script>', text, re.S)
+        allowed = re.findall(r"'sha256-([^']+)'", text.partition("<title>")[0])
+        assert allowed == [base64.b64encode(hashlib.sha256((a or b).encode()).digest()).decode() for a, b in inside]
 
 
 def _english():
@@ -118,14 +139,7 @@ def test_both_languages_give_the_same_numbers_and_no_decoration(path):
 
 
 def test_a_broken_link_stops_the_build(tmp_path):
-    sys.path.insert(0, str(ROOT / "site"))
-    try:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("site_build", ROOT / "site/build.py")
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-    finally:
-        sys.path.remove(str(ROOT / "site"))
+    mod = site_build()
     page = mod.Page("research/README.md", "", {})
     with pytest.raises(mod.BuildError):
         page.inline("[x](articles/none.md)")
