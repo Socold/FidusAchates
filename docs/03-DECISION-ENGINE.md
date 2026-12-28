@@ -130,7 +130,7 @@ Levels are bands of the CUSUM statistic. With the prior of -25 dB:
 
 The probabilities in this table are computed from the formula of section 2.2, and a unit test recomputes them: the table can no longer drift from the formula. `h` is **35 dB**, from the run length measured in the single-participant pilot: 0.6 false alarm per 8 hours.
 
-**Input from a virtual device does not count for identity**, neither learned nor judged: its timing is the program's. A mouse button that Solaar turned into a shortcut, held 0 ms, was accusing the user. The Attribution channel still sees it. The run length was measured again with the rest of that day: 1.2 alarms per 8 hours, above the budget ([results](../research/results/2026-12-28-calibration/README.md)).
+**Input from a virtual device does not count for identity**, neither learned nor judged: its timing is the program's. A mouse button that Solaar turned into a shortcut, held 0 ms, was accusing the user. The Attribution channel still sees it. That such a button is used is a habit all the same: it is described in the console (A19) and not counted, until guests show whether it helps. The run length was measured again with the rest of that day: 1.2 alarms per 8 hours, above the budget ([results](../research/results/2026-12-28-calibration/README.md)).
 
 **Hysteresis** (FR-62): going down a level requires dropping 3 dB below the rising threshold.
 

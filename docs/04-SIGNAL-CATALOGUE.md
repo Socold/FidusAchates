@@ -33,6 +33,7 @@
 | A16 | Shortcut repertoire | Set of shortcuts used and their relative frequency, recorded as one of 27 shortcut classes, never as keys (ADR-0012) | L | High | 3 | 4 |
 | A17 | Keyboard versus mouse | Share of actions done by keyboard rather than mouse for the same function | L | High | 3 | 4 |
 | A18 | Double letters | Cadence of consecutive repeated letters | L | Medium | 3 | 4 |
+| A19 | Programmed buttons | A mouse button that a program turns into a shortcut (Solaar, for example): which shortcut class, how often, in which category of application. Never how long the keys are held, which is the program's doing. **Observed only, not counted**: it may one day confirm the user, never accuse | L | Not measured | 3 | 2 |
 | A19 | Numeric keypad | Use of the keypad versus the digit row | L | High | 3 | 4 |
 | A20 | Punctuation and spaces | Delays around spaces and punctuation, double space after full stop | M | Medium | 3 | 4 |
 | A21 | Auto-repeat | Holding a key down to repeat, rather than successive presses | L | Medium | 3 | 4 |
