@@ -4,7 +4,7 @@ FidusAchates is an independent research project. This page explains where the re
 
 ## Data
 
-Error rates are measured on public corpora. The first studies use CMU for typing (51 people) and Balabit for the pointer (10 people). Since December 2026, Aalto, neuroQWERTY and Tappy are added for typing, and SapiMouse for the pointer. Anyone can download them and run the same calculation. They are not copied here.
+Error rates are measured on public corpora. The first studies use CMU for typing (51 people) and Balabit for the pointer (10 people). Since December 2026, Aalto, neuroQWERTY and Tappy are added for typing, and SapiMouse and a corpus of online tests (1,755 people) for the pointer. Anyone can download them and run the same calculation. They are not copied here.
 
 A pilot with a single participant is used to measure daily use, such as the number of false alarms. It describes one case and does not apply to other people. Each article states which data it uses.
 

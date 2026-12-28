@@ -86,9 +86,10 @@ A second channel, attribution, looks for remote or automated input from structur
 |---|---|---|---|
 | CMU keystroke benchmark [1] | 51 | One password, 400 repetitions each | Typing, concealment, forgery, remote delivery |
 | Balabit mouse challenge [16] | 10 | Remote administration sessions, 816 labelled test sessions | Pointer, reading habits, reference population |
+| Online tests [20] | 1,755, of which 964 used | Mouse events over days to years | Size of the reference, age of a model |
 | Single-participant pilot | 1, and 1 guest | Reduced traces: 79 clock hours with activity over 10 days for false alarms; one 14-minute guest session, pointer only | Nuisance, habits, case study |
 
-Neither corpus is redistributed. The pilot traces are personal data and are not published; only aggregates are ([how this research is done](../HOW.md)).
+No corpus is redistributed. The pilot traces are personal data and are not published; only aggregates are ([how this research is done](../HOW.md)).
 
 ### 4.2 Protocols
 
@@ -166,6 +167,8 @@ The alternative is a reference built from other people. On Balabit, with signals
 
 On the pilot machine, the same public reference does not widen the gap between the guest and the owner (1.65 dB per round of signals, against 1.73 with the fallback). It is therefore switched off. The level of 0.402 is not comparable with the 0.286 of section 5.1: signals and scoring differ.
 
+On a larger mouse corpus, two reference people lower the mean EER over ten windows from 0.319 to 0.247, and 150 people to 0.194. One person is not enough. At the threshold in use, however, false alarms rise from 3.2 to 13.2 per 8 hours with two people, and at equal nuisance two people bring no measurable gain. A model also ages: the EER goes from 0.113 in the first week to 0.242 after three to six months ([article](../articles/2026-12-28-long-run.md)).
+
 ### 5.4 Concealing, forging and relaying a rhythm (RQ4)
 
 With kloak at its default 100 ms, identification among 51 people falls from 48 to 22% on 11 keys, and is back at 68% after 220 keys. The corresponding EER is 0.062 (0.041 to 0.083), against 0.048 (0.029 to 0.067) without protection ([article](../articles/2026-11-04-kloak.md)).
@@ -230,7 +233,7 @@ Every figure is drawn by [`research/figures/build.py`](../figures/build.py) from
 
 Typing carries usable evidence without content; the pointer, as modelled, carries little; and a system that knows only its owner cannot recognise a stranger. In order of priority:
 
-1. Record at least two consenting guests on the same machine, typing and pointing.
+1. Record at least two consenting guests on the same machine, five if possible, typing and pointing, and measure false alarms with them as reference.
 2. Confirm the false-alarm rate on new days, with the setting frozen beforehand.
 3. Model the shape of pointer movements.
 4. Keep results per person in every study, so that each rate carries its interval.
@@ -257,3 +260,4 @@ Typing carries usable evidence without content; the pointer, as modelled, carrie
 17. E. B. Wilson, *Probable Inference, the Law of Succession, and Statistical Inference*, JASA 22(158), 1927, pp. 209-212. [doi:10.1080/01621459.1927.10502953](https://doi.org/10.1080/01621459.1927.10502953)
 18. C. J. Clopper and E. S. Pearson, *The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial*, Biometrika 26(4), 1934, pp. 404-413. [doi:10.1093/biomet/26.4.404](https://doi.org/10.1093/biomet/26.4.404)
 19. J. Huang, R. W. White and G. Buscher, *User See, User Point: Gaze and Cursor Alignment in Web Search*, CHI 2012, pp. 1341-1350. [doi:10.1145/2207676.2208591](https://doi.org/10.1145/2207676.2208591)
+20. A. Popkov, *Mouse Dynamics Dataset for Behavioral User Substitution Detection in Electronic Testing*, Mendeley Data, 2026, [doi:10.17632/3rfsbcmgfw.1](https://doi.org/10.17632/3rfsbcmgfw.1).

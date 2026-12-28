@@ -1007,7 +1007,8 @@ class Daemon:
         names = self.store.days()
         segments, days = self.store.load_owner()
         guests = self.store.load_guest_sessions()
-        curve = learning_curve(segments, guests, days=days, params=self.params)
+        curve = learning_curve(segments, guests, days=days, params=self.params,
+                               population=self._population(guests)[0])
         d = curve.as_dict()
         d["computed_at"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
         self.console.state.set_learning(d)

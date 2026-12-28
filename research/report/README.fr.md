@@ -86,9 +86,10 @@ Un second canal, l'attribution, recherche une saisie distante ou automatisée à
 |---|---|---|---|
 | Corpus de frappe CMU [1] | 51 | Un mot de passe, 400 répétitions chacune | Frappe, masquage, imitation, transmission à distance |
 | Corpus de souris Balabit [16] | 10 | Sessions d'administration à distance, 816 sessions de test étiquetées | Pointeur, habitudes de lecture, population de référence |
+| Tests en ligne [20] | 1 755, dont 964 utilisées | Événements de souris sur des jours à des années | Taille de la référence, âge d'un modèle |
 | Pilote à un seul participant | 1, et 1 invité | Traces réduites : 79 heures d'horloge avec activité sur 10 jours pour les fausses alarmes ; une session d'invité de 14 minutes, pointeur seul | Gêne, habitudes, étude de cas |
 
-Aucun des deux corpus n'est redistribué. Les traces du pilote sont des données personnelles et ne sont pas publiées ; seuls des agrégats le sont ([comment cette recherche est menée](../HOW.fr.md)).
+Aucun corpus n'est redistribué. Les traces du pilote sont des données personnelles et ne sont pas publiées ; seuls des agrégats le sont ([comment cette recherche est menée](../HOW.fr.md)).
 
 ### 4.2 Protocoles
 
@@ -166,6 +167,8 @@ L'autre solution est une référence construite à partir d'autres personnes. Su
 
 Sur la machine du pilote, la même référence publique n'élargit pas l'écart entre l'invité et le propriétaire (1,65 dB par tour de signaux, contre 1,73 avec la référence de repli). Elle est donc désactivée. Le niveau de 0,402 n'est pas comparable aux 0,286 de la section 5.1 : les signaux et le calcul diffèrent.
 
+Sur un corpus de souris plus grand, deux personnes de référence font passer l'EER moyen sur dix fenêtres de 0,319 à 0,247, et 150 personnes à 0,194. Une seule personne ne suffit pas. Au seuil utilisé, cependant, les fausses alarmes passent de 3,2 à 13,2 par 8 heures avec deux personnes, et à gêne égale deux personnes n'apportent aucun gain mesurable. Un modèle vieillit aussi : l'EER va de 0,113 la première semaine à 0,242 après trois à six mois ([article](../articles/2026-12-28-long-run.md)).
+
 ### 5.4 Masquer, imiter et relayer un rythme (RQ4)
 
 Avec kloak à ses 100 ms par défaut, l'identification parmi 51 personnes passe de 48 à 22 % sur 11 touches, et revient à 68 % après 220 touches. L'EER correspondant est de 0,062 (0,041 à 0,083), contre 0,048 (0,029 à 0,067) sans protection ([article](../articles/2026-11-04-kloak.fr.md)).
@@ -230,7 +233,7 @@ Chaque figure est tracée par [`research/figures/build.py`](../figures/build.py)
 
 La frappe porte des preuves utilisables sans contenu ; le pointeur, tel qu'il est modélisé, en porte peu ; et un système qui ne connaît que son propriétaire ne peut pas reconnaître un inconnu. Par ordre de priorité :
 
-1. Enregistrer au moins deux invités consentants sur la même machine, frappe et pointage.
+1. Enregistrer au moins deux invités consentants sur la même machine, cinq si possible, frappe et pointage, et mesurer les fausses alarmes avec eux comme référence.
 2. Confirmer le taux de fausses alarmes sur de nouveaux jours, avec un réglage figé à l'avance.
 3. Modéliser la forme des mouvements du pointeur.
 4. Conserver les résultats par personne dans chaque étude, pour que chaque taux porte son intervalle.
@@ -257,3 +260,4 @@ La frappe porte des preuves utilisables sans contenu ; le pointeur, tel qu'il es
 17. E. B. Wilson, *Probable Inference, the Law of Succession, and Statistical Inference*, JASA 22(158), 1927, pp. 209-212. [doi:10.1080/01621459.1927.10502953](https://doi.org/10.1080/01621459.1927.10502953)
 18. C. J. Clopper et E. S. Pearson, *The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial*, Biometrika 26(4), 1934, pp. 404-413. [doi:10.1093/biomet/26.4.404](https://doi.org/10.1093/biomet/26.4.404)
 19. J. Huang, R. W. White et G. Buscher, *User See, User Point: Gaze and Cursor Alignment in Web Search*, CHI 2012, pp. 1341-1350. [doi:10.1145/2207676.2208591](https://doi.org/10.1145/2207676.2208591)
+20. A. Popkov, *Mouse Dynamics Dataset for Behavioral User Substitution Detection in Electronic Testing*, Mendeley Data, 2026, [doi:10.17632/3rfsbcmgfw.1](https://doi.org/10.17632/3rfsbcmgfw.1).

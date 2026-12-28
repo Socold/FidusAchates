@@ -579,7 +579,7 @@ def reading_signals():
     return s.render(), [["Signal", "Mean EER", "Worst user"]] + [[n, f"{b:.3f}", f"{a:.3f}"] for n, a, b in rows]
 
 
-def _ranges(label, groups, caption, lo_v, hi_v, step, ref=None):
+def _ranges(label, groups, caption, lo_v, hi_v, step, ref=None, digits=3):
     """Point and 95% interval per row, rows in titled groups. A row is
     (name, value, low, high)."""
     n = sum(len(r) for _, r in groups)
@@ -603,9 +603,9 @@ def _ranges(label, groups, caption, lo_v, hi_v, step, ref=None):
             s.path([(X(lo), y), (X(hi), y)], "s-soft")
             for e in (lo, hi):
                 s.line(X(e), y - 5, X(e), y + 5, "s-soft", stroke_width=2)
-            s.dot(X(v), y, 5, "ink", tip=f"{name}: {v:.3f}, 95% CI {lo:.3f} to {hi:.3f}")
-            s.text(X(hi) + 9, y + 4, f"{v:.3f}", "v halo")
-            table.append([title, name, f"{v:.3f}", f"{lo:.3f} to {hi:.3f}"])
+            s.dot(X(v), y, 5, "ink", tip=f"{name}: {v:.{digits}f}, 95% CI {lo:.{digits}f} to {hi:.{digits}f}")
+            s.text(X(hi) + 9, y + 4, f"{v:.{digits}f}", "v halo")
+            table.append([title, name, f"{v:.{digits}f}", f"{lo:.{digits}f} to {hi:.{digits}f}"])
             y += 30
         y += 6
     s.text((x0 + x1) / 2, h - 10, caption, "cap", "middle")
@@ -660,7 +660,39 @@ def exposure():
     return svg, [["Family", "Fact inferred", "AUC", "95% CI"], *table]
 
 
-FIGURES = {"content-levels": content_levels, "transfer": transfer, "exposure": exposure,
+def long_run():
+    d = load("2026-12-28-long-run")
+    sizes = {"0": "Nobody", "1": "1 person", "2": "2 people", "5": "5 people", "20": "20 people", "150": "150 people"}
+    ages = {"under 1 week": "Under 1 week", "1 to 4 weeks": "1 to 4 weeks", "1 to 3 months": "1 to 3 months",
+            "3 to 6 months": "3 to 6 months", "6 to 12 months": "6 to 12 months", "over 12 months": "Over 12 months"}
+
+    def row(name, x):
+        return name, x["mean"], *x["ci95"]
+    groups = [("Other people in the reference", [row(n, d["reference_size"][k]["eer_10_windows"]) for k, n in sizes.items()]),
+              ("Age of the model", [row(n, d["age"][k]["fixed"]) for k, n in ages.items()])]
+    svg, table = _ranges("Equal error rate by size of the reference and age of the model", groups,
+                         "Equal error rate (0.5 is chance)", 0, 0.5, 0.1, ref=0.5)
+    return svg, [["Family", "Case", "EER", "95% CI"], *table]
+
+
+def long_run_alarms():
+    d = load("2026-12-28-long-run")["second_round"]
+    names = {"0": "Nobody", "2": "2 people", "5": "5 people", "150": "150 people"}
+
+    def rows(mode):
+        out = []
+        for k, n in names.items():
+            if k in d[mode]:
+                x = d[mode][k]["at_35"]["false_alarms"]
+                out.append((n, x["per_8h"], *x["ci95"]))
+        return out
+    svg, table = _ranges("False alarms by reference, model learned again each day or never",
+                         [("Learned again each day", rows("again")), ("Never learned again", rows("fixed"))],
+                         "False alarms per 8 active hours", 0, 40, 10, digits=1)
+    return svg, [["Family", "Case", "False alarms", "95% CI"], *table]
+
+
+FIGURES = {"long-run": long_run, "long-run-alarms": long_run_alarms, "content-levels": content_levels, "transfer": transfer, "exposure": exposure,
            "pipeline": pipeline, "eer-intervals": eer_intervals, "cmu-subjects": cmu_subjects,
            "kloak-averaging": kloak_averaging, "buffers": buffers, "forgery": forgery, "texture": texture,
            "vouch-cap": vouch_cap, "remote-hop": remote_hop, "synthetic-remedies": synthetic_remedies,
@@ -740,6 +772,14 @@ FRENCH = {
     "in-between rhythm": "rythme intermédiaire", "all usages": "tous usages", "per usage": "par usage",
     "Impostor sessions caught, with one model for all usages or one per usage. Synthetic data.":
         "Sessions d'imposteurs détectées, avec un modèle pour tous les usages ou un par usage. Données synthétiques.",
+    # long run
+    "Nobody": "Aucune", "1 person": "1 personne", "2 people": "2 personnes", "5 people": "5 personnes",
+    "20 people": "20 personnes", "150 people": "150 personnes", "Under 1 week": "Moins de 1 semaine",
+    "1 to 4 weeks": "1 à 4 semaines", "1 to 3 months": "1 à 3 mois", "3 to 6 months": "3 à 6 mois",
+    "6 to 12 months": "6 à 12 mois", "Over 12 months": "Plus de 12 mois",
+    "Other people in the reference": "Autres personnes dans la référence", "Age of the model": "Âge du modèle",
+    "Learned again each day": "Réappris chaque jour", "Never learned again": "Jamais réappris", "Case": "Cas",
+    "False alarms per 8 active hours": "Fausses alarmes par 8 heures d'activité",
     # content, transfer, exposure
     "Keys and times": "Touches et durées", "Keys, hand and times": "Touches, main et durées", "Kinds of keys and times": "Types de touches et durées", "Hand and times": "Main et durées",
     "Times only": "Durées seules", "same session": "même séance", "another day, same laptop": "un autre jour, même portable",

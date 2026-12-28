@@ -38,7 +38,8 @@ CONTEXT_MIN_KEYS = 1500
 CONTEXT_MIN_MOTIONS = 3000
 # Guests needed before their pooled data serves as the impostor reference. One
 # person is not a population: my own unusual windows look more like them than
-# like me, and are held against me.
+# like me, and are held against me. Two is also the smallest number that helps
+# whoever they are (research/results/2026-12-28-long-run).
 MIN_GUESTS = 2
 DEFAULT_BUDGETS_MIN = (2, 5, 10, 20, 40, 80, 160, 320, 640, 1280)
 # Readiness targets: what "ready" means on the curve. Detection counts only
@@ -292,10 +293,12 @@ def learning_curve(
     max_holdout_sessions: int = 12,
     days: list[int] | None = None,
     params: CriteriaParams = CriteriaParams(),
+    population: Population | None = None,
 ) -> LearningCurve:
     """The whole curve. `genuine` is my data in time order; `days`, when
     given, is the calendar day index of each segment (the trace has no
-    wall-clock, the daemon's daily files do)."""
+    wall-clock, the daemon's daily files do). `population` is the reference
+    in service, when it outlived the guests' own traces."""
     genuine = [s for s in genuine if s.records]
     if len(genuine) < 8:
         return LearningCurve(note="not enough of the owner's activity yet")
@@ -312,8 +315,12 @@ def learning_curve(
         impostors = [simulate_impostor(s, seed=i) for i, s in enumerate(held_sessions)]
 
     pool_seconds = active_seconds(enrol_pool)
+    # My own false alarms are counted with the reference in service: other
+    # people in the comparison catch more of them, and accuse me more too.
+    if population is None and len(guests) >= MIN_GUESTS:
+        population = Population.fit([seg for g in guests for seg in g])
     curve = LearningCurve(owner_minutes=active_seconds(genuine) / 60, impostor_kind=kind,
-                          population_reference=len(guests) >= MIN_GUESTS)
+                          population_reference=population is not None)
 
     # Enrolment criteria along the same budgets, from the tracker.
     tracker = EnrolmentTracker(params=params)
@@ -336,13 +343,13 @@ def learning_curve(
         n_days = len(set(days[:k])) if days else None
         enrolled = Enrolled.fit(enrol)
 
-        g_runs = [replay(enrolled.engine(), s) for s in held_sessions]
+        g_runs = [replay(enrolled.engine(population), s) for s in held_sessions]
         tested = sum(r.seconds for r in g_runs)
         i_runs = []
         for i, s in enumerate(impostors):
             # Leave-one-guest-out: the population reference never contains
             # the person being tested.
-            pop = None
+            pop = population if kind == "simulated" else None
             if kind == "guest" and len(guests) >= MIN_GUESTS:
                 pop = Population.fit([seg for j, g in enumerate(guests) if j != i for seg in g])
             i_runs.append(replay(enrolled.engine(pop), s))

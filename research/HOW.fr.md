@@ -4,7 +4,7 @@ FidusAchates est un projet de recherche indépendant. Cette page explique d'où 
 
 ## Données
 
-Les taux d'erreur sont mesurés sur des corpus publics. Les premières études utilisent CMU pour la frappe (51 personnes) et Balabit pour le pointeur (10 personnes). Depuis décembre 2026, Aalto, neuroQWERTY et Tappy s'y ajoutent pour la frappe, et SapiMouse pour le pointeur. Chacun peut les télécharger et refaire le même calcul. Ils ne sont pas copiés ici.
+Les taux d'erreur sont mesurés sur des corpus publics. Les premières études utilisent CMU pour la frappe (51 personnes) et Balabit pour le pointeur (10 personnes). Depuis décembre 2026, Aalto, neuroQWERTY et Tappy s'y ajoutent pour la frappe, et SapiMouse et un corpus de tests en ligne (1 755 personnes) pour le pointeur. Chacun peut les télécharger et refaire le même calcul. Ils ne sont pas copiés ici.
 
 Un pilote à un seul participant sert à mesurer l'usage quotidien, comme le nombre de fausses alarmes. Il décrit un cas et ne s'applique pas à d'autres personnes. Chaque article indique les données qu'il utilise.
 
