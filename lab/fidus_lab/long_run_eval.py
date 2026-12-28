@@ -160,8 +160,9 @@ def _people(work: str, bucket: int) -> list[dict]:
             first.setdefault(int(e[0] // 86400), i)
         recent = {d: [e for e in ev[max(0, i - ENROL):i] if e[0] >= (d - RETENTION_DAYS) * 86400]
                   for d, i in first.items() if d in by_day}
-        rolled = [([w[1:] for w in by_day[d]][:60], fit([w[2] for w in windows_of(recent[d])]))
-                  for d in _even(sorted(d for d in recent if len(recent[d]) >= 1000), 16)]
+        past = {d: [w[2] for w in windows_of(e)] for d, e in recent.items() if len(e) >= 1000}
+        rolled = [([w[1:] for w in by_day[d]][:60], fit(past[d]), past[d])
+                  for d in _even(sorted(past), 16)]
         out.append({"id": pid, "rolled": rolled, "model": fit([w[2] for w in enrol]), "enrol": [w[2] for w in enrol],
                     "own": [w[1:] for d in keep for w in by_day[d]][:300], "aged": aged,
                     "start": [w[2] for w in later[:RUN]]})
@@ -306,7 +307,7 @@ def _rolled(job: tuple[int, list[int], int]) -> dict | None:
     if len(days) < 4:
         return None
     theirs = [_G["people"][i]["start"] for i in impostors]
-    hours = [sum(s for s, _ in ws) / 3600 for ws, _ in days]
+    hours = [sum(s for s, _ in ws) / 3600 for ws, _, _ in days]
     out: dict = {"hours": sum(hours), "hours_second": sum(hours[half:])}
 
     def run(models: list[Model], size: int) -> dict:
@@ -315,7 +316,7 @@ def _rolled(job: tuple[int, list[int], int]) -> dict | None:
                                   Table({s: wide_reference(d) for s, d in model.items()}))
         cap = None if size else 1.0
         own = []
-        for (ws, _), model in zip(days, models, strict=True):
+        for (ws, _, _), model in zip(days, models, strict=True):
             a, b = side(model)
             own.append([total(score(w, a, b), cap) for _, w in ws])
         others = []
@@ -327,7 +328,7 @@ def _rolled(job: tuple[int, list[int], int]) -> dict | None:
                   statistics.fmean(alarms(v, h)[1] is not None for v in others)) for h in THRESHOLDS}
         return {"at": at, "eer10": eer_exact(sums(both), [x for v in others for x in sums(v)])}
 
-    fresh = [m for _, m in days]
+    fresh = [m for _, m, _ in days]
     out["again"] = {size: run(fresh, size) for size in (0, 2, 5, SIZES[-1])}
     out["fixed"] = {size: run([me["model"]] * len(days), size) for size in (0, 2, SIZES[-1])}
     out["personal"] = {}

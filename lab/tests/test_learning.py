@@ -1,4 +1,5 @@
 import time
+from dataclasses import replace
 
 from fidus_lab.learning import (
     Enrolled,
@@ -10,6 +11,7 @@ from fidus_lab.learning import (
 )
 from fidus_lab.segment import Segment
 from fidus_lab.synth import HabitualUser, Typist
+from fidus_lab.trace import EventKind, Record
 
 OWNER_KEYS = dict(hold_mu=11.4, hold_sigma=0.2, gap_mu=11.8, gap_sigma=0.25)
 GUEST_KEYS = dict(hold_mu=11.9, hold_sigma=0.2, gap_mu=12.3, gap_sigma=0.25)
@@ -124,3 +126,28 @@ def test_my_false_alarms_are_measured_with_the_reference_in_service(monkeypatch)
     kept = Population.fit(guests[0] + guests[1])  # the guests' traces are gone, their summary is not
     learning_curve(owner, None, budgets_min=(3,), population=kept)
     assert any(p is kept for p in used)
+
+
+def _with_injected_shortcuts(segs):
+    """A mouse button that a program turns into Ctrl and a letter, held 0 ms."""
+    out = []
+    for s in segs:
+        t = s.records[-1].time_us + 200_000
+        mod = next(r for r in s.records if r.event.kind == EventKind.KEY_DOWN)
+        extra = []
+        for kind in (EventKind.KEY_DOWN, EventKind.KEY_DOWN, EventKind.KEY_UP, EventKind.KEY_UP):
+            extra.append(Record(t, 30, True, replace(mod.event, kind=kind)))
+            t += 100
+        out.append(Segment(start_us=s.start_us, end_us=t, records=s.records + extra))
+    return out
+
+
+def test_keys_sent_by_a_program_say_nothing_about_my_hand():
+    owner = person(OWNER_KEYS, {}, 30, seed=3)
+    plain = person(OWNER_KEYS, {}, 10, seed=4)
+    injected = _with_injected_shortcuts(plain)
+    fitted = Enrolled.fit(owner)
+    a, b = fitted.engine(), fitted.engine()
+    assert [a.step(s).contributions for s in plain] == [b.step(s).contributions for s in injected]
+    # Nor are they learned as mine.
+    assert Enrolled.fit(_with_injected_shortcuts(owner)).modes == fitted.modes

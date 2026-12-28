@@ -37,7 +37,9 @@ measured on two public corpora (CMU keystroke, Balabit mouse).
 **Evidence so far.** In a single-participant pilot (79 hours, replayed), the
 engine raises 0.6 false alarm per 8 hours (95 % interval 0.2 to 1.3) and catches
 31 of 116 simulated impostors, with thresholds chosen on those same hours
-([results](research/results/2026-12-28-false-alarms/README.md)). It is a
+([results](research/results/2026-12-28-false-alarms/README.md)). It did not hold
+on the hours that followed: 1.2 per 8 hours over 82 hours, after one more
+correction ([results](research/results/2026-12-28-calibration/README.md)). It is a
 research instrument, not a protection to rely on. The methods, figures and
 limits are in the [research report](research/report/README.md), published with
 the articles at **<https://socold.github.io/FidusAchates/>**.

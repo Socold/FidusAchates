@@ -76,6 +76,7 @@ class Population:
     def fit(cls, segments: list[Segment]) -> "Population | None":
         if not segments:
             return None
+        segments = [s.by_hand() for s in segments]
         k = KeystrokeTemplate.fit(segments)
         p = PointerTemplate.fit(segments)
         h = HabitTemplate.fit(segments)
@@ -99,7 +100,7 @@ class Enrolled:
         # Days of data hold millions of pointer events, and the fits are pure
         # Python: an evenly spread subset keeps every period represented at a
         # bounded cost.
-        segments = spread(segments, max_segments)
+        segments = [s.by_hand() for s in spread(segments, max_segments)]
         # Units of about a minute of activity keep mode fitting affordable.
         chunk = max(1, len(segments) // 40)
         modes = fit_modes(segments, chunk=chunk) if segments else [KeystrokeTemplate()]

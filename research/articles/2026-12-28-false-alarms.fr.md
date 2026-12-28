@@ -28,7 +28,7 @@ Une somme de log-rapports de vraisemblance dépend des queues de chaque modèle,
 
 ### Limites
 
-Les limites et le seuil ont été choisis sur les jours présentés. Six alarmes forment un petit effectif. Les imposteurs simulés ne sont pas d'autres personnes.
+Les limites et le seuil ont été choisis sur les jours présentés. Six alarmes forment un petit effectif. Les imposteurs simulés ne sont pas d'autres personnes. Rejoué avec le reste de la dernière journée, le taux monte à 1,7 (section 6).
 
 ## 1. Observation
 
@@ -66,7 +66,15 @@ La limite sur ce qui accuse est proche des statistiques robustes : aucune observ
 
 L'objectif du projet est de moins d'une alarme par 8 heures. Il est atteint sur ces jours, pas démontré : l'intervalle monte jusqu'à 1,3. Une confirmation demande de nouveaux jours, un réglage figé à l'avance et une étiquette sur chaque alarme.
 
-## 6. Limites
+## 6. Suite : le résultat n'a pas tenu sur le reste de la journée
+
+Le soir même, le reste de la journée a été ajouté et tout a été rejoué : 17 alarmes en 82 heures d'horloge, soit 1,7 par 8 heures, dont 14 sur cette seule journée. L'objectif de moins d'une n'est donc pas atteint ([données](../results/2026-12-28-calibration/README.md)).
+
+Deux causes ont été trouvées. Un bouton de souris était programmé pour envoyer un raccourci par un clavier virtuel, avec des touches tenues 0 ms : le moteur y voyait une autre main. Ces entrées sont désormais écartées, ce qui donne 1,2 par 8 heures. L'autre cause demeure : un signal peut accuser de 10 dB mais confirmer de 1 dB seulement, si bien qu'un geste normal mais moins fréquent, comme un défilement lent, s'accumule contre le propriétaire. Environ un tiers des fenêtres avec défilement étaient dans ce cas.
+
+Donner moins de poids aux signaux qui accusent leur propriétaire a été testé. Il reste 1 alarme, mais seuls 9 imposteurs simulés sur 140 sont détectés au lieu de 44. À nombre d'alarmes proche, le résultat n'est pas meilleur : ce remède n'est pas retenu.
+
+## 7. Limites
 
 Un seul participant. Les limites et le seuil ont été choisis sur les jours où ils sont mesurés. Les intervalles sur la détection traitent les séquences comme indépendantes, ce qu'elles ne sont pas entièrement. Les imposteurs simulés sont des déformations d'une seule personne et mesurent une sensibilité, pas la détection d'autrui.
 

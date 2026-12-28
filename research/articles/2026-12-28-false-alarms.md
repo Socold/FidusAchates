@@ -28,7 +28,7 @@ A sum of log-likelihood ratios depends on the tails of each model, where the mod
 
 ### Limits
 
-Bounds and threshold were chosen on the days reported. Six alarms are a small count. Simulated impostors are not other people.
+Bounds and threshold were chosen on the days reported. Six alarms are a small count. Simulated impostors are not other people. Replayed with the rest of the last day, the rate rises to 1.7 (section 6).
 
 ## 1. Observation
 
@@ -66,7 +66,15 @@ The bound on what accuses is close in spirit to robust statistics: no observatio
 
 The project's target is fewer than one alarm per 8 hours. It is met on these days, not proven: the interval goes up to 1.3. Confirmation requires new days, a setting frozen beforehand and a label on each alarm.
 
-## 6. Limits
+## 6. Follow-up: the result did not hold on the rest of the day
+
+The same evening, the rest of the day was added and everything was replayed: 17 alarms in 82 clock hours, or 1.7 per 8 hours, 14 of them on that single day. The target of less than one is therefore not met ([data](../results/2026-12-28-calibration/README.md)).
+
+Two causes were found. A mouse button was set up to send a shortcut through a virtual keyboard, with keys held for 0 ms: the engine took this for another hand. Such input is now left out, which gives 1.2 per 8 hours. The other cause remains: a signal can accuse by 10 dB but confirm by 1 dB only, so a normal but less frequent gesture, such as slow scrolling, adds up against the owner. About a third of the windows with scrolling were in this case.
+
+Giving less weight to the signals that accuse their owner was tested. It leaves 1 alarm, but only 9 simulated impostors out of 140 are caught instead of 44. At a similar number of alarms it does no better, so it is not adopted.
+
+## 7. Limits
 
 One participant. The bounds and the threshold were chosen on the days they are measured on. The intervals on detection treat stretches as independent, which they are not entirely. The simulated impostors are distortions of one person and measure sensitivity, not detection of others.
 
