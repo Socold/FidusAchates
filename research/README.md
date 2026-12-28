@@ -35,10 +35,11 @@ The input-path study that several of these draw on is [docs/09-STUDY-INPUT-PATH.
 
 ## Open experiments
 
-1. **Real impostors on the same hardware**, several people, typing and pointing. This is the measurement every identity result waits for.
-2. **Texture in free text**: how much of the correlation structure survives pooling by digraph class.
-3. **Device enrolment**: polling grid and identity of the keyboard, measured on real hardware rather than simulated on CMU.
-4. **False positives of the unseen-input signal**: how often a touchscreen, a pen or a lock screen trips it.
+1. **False alarms on new days**: the target of less than one per 8 hours is not met in the pilot (1.2). It has to be measured on days recorded after the settings are fixed, with an answer to each alarm.
+2. **Real impostors on the same hardware**, several people, typing and pointing. This is the measurement every identity result waits for.
+3. **Texture in free text**: how much of the correlation structure survives pooling by digraph class.
+4. **Device enrolment**: polling grid and identity of the keyboard, measured on real hardware rather than simulated on CMU.
+5. **False positives of the unseen-input signal**: how often a touchscreen, a pen or a lock screen trips it.
 
 [HOW.md](HOW.md) explains how the research is done. [DATA-DICTIONARY.md](DATA-DICTIONARY.md) defines the fields of the results.
 

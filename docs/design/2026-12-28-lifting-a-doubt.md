@@ -40,6 +40,8 @@ So false alarms did not come from an old model. They came from the evidence itse
 
 The cause was one signal accusing without limit, and a reference made of a single guest ([results](../../research/results/2026-12-28-false-alarms/README.md)). Replayed on the same days, the detector goes from 8 alarms per 8 hours to **0.6**. Both reasons above are gone: the fresh model is now the better one (0.6 against 1.7), and it is the one in use, so windows given back by "It is me" reach the engine at the next refit.
 
+The rate of 0.6 did not hold once the rest of that day was added: 1.7, then 1.2 after one more correction ([results](../../research/results/2026-12-28-calibration/README.md)). Condition 1 of part 2 is therefore not met.
+
 ## Part 2: the hardened mode (not implemented)
 
 | Step | What happens |

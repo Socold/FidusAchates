@@ -15,7 +15,7 @@ D-Bus), both packaged by the distribution.
 |---|---|
 | `trace`, `segment`, `synth` | Reading reduced traces, cutting them into windows, synthetic data |
 | `experts/`, `signals`, `stats`, `evidence`, `engine` | From a window to evidence in decibans, then to a decision |
-| `context`, `opening`, `opening_learning`, `reading` | Habits: applications, what follows an unlock, reading (measured, not live) |
+| `context`, `opening`, `opening_learning`, `reading`, `programmed` | Habits: applications, what follows an unlock, reading (measured, not live), programmed mouse buttons (shown, not counted) |
 | `attribution`, `input_paths`, `policy`, `registry`, `sensitivity` | Human or automation, and what it was doing, as classes |
 | `enrolment`, `learning`, `drift`, `modes`, `profiles`, `poisoning` | Knowing when the model is ready, and staying so |
 | `daemon`, `live`, `console`, `overlay`, `history`, `doubt` | The live detector and its interfaces |
