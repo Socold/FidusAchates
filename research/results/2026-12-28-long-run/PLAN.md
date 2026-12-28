@@ -21,3 +21,13 @@ People are drawn once into groups that never overlap: 150 for reference, 200 for
 - If the EER rises by more than 0.03 with age, the maximum age of a model is written in the documentation.
 
 A takeover is simulated: windows of another person after the owner's. Each person probably used their own computer, so part of what is recognised is the hardware.
+
+## Second round, written after the first results
+
+The first round showed two things the plan had not foreseen. A reference made of other people halves the error but multiplies false alarms by about five at the same threshold, so the two are not compared at equal nuisance. And the model was fixed while the owner's windows run over months, whereas the program learns again from the last 30 days.
+
+1. **Learned again each day.** Up to 16 days per person. Before each one, the model is learned on the last 2,000 events of the previous 30 days (1,000 at least, otherwise the day is left out). The first model, never learned again, is scored on the same days.
+2. **Equal nuisance.** For no reference, 2, 5 and 150 people, the threshold is chosen on the tuning group among 25, 35, 50, 70, 100, 140, 200, 280 and 400 dB: the lowest with at most 1 false alarm per 8 hours. Takeovers caught are then compared on the test group. For 2 and 5 people, each owner gets one of the ten draws.
+3. **Threshold of each person.** The first half of the owner's days chooses the lowest threshold, from 35 dB, with at most 1 false alarm per 8 hours. If none does, the reference is not used. The second half measures the result, against no reference at 35 dB.
+
+Rule: the engine receives a personal threshold with its reference only if, on the second half, it catches more takeovers than no reference at 35 dB, with an interval that excludes zero, without more false alarms per 8 hours.
