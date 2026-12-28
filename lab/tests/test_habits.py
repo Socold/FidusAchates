@@ -158,12 +158,11 @@ def test_stream_reader_reassembles_short_reads():
     assert len(back) == 3 and back[0].event.dy == -1
 
 
-def test_pointing_habits_vouch_only_up_to_the_cap_without_population():
+def test_habits_vouch_only_up_to_the_cap_without_population():
     tpl = HabitTemplate.fit(person_segments(OWNER, 20, seed=1))
     seg = person_segments(OWNER, 1, seed=6)[0]
     capped, _ = HabitExpert().evidence(seg, tpl)
     free, _ = HabitExpert(fallback_vouch_cap_db=None).evidence(seg, tpl)
-    assert all(v >= -1.0 for k, v in capped.items() if k.startswith("B"))
-    # Shortcuts and applications are not pointer habits: untouched.
-    assert {k: v for k, v in capped.items() if not k.startswith("B")} == \
-        {k: v for k, v in free.items() if not k.startswith("B")}
+    # Shortcuts and applications as well as pointing.
+    assert capped == {k: max(v, -1.0) for k, v in free.items()}
+    assert any(v < -1.0 for v in free.values())

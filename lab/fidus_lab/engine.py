@@ -53,9 +53,21 @@ class IdentityEngine:
     # too: chatting in a game is still me, typing as I write.
     context_keystroke: dict[int, list[KeystrokeTemplate]] = field(default_factory=dict)
     context_pointer: dict[int, PointerTemplate] = field(default_factory=dict)
-    cusum_h: float = 25.0
-    prior_db: float = -10.0
-    keystroke_expert: KeystrokeExpert = field(default_factory=KeystrokeExpert)
+    # Alarm threshold, from the measured run length to a false alarm on my own
+    # traces (research/results/2026-12-28-false-alarms).
+    cusum_h: float = 35.0
+    # Prior of the displayed probability: P(impostor) = 0.5, where the bar
+    # turns red, is reached at S = 25 dB.
+    prior_db: float = -25.0
+    # Prior of the recognition meter: what it says before any evidence.
+    recognition_prior_db: float = -10.0
+    # The most one signal may accuse in one segment. Its observations come from
+    # one gesture or one scroll and the models' tails are not exact: without a
+    # bound, one odd flick of the wheel reached 120 dB and raised the alarm by
+    # itself.
+    accuse_cap_db: float = 10.0
+    keystroke_expert: KeystrokeExpert = field(
+        default_factory=lambda: KeystrokeExpert(fallback_vouch_cap_db=1.0))
     pointer_expert: PointerExpert = field(default_factory=PointerExpert)
     habit_expert: HabitExpert = field(default_factory=HabitExpert)
     fusion: LogisticFusion = field(default_factory=LogisticFusion)
@@ -112,14 +124,14 @@ class IdentityEngine:
             hev, hn = self.habit_expert.evidence(seg, self.habits, self.habits_reference)
             ev.update(hev)
             n += hn
-        return ev, n
+        return {k: min(v, self.accuse_cap_db) for k, v in ev.items()}, n
 
     def unlocked(self) -> None:
         """The screen was just unlocked: who is there is an open question, so
         recognition starts from even odds rather than from the prior. The
         suspicion already gathered stays, or locking and unlocking would be a
         way to erase it."""
-        self._recognition.r = min(self.recognition_bound_db, -self.prior_db)
+        self._recognition.r = min(self.recognition_bound_db, -self.recognition_prior_db)
 
     def add(self, evidence_db: float) -> bool:
         """Evidence that belongs to no segment (an opening), counted once.
@@ -172,7 +184,8 @@ class IdentityEngine:
 
     def _confidence(self) -> float:
         """P(the enrolled user) from the recognition meter and the prior."""
-        return 1.0 - probability_from_evidence(self._recognition.r, self.prior_db)
+        return 1.0 - probability_from_evidence(self._recognition.r,
+                                              self.recognition_prior_db)
 
     def reset(self) -> None:
         self._cusum.reset()

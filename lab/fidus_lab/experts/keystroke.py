@@ -88,6 +88,10 @@ class KeystrokeExpert:
     clamp_db: float = 6.0
     # At most this many observations' worth per signal and segment.
     n_eff_max: int = 20
+    # Without a population for its class, how much one signal may say "this is
+    # me" in one segment (see PointerExpert.fallback_vouch_cap_db). The engine
+    # sets it; None, the default, measures the bare expert.
+    fallback_vouch_cap_db: float | None = None
 
     def evidence(
         self,
@@ -103,17 +107,26 @@ class KeystrokeExpert:
         """
         per: dict[str, list[float]] = {}
         n = 0
+        referenced = set()
         for kc, dt in _hold_times(seg):
             e = self._one(dt, genuine.hold.get(int(kc)), reference.hold.get(int(kc)))
             key = f"A01_hold_{KeyClass(kc).name.lower()}"
+            if int(kc) in reference.hold:
+                referenced.add(key)
             per.setdefault(key, []).append(e)
             n += 1
         for dc, dt in _digraph_latencies(seg):
             e = self._one(dt, genuine.digraph.get(dc), reference.digraph.get(dc))
             key = f"A05_digraph_{dc}"
+            if dc in reference.digraph:
+                referenced.add(key)
             per.setdefault(key, []).append(e)
             n += 1
-        return {k: pooled(v, self.n_eff_max) for k, v in per.items()}, n
+        out = {k: pooled(v, self.n_eff_max) for k, v in per.items()}
+        cap = self.fallback_vouch_cap_db
+        if cap is not None:
+            out = {k: v if k in referenced else max(v, -cap) for k, v in out.items()}
+        return out, n
 
     def _one(self, x: float, g: Distribution | None, r: Distribution | None) -> float:
         # Need the genuine model; without an impostor model, fall back to a wide

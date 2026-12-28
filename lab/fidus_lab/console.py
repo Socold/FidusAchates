@@ -744,8 +744,9 @@ function renderLearning() {
   const ready = L.ready_at_minutes;
   $('ready-hero').textContent = ready != null ? `after ${fmtMin(ready)} of use` :
     pts.length ? 'not yet' : 'not enough data yet';
-  $('ready-sub').textContent = `${fmtMin(L.owner_minutes || 0)} of my active use collected. Ready means at least ` +
-    `90 % of the other person's sessions caught and at most 0.2 false alarm per hour on me.`;
+  $('ready-sub').textContent = `${fmtMin(L.owner_minutes || 0)} of my active use collected. Ready means at most ` +
+    `0.2 false alarm per hour on me, at least 80 % of my sessions recognised` +
+    (L.impostor_kind === 'guest' ? `, and at least 90 % of the other person's sessions caught.` : '.');
   $('curve-note').textContent = L.note || (L.impostor_kind === 'guest' ?
     `Impostors: ${pts.length ? pts[0].impostor_sessions : 0} real guest session(s)` +
     (L.population_reference ? ', tested one out against the others.' : '.') : '');
@@ -786,7 +787,8 @@ function renderGuests() {
   const pop = (S.status || {}).population;
   $('pop-line').textContent = !pop ? 'None: without guests, someone else is judged against a wide default, ' +
     'which only catches very different typists.' : `From ${pop.sessions} guest session(s), fitted ${pop.fitted_at}` +
-    (pop.kept ? ', kept after their sessions were deleted.' : '.');
+    (pop.kept ? ', kept after their sessions were deleted.' : '.') +
+    ((S.status || {}).population_reference ? '' : ' Not used yet: one person is not a population, it takes two sessions.');
   $('pop-forget').classList.toggle('hidden', !pop);
 }
 const ANSWER = {me: 'me', other: 'not me', none: 'no answer'};

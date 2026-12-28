@@ -49,6 +49,34 @@ def test_the_saved_model_stands_in_only_when_clearly_better():
                                         {"progress": 1.0, "ready": True})
 
 
+LEARNED = {"volume": 1.0, "stability": 1.0, "coverage": 1.0, "performance": 0.0}
+
+
+def test_a_weaker_curve_does_not_freeze_the_model():
+    saved = {"progress": 1.0, "ready": True}
+    assert not saved_model.prefer_saved({"progress": 0.75, "ready": False,
+                                         "criteria": LEARNED}, saved)
+    assert saved_model.prefer_saved({"progress": 0.7, "ready": False,
+                                     "criteria": LEARNED | {"coverage": 0.8}}, saved)
+
+
+def test_daemon_stays_ready_on_the_fresh_model(tmp_path):
+    from types import SimpleNamespace
+
+    from fidus_lab.daemon import Daemon
+
+    d = SimpleNamespace(model_path=tmp_path / "model.json", snapshots=None)
+    e = _enrolled()
+    fresh = {"progress": 0.75, "ready": False, "phase": "enrolment", "criteria": LEARNED}
+    # Never ready so far: still learning.
+    assert Daemon._fresh_or_saved(d, e, fresh)[1] == fresh
+    saved_model.save(d.model_path, e, {"progress": 1.0, "ready": True})
+    for _ in range(2):  # and the saved status carries it to the next refit
+        _, status = Daemon._fresh_or_saved(d, e, fresh)
+        assert status["ready"] and status["phase"] == "operational"
+        assert "restored_from" not in status and status["criteria"]["performance"] == 0.0
+
+
 def test_flagged_windows_follow_the_retention(tmp_path):
     st = Store(tmp_path, retention_days=30)
     seg = list(segment_trace(Typist(seed=1, **GEN).type_segment(30)))[0]
@@ -89,12 +117,13 @@ def test_the_data_folder_and_flagged_windows_are_mine_only(tmp_path):
 OTHER = dict(hold_mu=11.9, hold_sigma=0.25, gap_mu=12.1, gap_sigma=0.3)
 
 
-def _with_guest(tmp_path):
+def _with_guest(tmp_path, guests=1):
     st = Store(tmp_path)
-    g = st.new_guest("Alex", consent=True)
-    for i in range(4):
-        g.write(Typist(seed=i, **OTHER).type_segment(60, start_us=i * 60_000_000))
-    g.close()
+    for n in range(guests):
+        g = st.new_guest("Alex", consent=True)
+        for i in range(4):
+            g.write(Typist(seed=10 * n + i, **OTHER).type_segment(60, start_us=i * 60_000_000))
+        g.close()
     return st
 
 
@@ -115,11 +144,11 @@ def test_the_pooled_reference_outlives_the_purge_but_not_a_deletion(tmp_path):
 
     from fidus_lab.daemon import Daemon
 
-    st = _with_guest(tmp_path)
+    st = _with_guest(tmp_path, guests=2)
     d = SimpleNamespace(store=st, population_path=tmp_path / "population.json",
                         _refit_now=threading.Event())
     pop, meta = Daemon._population(d, st.load_guest_sessions())
-    assert pop is not None and meta["sessions"] == 1 and not meta["kept"]
+    assert pop is not None and meta["sessions"] == 2 and not meta["kept"]
     # The guest session is purged after the retention period: the summary stays.
     st.prune(today=dt.date.today() + dt.timedelta(days=40))
     assert st.load_guest_sessions() == []
@@ -129,3 +158,17 @@ def test_the_pooled_reference_outlives_the_purge_but_not_a_deletion(tmp_path):
     assert Daemon._population_forget(d, {}) == {"forgotten": True}
     assert d._refit_now.is_set()
     assert Daemon._population(d, []) == (None, None)
+
+
+def test_one_guest_is_not_a_population(tmp_path):
+    from types import SimpleNamespace
+
+    from fidus_lab.daemon import Daemon
+
+    st = _with_guest(tmp_path)
+    d = SimpleNamespace(store=st, population_path=tmp_path / "population.json")
+    pop, meta = Daemon._population(d, st.load_guest_sessions())
+    assert pop is None and meta["sessions"] == 1
+    # Nor once the session is gone and only its summary is left.
+    kept, meta = Daemon._population(d, [])
+    assert kept is None and meta["kept"]

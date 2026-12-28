@@ -61,7 +61,7 @@ A movement already under way when the unlock arrives is skipped: it belongs to t
 
 - At unlock, displayed confidence goes back to 50 %. A plain reset would show 91 %, the engine's prior, before anything was observed.
 - Suspicion already accumulated is **kept**. Otherwise an intruder who knows the password could lock and unlock to erase it.
-- The opening adds at most 9 dB of suspicion. The alarm threshold is 25 dB, but the bar already turns red above 50 %, which is 10 dB with the engine's prior.
+- The opening adds at most 9 dB of suspicion. Both the alarm (25 dB, then 35 since the false alarms were reduced) and the red bar (10 dB, then 25) stay out of its reach alone.
 - It adds at most 6 dB of trust while there is no guest reference. The mouse-only guest of 2026-11-11 showed that without one, a stranger can look more like me than I do.
 - The running opinion is provisional and enters the total once, when the window closes. During the window, direction and opening-sequence signals are counted here and not a second time in the habits expert.
 - An opening during which the engine raises an alarm is never learned.

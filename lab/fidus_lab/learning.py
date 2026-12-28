@@ -36,9 +36,17 @@ RECOGNISED_DB = -20.0
 CONTEXT_MIN_SEGMENTS = 30
 CONTEXT_MIN_KEYS = 1500
 CONTEXT_MIN_MOTIONS = 3000
+# Guests needed before their pooled data serves as the impostor reference. One
+# person is not a population: my own unusual windows look more like them than
+# like me, and are held against me.
+MIN_GUESTS = 2
 DEFAULT_BUDGETS_MIN = (2, 5, 10, 20, 40, 80, 160, 320, 640, 1280)
-# Readiness targets: what "ready" means on the curve.
+# Readiness targets: what "ready" means on the curve. Detection counts only
+# with real guests: against simulated impostors it says how far I set the
+# simulation from me, not whether a person would be caught (decision engine
+# 5.1, C3).
 TARGET_DETECTION = 0.9
+TARGET_RECOGNISED = 0.8
 TARGET_FALSE_ALARMS_PER_HOUR = 0.2
 
 
@@ -305,7 +313,7 @@ def learning_curve(
 
     pool_seconds = active_seconds(enrol_pool)
     curve = LearningCurve(owner_minutes=active_seconds(genuine) / 60, impostor_kind=kind,
-                          population_reference=len(guests) >= 2)
+                          population_reference=len(guests) >= MIN_GUESTS)
 
     # Enrolment criteria along the same budgets, from the tracker.
     tracker = EnrolmentTracker(params=params)
@@ -335,7 +343,7 @@ def learning_curve(
             # Leave-one-guest-out: the population reference never contains
             # the person being tested.
             pop = None
-            if kind == "guest" and len(guests) >= 2:
+            if kind == "guest" and len(guests) >= MIN_GUESTS:
                 pop = Population.fit([seg for j, g in enumerate(guests) if j != i for seg in g])
             i_runs.append(replay(enrolled.engine(pop), s))
 
@@ -344,8 +352,9 @@ def learning_curve(
         fa_h = (sum(r.alarms for r in g_runs) / (tested / 3600)) if tested > 0 else None
         detected = len(det) / len(i_runs) if i_runs else None
         conv = tracker.convergence(performance_ok=False, n_days=n_days)
-        ready = (detected is not None and detected >= TARGET_DETECTION
-                 and fa_h is not None and fa_h <= TARGET_FALSE_ALARMS_PER_HOUR)
+        ready = (fa_h is not None and fa_h <= TARGET_FALSE_ALARMS_PER_HOUR
+                 and len(rec) >= TARGET_RECOGNISED * len(g_runs)
+                 and (kind != "guest" or (detected or 0.0) >= TARGET_DETECTION))
         curve.points.append(CurvePoint(
             enrol_minutes=round(acc / 60, 2),
             enrol_segments=k,

@@ -48,6 +48,13 @@ E = b + Σ_i  w_i · q_i · e_i
 
 **Within** a signal, the per-observation evidence of one window is not a plain sum. Each observation is clamped (6 dB), and a signal counts at most `n_eff_max` observations' worth: up to that, the sum; beyond, the mean per observation times `n_eff_max`. Observations of one signal in one window are strongly correlated (successive pointer motion events belong to one gesture), and the plain sum treated them as independent: pointer velocity, with one observation per motion event, reached hundreds of decibans per window and drowned every other signal, so a different typist who handled the pointer like me went unseen. The mean keeps the direction and strength of a signal; the cap bounds how many independent votes it gets. Measured on synthetic data (a different typist, same pointer): detected 8 times out of 8 in a median 26 s, against 7 out of 8 in 104 s before, with no false alarm on me either way. The cost, also measured: someone with my exact typing and pointer speed who differs only by habits (directions, overshoot, shortcuts) is no longer caught on habits alone (0 out of 8, against 4 out of 8), because the keystroke signals now outvote them. Results committed before 2026-10-21 were computed with plain sums.
 
+**Across** signals, each one is bounded in each window, on both sides:
+
+- It accuses by at most **10 dB** (`accuse_cap`). The tails of the models are not exact, and the observations of one scroll or one gesture are one event: without the bound, one odd turn of the wheel reached 120 dB and raised the alarm alone.
+- Without a population to compare with, it vouches by at most **1 dB** (`fallback_vouch_cap`). First set for the pointer ([research article](../research/articles/2026-11-14-mouse-vouching.md)), it now holds for typing, shortcuts and applications too: against a widened copy of myself, everyone looks a little like me, and one typed line used to erase any suspicion.
+
+Measured on 2026-12-28 (`research/results/2026-12-28-false-alarms`). The weights `w_i` are still all 1: learning them needs real people on my machine.
+
 The fusion is linear, so the contribution `w_i · q_i · e_i` of each signal is **exact**. That is the property the whole explainability argument rests on (ADR-0004), and it is untouched.
 
 ### 2.2 Displayed probability
@@ -59,11 +66,11 @@ posterior_dB = prior_dB + S
 P(impostor)  = 1 / (1 + 10^(-posterior_dB / 10))
 ```
 
-where `S` is the accumulated evidence of section 4. The initial prior is **-10 dB** (about one chance in eleven that a given stretch of activity is not mine), to be revised in the calibration work package. With it, `P = 0.50` is reached at `S = 10 dB` and `P = 0.99` at `S = 30 dB`.
+where `S` is the accumulated evidence of section 4. The prior is **-25 dB** (about one chance in three hundred that a given stretch of activity is not mine). With it, `P = 0.50` is reached at `S = 25 dB`, and `P = 0.91` at the alarm. It was -10 dB until 2026-12-28, and the bar was red during 15 % of my own windows as the detector ran; replayed, it is 2.5 % now.
 
 The displayed probability is an **aid to reading**. Alarms are not triggered by it but by the run-length thresholds of section 4; the two are specified separately on purpose.
 
-Because the CUSUM stops at zero, `1 - P(impostor)` can never exceed the prior's 91 %, however strongly I am recognised. The confidence shown next to the learning progress therefore comes from a second, two-sided sum, the **recognition meter**: `R = clamp(R + E, -20 dB, +20 dB)`, read through the same prior as `1 - P`. It reaches 99.9 % when I am clearly recognised, and since it is bounded it needs at most 20 dB of contrary evidence to turn when someone else takes over. It resets with the session and never raises an alarm.
+Because the CUSUM stops at zero, `1 - P(impostor)` never rises above what the prior says, however strongly I am recognised. The confidence shown next to the learning progress therefore comes from a second, two-sided sum, the **recognition meter**: `R = clamp(R + E, -20 dB, +20 dB)`, read as `1 - P` with a prior of its own, -10 dB: 91 % before any evidence. It reaches 99.9 % when I am clearly recognised, and since it is bounded it needs at most 20 dB of contrary evidence to turn when someone else takes over. It resets with the session and never raises an alarm.
 
 ## 3. Reference densities
 
@@ -73,7 +80,7 @@ Each signal needs two densities: under the genuine hypothesis and under the impo
 - **Latencies are modelled on a log scale.** Hold times, flight times and pointing times are right-skewed, close to log-normal. A Gaussian on the raw scale gives wrong likelihood ratios in the tails, which is exactly where the evidence is. Default model: Gaussian on the **log** value, or a **two-component mixture** when the distribution is clearly bimodal. The mixture is chosen only when it wins on BIC by a margin and its components are separated (pooled sigma), after trimming heavy-tail outliers, so a merely skewed sample is not split. A single log-normal over two regimes inflates its sigma and lets a close impostor through; the mixture keeps the density low in the valley (measured in `research/results/2026-09-20-off-model-remedies`).
 - **The no-population reference is scaled from the within-regime spread**, never from a bimodal signal's envelope: the envelope is inflated by the distance between regimes, and a reference built on it was so wide that everything near the user looked genuine.
 - **Impostor**: two sources, in order of preference:
-  1. The other profiles observed **on the same machine**, when there are any.
+  1. The other profiles observed **on the same machine**, from two people on. One person is not a population: with a single guest as reference, my own unusual windows looked more like them than like me, and false alarms doubled (3.7 to 8 per 8 hours).
   2. A wide non-informative model centred on the genuine one.
 
 Public corpora are **not** an impostor reference for my machine: they were recorded on other hardware, and hardware differences dominate differences between people (design review B4). They serve within-corpus experiments only.
@@ -111,17 +118,17 @@ Thresholds are set from **average run lengths**, which are my primary metrics:
 
 ### 4.3 Levels
 
-Levels are bands of the CUSUM statistic. With the initial prior of -10 dB:
+Levels are bands of the CUSUM statistic. With the prior of -25 dB:
 
 | Level | Statistic `S` | P(impostor) | Meaning | Effect |
 |---|---|---|---|---|
-| **L0** | `S = 0` | 0.09 (the prior) | Conforming | None |
-| **L1** | `0 < S < 5 dB` | 0.09 to 0.24 | Nominal fluctuation | None |
-| **L2** | `5 ≤ S < 10 dB` | 0.24 to 0.50 | Weak signal | Logged, visible in the console |
-| **L3** | `10 ≤ S < h` | 0.50 and above | Doubt | **Red overlay** (FR-60) |
+| **L0** | `S = 0` | 0.003 (the prior) | Conforming | None |
+| **L1** | `0 < S < 15 dB` | 0.003 to 0.09 | Nominal fluctuation | None |
+| **L2** | `15 ≤ S < 25 dB` | 0.09 to 0.50 | Weak signal | Logged, visible in the console |
+| **L3** | `25 ≤ S < h` | 0.50 and above | Doubt | **Red overlay** (FR-60) |
 | **L4** | `S ≥ h` | | Alarm | Alert, full decision event, statistic reset |
 
-The probabilities in this table are computed from the formula of section 2.2, and a unit test recomputes them: the table can no longer drift from the formula. `h` is calibrated; a plausible starting value is 25 dB.
+The probabilities in this table are computed from the formula of section 2.2, and a unit test recomputes them: the table can no longer drift from the formula. `h` is **35 dB**, from the run length measured on my own days: 0.6 false alarm per 8 hours.
 
 **Hysteresis** (FR-62): going down a level requires dropping 3 dB below the rising threshold.
 
@@ -182,6 +189,10 @@ The enrolment phase ends when all four criteria are satisfied simultaneously. Ea
 | **C2 - Stability** | The template no longer moves: Jensen-Shannon divergence between the template at `t` and at `t-Δ` below threshold, over 3 consecutive windows | JS < 0.02 over 3 windows of 24 h |
 | **C3 - Performance** | Self-consistency by temporal cross-validation: the template trained on the first `k` sessions must accept the next one. Measured as the false alarm rate on held-out genuine sessions at the operating threshold | Within the AC-4 budget on 3 consecutive held-out sessions |
 | **C4 - Coverage** | Contextual diversity: number of application categories, time slots, input devices | ≥ 4 categories, ≥ 3 time slots, all usual devices |
+
+The code asked for 90 % of *simulated* impostors caught as well until 2026-12-28. It no longer does; with real guests, it still asks for 90 % of them.
+
+Once ready, the model stays ready and keeps following me: a weaker curve no longer brings an older model back, only missing data does.
 
 C3 is the decisive criterion. It deliberately measures only what can be measured honestly on one machine: that the model **keeps recognising me** on sessions it has not seen. It says nothing about rejecting impostors; an EER estimated against foreign hardware would be flattering and false (design review B4). Impostor rejection is measured separately, with real same-machine sessions, in the evaluation protocol. C1 prevents computing C3 on too little data, C2 guarantees that a transient regime has not been frozen, C4 that a single context has not been learned.
 
@@ -286,13 +297,15 @@ All values below are **starting hypotheses to be calibrated**, not justified con
 
 | Parameter | Initial value | Calibrated in |
 |---|---|---|
-| `prior_db` | -10 dB | WP 6 |
-| `cusum_h_identity` | 25 dB, then set from `ARL0` = 8 h of use | WP 5 |
+| `prior_db` | -25 dB (recognition meter: -10 dB) | Measured 2026-12-28 |
+| `cusum_h_identity` | 35 dB, for `ARL0` above 8 h of use | Measured 2026-12-28 |
+| `accuse_cap` | 10 dB per signal and window | Measured 2026-12-28 |
+| `fallback_vouch_cap` | 1 dB per signal and window, without a population | Measured 2026-12-28 |
 | `cusum_h_humanity` | set from `ARL0` = 30 days of use | WP 3 |
 | `fusion_weights` | learned by logistic regression | WP 5 |
 | `n_eff_max` | 20 observations per signal and window | WP 4 |
 | `observation_clamp` | 6 dB | WP 4 |
-| `overlay_threshold` | P = 0.50, i.e. `S` = 10 dB at the initial prior | Fixed by the need |
+| `overlay_threshold` | P = 0.50, i.e. `S` = 25 dB at this prior | Fixed by the need |
 | `hysteresis` | 3 dB | WP 3 |
 | `idle_reset` | 10 min | WP 3 |
 | `typing_window` | 50 keystrokes or 60 s | WP 4 |
