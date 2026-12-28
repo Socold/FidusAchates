@@ -32,9 +32,15 @@ research build now runs live while I work (ADR-0013): it learns from my own
 activity and shows, in the console, how long it needs to know me and how fast it
 catches someone else. It judges each window in the usage it was typed in
 (playing, writing, browsing...), with its own templates per usage. It has been
-measured on two public corpora (CMU keystroke, Balabit mouse). What remains is
-mostly the Rust port, a stronger pointer expert, system porting, and
-measurements on my own data.
+measured on two public corpora (CMU keystroke, Balabit mouse).
+
+**What it is worth today.** Replayed on 79 hours of my own use, it raises 0.6
+false alarm per 8 hours (95 % interval 0.2 to 1.3), with settings chosen on
+those same hours, so still to be confirmed. The price is detection: 31 of 116
+simulated impostors caught. No real guest has been measured with these settings
+([results](research/results/2026-12-28-false-alarms/README.md)). It is a
+research tool on one computer, not a protection to rely on. What remains is
+mostly real guests, a stronger pointer expert, the Rust port and system porting.
 
 | WP | Purpose | Status |
 |---|---|---|
@@ -43,14 +49,14 @@ measurements on my own data.
 | 2 | Lab: trace reader, replay, evaluation bench, corpus ingestion | done; CMU baseline reproduced (EER 0.0960 against 0.096), Balabit ingested |
 | 3 | Attribution channel, GNOME Shell extension, top-bar indicator | logic, extension and live wiring done; attack bench remains |
 | 4 | Signal study in Python, about fifteen signals retained | machinery done; digraph classes measured on CMU (about 1.5 points of EER); real ranking gated on my data |
-| 5 | Fusion, CUSUM, explainability, console | done (bimodal mixtures, per-signal explanation, usage-aware templates, recognition meter, live console with learning curves) |
+| 5 | Fusion, CUSUM, explainability, console | done (bimodal mixtures, per-signal explanation, usage-aware templates, recognition meter, live console with learning curves, day-by-day timeline and audit journal) |
 | 6 | Enrolment, convergence criteria, anti-poisoning, modes | done (re-assurance remains) |
 | 7 | Port of the retained signals to the Rust agent | to do (after signals are chosen on real data) |
 | 8 | Multiple profiles and revision (counting users) | done |
 | 9 | Action sensitivity wired into the malice policy | wired live through a shell hook that sends classes only (ADR-0014); attack bench remains |
 | 10 | Porting to Windows, macOS, X11, other compositors | groundwork: OS-detecting install, onboarding, indicator scaffold; capture per OS remains |
 | 11 | Mobile SDK | to do |
-| 12 | Doubt resolution: challenge or session lock (long-term vision) | not planned yet |
+| 12 | Doubt resolution: challenge or session lock (long-term vision) | a question on each alarm, no coercion; the rest waits for its [conditions](docs/design/2026-12-28-lifting-a-doubt.md) |
 
 Detailed roadmap with acceptance criteria and per-package status:
 [docs/06-ROADMAP.md](docs/06-ROADMAP.md).
@@ -135,17 +141,20 @@ days in `~/.local/share/fidusachates/`, then deleted, except the last fitted
 model (`model.json`, parameters only): after a month away it stands in until
 the fresh data is as good again.
 
-To keep a record of doubts and alarms that can be checked later,
-`python3 -m fidus_lab.audit init` starts an **audit journal**, sealed to a key
-of its own: the computer writes entries it cannot read back, and changing or
-removing one shows. An extract opens in Timesketch and says nothing of what I
-was doing ([design](docs/design/2026-12-28-audit-timeline.md)).
+Two options, off by default, are set up in the console, tab **Protection**. It
+generates one passphrase and one recovery key, and starts only once I have
+given them back:
 
-`python3 -m fidus_lab.fine init` starts the **fine mode**, off by default: it
-also records which ninth of the screen I click in and a keyed fingerprint of
-the application, sealed so that only my passphrase opens them. It has no say in
-the detection until guests show that it helps, which nothing shows yet
-([design](docs/design/2026-12-28-fine-mode.md)).
+- the **audit journal**, a sealed record of doubts and alarms. The computer
+  writes entries it cannot read back, and changing or removing one shows. The
+  console draws it as a timeline and makes an extract for Timesketch, which says
+  nothing of what I was doing ([design](docs/design/2026-12-28-audit-timeline.md));
+- the **fine mode**, which also records which ninth of the screen I click in and
+  a keyed fingerprint of the application. It has no say in the detection until
+  guests show that it helps, which nothing shows yet
+  ([design](docs/design/2026-12-28-fine-mode.md)).
+
+Day-to-day use, tab by tab, is in the [user guide](docs/13-USER-GUIDE.md).
 
 For action sensitivity (work package 9), add the line the install script prints
 to `~/.bashrc`: each command I run in an interactive bash is reduced to a class
@@ -172,7 +181,7 @@ to a forger (`fidus_lab.mimicry_eval`), written up in
 | [01 - Requirements](docs/01-REQUIREMENTS.md) | Numbered, verifiable requirements (FR, NFR, INS, PR, SR), acceptance criteria |
 | [02 - Architecture](docs/02-ARCHITECTURE.md) | Components, flows, storage, portability |
 | [03 - Decision engine](docs/03-DECISION-ENGINE.md) | LLR fusion, CUSUM, levels, calibration, counting users |
-| [04 - Signal catalogue](docs/04-SIGNAL-CATALOGUE.md) | About a hundred candidate signals in 7 families, of which about fifteen are meant to survive measurement |
+| [04 - Signal catalogue](docs/04-SIGNAL-CATALOGUE.md) | About a hundred candidate signals in 8 families, of which about fifteen are meant to survive measurement |
 | [05 - Privacy](docs/05-PRIVACY.md) | Processing register, legal qualification, ethics, risk of misuse |
 | [06 - Roadmap](docs/06-ROADMAP.md) | Work packages and acceptance criteria |
 | [07 - Design review](docs/07-DESIGN-REVIEW.md) | Critical re-reading of the design: errors found, decisions reopened, gaps |
@@ -180,6 +189,9 @@ to a forger (`fidus_lab.mimicry_eval`), written up in
 | [09 - Study: input paths](docs/09-STUDY-INPUT-PATH.md) | How the path input takes (local, re-timed, remote, automated) shows in the timing |
 | [10 - Security review](docs/10-SECURITY-REVIEW.md) | Data-protection and security review: secrets, data at rest, attack surface, the position on EDR and antivirus |
 | [11 - Porting (Windows, macOS)](docs/11-PORTING-WINDOWS-MACOS.md) | WP10 design: capture per platform, permissions, privacy and footprint parity, signing |
+| [12 - Study: existing work](docs/12-STUDY-EXISTING-WORK.md) | What exists elsewhere, what was kept from it and what was refused |
+| [13 - User guide](docs/13-USER-GUIDE.md) | Installing and using the live detector, tab by tab |
+| [Design notes](docs/design/) | Openings and reading habits, lifting a doubt, audit timeline, fine mode |
 | [Research and study](research/README.md) | What the project measured and found, with the articles and how to reproduce them |
 | [Trace format](research/TRACE-FORMAT.md) | Binary format of the reduced research trace |
 | [ADR](docs/adr/) | Architecture decisions and the alternatives ruled out |
@@ -192,7 +204,7 @@ Among the decisions, [ADR-0011](docs/adr/0011-attribution-not-malice.md) separat
 |---|---|
 | [crates/fidus-core](crates/fidus-core) | Event model, privacy reduction and trace format (Rust, no dependency): the privacy boundary |
 | [crates/fidus-agent](crates/fidus-agent) | The recorder: evdev capture, self-confinement, hot-plug (Rust, libc only) |
-| [lab/fidus_lab](lab/fidus_lab) | Decision engine, attribution, enrolment, profiles, console (Python, offline) |
+| [lab/fidus_lab](lab/fidus_lab) | Decision engine, attribution, enrolment, profiles, live daemon and console (Python, no network) |
 | [shell-extension](shell-extension) | GNOME Shell extension: the top-bar indicator, its Monitoring switch, and content-free context |
 | [contrib](contrib) | systemd user unit and the bash action-class hook |
 | [research](research) | Trace format, evaluation protocol, results |
@@ -234,10 +246,12 @@ flowchart TD
   D1 -.-> G[("Aggregates and templates<br/>sealed at rest, 0600")]
 ```
 
-The only things written to disk are aggregates and templates, sealed with a key
-held in the session keyring (see [docs/05-PRIVACY.md](docs/05-PRIVACY.md) and
-[docs/10-SECURITY-REVIEW.md](docs/10-SECURITY-REVIEW.md)). The raw event and the
-hot buffer never leave memory.
+That is the target. The research build that runs today also keeps the **reduced
+trace** for 30 days (timings, key classes, pointer movements, never a key code),
+since a new signal can only be judged by replaying it. Closed days and templates
+are sealed with a key held in the session keyring; today's files stay plain
+until the day ends. The full list is in [docs/05-PRIVACY.md](docs/05-PRIVACY.md)
+section 3.
 
 ```
 Each signal contributes evidence for the impostor hypothesis, in decibans:
@@ -315,7 +329,7 @@ The GNOME Shell extension is **optional to install, not optional for coverage**:
 - Linux, Wayland or X11 session (developed on Fedora / GNOME / Wayland)
 - Membership of the `input` group
 - Optional: GNOME Shell, for application context and the overlay
-- To build: stable Rust, or Docker (`make docker-test` needs nothing else); for `fidus-lab`, Python 3.12 or later, offline only
+- To build: stable Rust, or Docker (`make docker-test` needs nothing else); for `fidus-lab`, Python 3.12 or later; for the live daemon, also `cryptography` and PyGObject
 
 ## Out of scope
 

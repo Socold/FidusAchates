@@ -4,6 +4,40 @@
 
 ---
 
+## 0. What runs today
+
+Sections 1 to 7 describe the **target**. The research installation (ADR-0013) is simpler: Rust captures, Python does everything else.
+
+```
+/dev/input ──► fidus-agent (Rust) ──pipe──► fidus_lab.daemon (Python, systemd user service)
+               capture, reduction,          │  secret-input filter, segments, experts,
+               no network                   │  engine, questions, refits
+                                            │
+GNOME extension ◄──────── D-Bus ───────────►├──► console on 127.0.0.1 (same process)
+indicator, category,                        │
+zone and fingerprint in fine mode           └──► ~/.local/share/fidusachates/
+```
+
+| Target | Today |
+|---|---|
+| Engine in the Rust agent | In Python, until the signals are settled (work package 7) |
+| SQLite database | Files by day, listed in [05-PRIVACY.md](05-PRIVACY.md) section 3 |
+| No raw events | The reduced trace is kept 30 days, to replay it |
+| `fidus-cli` | The console, and `python -m fidus_lab.audit` and `fidus_lab.fine` |
+| Console started on demand | Part of the daemon, always there |
+| System re-authentication to open the console (SR-10) | Not done: a one-time link, readable by my session only. What is sealed to my own key does ask for the passphrase |
+
+Two keys protect what is stored:
+
+| Key | Opens | Held by |
+|---|---|---|
+| Keyring key | Model, closed days, guests, technical state | The session, so the daemon reads them at any time |
+| My own key (`fidus_lab.owner_key`) | Fine observations and, at home, the audit journal | Me: a passphrase or a recovery key. The daemon writes without it and holds it in memory only between unlock and lock |
+
+At work the journal is sealed to an auditor's key instead, and nothing on the computer opens it.
+
+---
+
 ## 1. Overview
 
 ```
@@ -75,11 +109,12 @@ A new expert is added by implementing `Expert` and registering it: the core is n
 
 Needed for three reasons established in the analysis (T4): under GNOME Wayland, neither the active-window context nor a permanent overlay is reachable from an ordinary process, and **input injected into the compositor (remote desktop, portal-driven agents) never reaches `evdev`**. The agent runs without it, but is then blind to remote takeover (INS-25).
 
-Three functions, and nothing else:
+Three functions, a fourth one only in fine mode, and nothing else:
 
 1. **Context**: publishes on D-Bus the **category** of the foreground application and a stable opaque identifier, never the title nor the binary name (FR-5).
 2. **Overlay**: shows the red square at the top right, without focus and without intercepting events (FR-60 to FR-62).
 3. **Compositor-side facts** (FR-37): whether a remote-desktop or screencast session is active, and a bare activity tick on focus change, which lets the agent notice activity that has no hardware input behind it.
+4. **Fine observations**, only while the fine mode is on (ADR-0016): which ninth of the monitor the pointer is in, and a keyed fingerprint of the application.
 
 The extension is deliberately tiny and readable in one sitting: it is the most privileged component in the chain on the interface side, it must be auditable in a few minutes.
 
@@ -209,3 +244,8 @@ Nothing else in either mode: no root at run time for the agent, no setuid, no ca
 | [0009](adr/0009-capture-helper-install-modes.md) | Two installation modes: `input` group or dedicated capture helper |
 | [0010](adr/0010-recorder-first.md) | Recorder first, signals in Python, reduced research trace |
 | [0011](adr/0011-attribution-not-malice.md) | Attribution is a tag, malice is a separate judgment |
+| [0012](adr/0012-shortcut-classes.md) | Shortcuts are recorded as classes, never as keys |
+| [0013](adr/0013-live-daemon-research-path.md) | A live daemon in the research build, before the Rust port |
+| [0014](adr/0014-action-classes-from-the-shell.md) | Action sensitivity from a shell hook that only sends classes |
+| [0015](adr/0015-release-signing-and-verification.md) | Signing releases and verifying legitimacy, in the open |
+| [0016](adr/0016-fine-mode.md) | A fine mode, opt-in, sealed to a key the computer does not hold |

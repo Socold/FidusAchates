@@ -181,12 +181,14 @@ class Store:
     def add_doubt(self, qid: str, start_us: int, end_us: int, why: dict[str, float],
                   now: dt.datetime | None = None) -> None:
         now = now or dt.datetime.now()
+        began = now - dt.timedelta(microseconds=max(0, end_us - start_us))
         with self._marks_lock:
             doubts = self._doubts()
             if doubts is None:
                 return
             doubts.append({"id": qid, "d": now.date().isoformat(),
                            "w": now.isoformat(timespec="minutes"),
+                           "b": began.isoformat(timespec="minutes"),
                            "s": start_us, "e": end_us, "why": why, "a": None})
             self._write_list("doubts.json", doubts)
 

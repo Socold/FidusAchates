@@ -11,7 +11,7 @@ pytest.importorskip("cryptography")
 
 from fidus_lab import daemon as dmod  # noqa: E402
 from fidus_lab import fine as fmod  # noqa: E402
-from fidus_lab import vault  # noqa: E402
+from fidus_lab import owner_key, vault  # noqa: E402
 from fidus_lab.console import start  # noqa: E402
 from fidus_lab.engine import IdentityEngine  # noqa: E402
 from fidus_lab.experts import KeystrokeTemplate  # noqa: E402
@@ -37,8 +37,8 @@ S = 1_000_000
 def cheap_and_keyed(monkeypatch):
     """The real key derivation takes 128 MiB and half a second each time; it
     has its own test."""
-    real = fmod._kek
-    monkeypatch.setattr(fmod, "_kek", lambda s, salt: __import__("hashlib").sha256(s + salt).digest())
+    real = owner_key._kek
+    monkeypatch.setattr(owner_key, "_kek", lambda s, salt: __import__("hashlib").sha256(s + salt).digest())
     vault.configure(vault.Vault(b"k" * 32))
     yield real
     vault.configure(None)
@@ -46,7 +46,10 @@ def cheap_and_keyed(monkeypatch):
 
 def store(tmp_path):
     f = FineStore(tmp_path)
-    return f, f.create(PASS)
+    code = owner_key.new_recovery()
+    f.key.create(PASS, code)
+    f.create()
+    return f, code
 
 
 def clicks(rng, zones, n, app=APP, t0=0):
@@ -61,16 +64,16 @@ def test_the_computer_writes_what_it_cannot_read(tmp_path):
     on_disk = b"".join(p.read_bytes() for p in f.dir.iterdir())
     assert APP.encode() not in on_disk
     # Nothing on this computer opens it without me: not even the keyring key.
-    info = json.loads((f.dir / "key.json").read_text())
+    info = json.loads(f.key.path.read_text())
     assert set(info) == {"format", "public", "passphrase", "recovery"}
-    assert f.read("2026-12-28", f.open(PASS)) == [FineEvent(1, "", 8), *ev]
-    assert f.read("2026-12-28", fmod.new_private()) == []
+    assert f.read("2026-12-28", f.key.open(PASS)) == [FineEvent(1, "", 8), *ev]
+    assert f.read("2026-12-28", owner_key.new_private()) == []
     # The recovery key, as I would copy it by hand.
-    assert f.read("2026-12-28", f.open(code.lower().replace("-", " ").encode()))
+    assert f.read("2026-12-28", f.key.open(code.lower().replace("-", " ").encode()))
     for wrong in (b"", b"not the passphrase", b"A" * 32, "é".encode()):
         with pytest.raises(ValueError):
-            f.open(wrong)
-    assert all(os.stat(p).st_mode & 0o077 == 0 for p in [f.dir, *f.dir.iterdir()])
+            f.key.open(wrong)
+    assert all(os.stat(p).st_mode & 0o077 == 0 for d in (f.dir, f.key.path.parent) for p in [d, *d.iterdir()])
 
 
 def test_the_real_key_derivation(cheap_and_keyed):
@@ -81,13 +84,13 @@ def test_the_real_key_derivation(cheap_and_keyed):
 def test_changing_the_passphrase_keeps_the_data_and_the_recovery_key(tmp_path):
     f, code = store(tmp_path)
     f.append("2026-12-28", [FineEvent(1, APP, 2)])
-    f.change_passphrase(code.encode(), b"another long passphrase")
+    f.key.change_passphrase(code.encode(), b"another long passphrase")
     with pytest.raises(ValueError):
-        f.open(PASS)
-    assert f.read("2026-12-28", f.open(b"another long passphrase"))
-    assert f.read("2026-12-28", f.open(code.encode()))
+        f.key.open(PASS)
+    assert f.read("2026-12-28", f.key.open(b"another long passphrase"))
+    assert f.read("2026-12-28", f.key.open(code.encode()))
     with pytest.raises(ValueError):
-        f.change_passphrase(b"another long passphrase", b"short")
+        f.key.change_passphrase(b"another long passphrase", b"short")
 
 
 def test_it_is_deleted_with_the_rest(tmp_path):
@@ -105,9 +108,9 @@ def test_it_is_deleted_with_the_rest(tmp_path):
     assert f.files() == [dt.date.today().isoformat()]
     with open(f.dir / f"{f.files()[0]}.jsonl", "a") as fh:
         fh.write("torn")
-    assert len(f.read(f.files()[0], f.open(PASS))) == 1
+    assert len(f.read(f.files()[0], f.key.open(PASS))) == 1
     f.forget()
-    assert not f.dir.exists()
+    assert not f.dir.exists() and not f.key.exists
     with pytest.raises(ValueError):
         f.append("../model", [])
 
@@ -209,7 +212,7 @@ def test_only_what_is_mine_is_observed(live):
     fine.write(force=True)
     names = fine.store.files()
     assert len(names) == 2 and names[0] == today() and names[1].startswith("guest-")
-    private = fine.store.open(PASS)
+    private = fine.store.key.open(PASS)
     assert [e.zone for e in fine.store.read(names[0], private)] == [4, None]
 
 
@@ -242,9 +245,9 @@ def test_not_me_forgets_what_was_not_written(live):
 def test_unlock_learn_and_lock(live):
     d, fine, seen, clock = live
     with pytest.raises(ValueError):
-        d._fine_unlock({"secret": "wrong"})
+        d._protect_unlock({"secret": "wrong"})
     assert not fine.unlocked
-    d._fine_unlock({"secret": PASS.decode()})
+    d._protect_unlock({"secret": PASS.decode()})
     segs = []
     for _ in range(4):
         t0 = clock["t"] + S
@@ -265,10 +268,10 @@ def test_unlock_learn_and_lock(live):
     d._engine = IdentityEngine(genuine=KeystrokeTemplate())
     d._engine.fine = fine.counting
     assert d._engine.fine is not None
-    d._fine_lock({})
+    d._protect_lock({})
     assert d._engine.fine is None and fine.template is None and fine.proof is None
     # No trace of what was learned on the disk.
-    assert {p.name for p in fine.store.dir.iterdir()} == {"key.json", "tag-key",
+    assert {p.name for p in fine.store.dir.iterdir()} == {"tag-key",
                                                          f"{today()}.jsonl"}
 
 

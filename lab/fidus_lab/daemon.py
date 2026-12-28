@@ -23,7 +23,9 @@ regardless.
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
+import io
 import os
 import queue
 import signal
@@ -31,13 +33,14 @@ import subprocess
 import sys
 import threading
 import time
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
 from . import saved_model, vault
 from .analyze import SegmentReport
 from .attribution import BlindWatch, PhantomWatch, RemoteTimingWatch, attribute
-from .audit import Journal, modalities
+from .audit import HOME, Journal, build_extract, modalities, moments
 from .console import Console, publish_link, start
 from .context import ContextEvent, ContextTracker
 from .doubt import (
@@ -60,6 +63,7 @@ from .learning import MIN_GUESTS, Enrolled, Population, learning_curve
 from .opening import MIN_OPENINGS, Opening, OpeningWatch, Verdict, judge
 from .opening_learning import OpeningLearner
 from .overlay import best_overlay
+from .owner_key import OwnerKey, new_passphrase, new_recovery
 from .policy import Outcome, decide
 from .privacy import SecretInputFilter
 from .registry import SanctionRegistry
@@ -148,7 +152,13 @@ class Daemon:
         self.store = store
         # The fine mode (fidus_lab.fine), if it was set up here.
         self.fine = fine
+        # My own key (fidus_lab.owner_key), open only between unlock and lock,
+        # and the secrets of a setup in progress.
+        self.key = OwnerKey(store.root)
+        self._private = None
+        self._pending: tuple[str, str] | None = None
         self._unlocking = threading.Lock()
+        self._opening_written = False
         # The audit journal (fidus_lab.audit), if one was started here.
         self.journal = journal
         self._audited: dict = {}
@@ -226,10 +236,15 @@ class Daemon:
         a["population_forget"] = self._population_forget
         a["recompute"] = self._recompute
         a["doubt_answer"] = self._doubt_answer
-        if self.fine is not None:
-            a["secret_typed"] = self._secret_typed
-            a["fine_unlock"] = self._fine_unlock
-            a["fine_lock"] = self._fine_lock
+        a["secret_typed"] = self._secret_typed
+        a["protect_begin"] = self._protect_begin
+        a["protect_finish"] = self._protect_finish
+        a["protect_enable"] = self._protect_enable
+        a["protect_unlock"] = self._protect_unlock
+        a["protect_lock"] = self._protect_lock
+        a["protect_forget"] = self._protect_forget
+        a["audit_open"] = self._audit_open
+        a["audit_extract"] = self._audit_extract
 
     def _guest_start(self, body: dict) -> dict:
         label = str(body.get("label") or "")
@@ -301,11 +316,11 @@ class Daemon:
         self._curve_now.set()
         return {"queued": True}
 
-    # --- fine mode ---------------------------------------------------------------
+    # --- my key: fine mode and audit journal --------------------------------------
 
     def _fine_name(self) -> str | None:
         """Where an observation made now belongs, None when it must not be made."""
-        if self.fine is None or not self.mine():
+        if not self.mine():
             return None
         g = self._guest
         if g is not None:
@@ -313,40 +328,167 @@ class Daemon:
         return dt.date.today().isoformat()
 
     def _notice(self, at_us: int, click: bool) -> None:
-        name = self._fine_name()
+        fine = self.fine  # may be turned off from the console at any time
+        name = self._fine_name() if fine is not None else None
         if name is not None:
-            self.fine.notice(name, at_us, click)
+            fine.notice(name, at_us, click)
 
     def _secret_typed(self, _body: dict) -> dict:
         """The console's passphrase field has the focus: keep its keys out."""
         self.secrets.arm(now_us())
         return {"withheld": True}
 
-    def _fine_unlock(self, body: dict) -> dict:
+    def _protect_begin(self, _body: dict) -> dict:
+        """First step of the setup: the secrets, shown once and not stored."""
+        if self.key.exists:
+            raise ValueError("a key already exists here")
+        self._pending = new_passphrase(), new_recovery()
+        return {"passphrase": self._pending[0], "recovery": self._pending[1]}
+
+    def _protect_finish(self, body: dict) -> dict:
+        """Last step: both given back, so that I know they were saved."""
+        with self._unlocking:
+            if self._pending is None:
+                raise ValueError("this setup was interrupted, start it again")
+            wanted = [k for k in ("fine", "audit") if body.get(k) is True]
+            if not wanted:
+                raise ValueError("choose what to turn on")
+            passphrase, recovery = self._pending
+            if str(body.get("passphrase") or "").strip() != passphrase:
+                raise ValueError("this is not the passphrase shown before")
+            if str(body.get("recovery") or "").strip().upper() != recovery[-4:]:
+                raise ValueError("these are not the last 4 characters of the recovery key")
+            private = self.key.create(passphrase.encode("utf-8"), recovery)
+            self._pending = None
+            self._opened_with(private)
+        for what in wanted:
+            self._protect_enable({"what": what})
+        return {"on": wanted}
+
+    def _protect_enable(self, body: dict) -> dict:
+        """Turn one of the two on, sealed to the key that exists."""
+        what = body.get("what")
+        if not self.key.exists:
+            raise ValueError("set up the key first")
+        if what == "fine" and self.fine is None:
+            store = FineStore(self.store.root)
+            if not store.exists:
+                store.create()
+            fine = _fine_mode(self.store.root)
+            if fine is None:
+                raise ValueError("the fine mode could not start here, see the service's log")
+            if self._private is not None:
+                fine.unlock(self._private)
+            self.fine = fine
+        elif what == "audit" and self.journal is None:
+            journal = Journal(self.store.root)
+            journal.create(self.key.public, HOME)
+            self._audited, self._audit_hour = {}, None
+            self.journal = journal
+        self._publish_status()
+        return {"on": what}
+
+    def _opened_with(self, private) -> None:
+        self._private, self._opening_written = private, False
+        fine = self.fine
+        if fine is not None:
+            fine.unlock(private)
+            self._refit_now.set()
+            self._curve_now.set()
+
+    def _protect_unlock(self, body: dict) -> dict:
         with self._unlocking:  # one guess at a time
+            if not self.key.exists:
+                raise ValueError("there is no key here yet")
             try:
-                self.fine.unlock(str(body.get("secret") or "").encode("utf-8"))
+                private = self.key.open(str(body.get("secret") or "").strip().encode("utf-8"))
             except ValueError:
                 time.sleep(1)
                 raise
-        self._refit_now.set()
-        self._curve_now.set()
+            self._opened_with(private)
         self._publish_status()
         return {"unlocked": True}
 
-    def _fine_lock(self, _body: dict) -> dict:
-        self.fine.lock()
+    def _fine_out(self) -> None:
         with self._lock:
             if self._engine is not None:
                 self._engine.fine = None
+
+    def _protect_lock(self, _body: dict) -> dict:
+        self._private = None
+        fine = self.fine
+        if fine is not None:
+            fine.lock()
+        self._fine_out()
         self._publish_status()
         return {"unlocked": False}
 
+    def _protect_forget(self, body: dict) -> dict:
+        """Turn one off and delete what it recorded."""
+        what = body.get("what")
+        if what == "fine" and self.fine is not None:
+            fine, self.fine = self.fine, None
+            fine.stop()
+            self._fine_out()
+            fine.store.forget()
+        elif what == "audit" and self.journal is not None:
+            journal, self.journal = self.journal, None
+            journal.delete()
+        if not self.key.exists:
+            self._private = None
+        self._publish_status()
+        return {"forgotten": what}
+
+    def _audit_status(self) -> str | None:
+        """None: no journal. "mine": my key opens it. "elsewhere": an auditor's."""
+        journal = self.journal
+        if journal is None:
+            return None
+        try:
+            mine = self.key.exists and base64.b64decode(journal.info["public"]) == self.key.public
+        except (OSError, ValueError, KeyError):
+            return "elsewhere"
+        return "mine" if mine else "elsewhere"
+
+    def _audit_reading(self):
+        journal, private = self.journal, self._private
+        if journal is None:
+            raise ValueError("there is no audit journal here")
+        if private is None:
+            raise ValueError("unlock first, in the Protection tab")
+        if self._audit_status() != "mine":
+            raise ValueError("this journal opens with the auditor's key only")
+        with journal.locked():
+            return journal.read(private)
+
+    def _audit_open(self, _body: dict) -> dict:
+        r = self._audit_reading()
+        if not self._opening_written:  # once per unlock, not per look
+            self._opening_written = True
+            self._audit("opened", reason="read in the console")
+        return {"entries": r.entries, "moments": moments(r.entries), "problems": r.problems,
+                "id": r.info["id"]}
+
+    def _audit_extract(self, body: dict) -> dict:
+        """The same extract as the command line, as one zip to download."""
+        reason = str(body.get("reason") or "").strip()
+        since, until = body.get("since") or None, body.get("until") or None
+        manifest, files = build_extract(self._audit_reading(), reason, since, until)
+        self._audit("opened", reason=reason, since=since, until=until)
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+            for name, text in files.items():
+                z.writestr(name, text)
+        return {"name": f"fidusachates-audit-{dt.date.today().isoformat()}.zip",
+                "zip": base64.b64encode(out.getvalue()).decode("ascii"),
+                "entries": manifest["entries"], "intact": manifest["intact"]}
+
     def _fine_learn(self, segments: list[Segment], days: list[int], names: list[str]) -> None:
-        if self.fine is None:
+        fine = self.fine
+        if fine is None:
             return
         try:
-            self.fine.learn(segments, days, names)
+            fine.learn(segments, days, names)
         except (OSError, ValueError) as e:
             print(f"fidus-daemon: fine mode not learned: {e!r}", file=sys.stderr)
 
@@ -462,8 +604,9 @@ class Daemon:
                                      if e.time_us > seg.end_us]
             guest = self._guest.id if self._guest else None
             engine = self._engine
-        if self.fine is not None:
-            seg.fine = self.fine.take(f"guest-{guest}" if guest else
+        fine = self.fine
+        if fine is not None:
+            seg.fine = fine.take(f"guest-{guest}" if guest else
                                       dt.date.today().isoformat(), seg)
         if self._stranger is not None and guest is None:
             # What was still in the buffers when the answer came.
@@ -580,14 +723,17 @@ class Daemon:
             return
         if answer == OTHER and live:
             self._stranger = qid
-            if self.fine is not None:
+            fine = self.fine
+            if fine is not None:
                 since = next(x["s"] for x in self.store.doubts() if x["id"] == qid)
-                self.fine.drop_since(since)
+                fine.drop_since(since)
             print("fidus-daemon: not me at the keyboard: nothing is recorded until the "
                   "next unlock", file=sys.stderr)
         elif answer == ME and self._stranger == qid:
             self._stranger = None
-        self._audit("answer", answer=answer)
+        # A correction says which question it is about.
+        asked = {} if live else _asked_at(qid)
+        self._audit("answer", answer=answer, **asked)
         if self._stranger == qid:
             self._audit("paused")
         self._refresh_doubts()
@@ -603,10 +749,11 @@ class Daemon:
     # --- audit journal ----------------------------------------------------------------
 
     def _audit(self, kind: str, **fields) -> None:
-        if self.journal is None:
+        journal = self.journal  # may be deleted from the console at any time
+        if journal is None:
             return
         try:
-            self.journal.write(kind, **fields)
+            journal.write(kind, **fields)
         except Exception as e:  # noqa: BLE001  the live path must survive a full disk
             print(f"fidus-daemon: audit entry lost ({kind}): {e!r}", file=sys.stderr)
 
@@ -650,7 +797,8 @@ class Daemon:
             self._audit("hour", hour=f"{hour}:00Z", confidence=round(100 * total / n))
 
     def _tick_audit(self) -> None:
-        if self.journal is None:
+        journal = self.journal
+        if journal is None:
             return
         self._audit_change("blind", self.phantom.active or self.blind.active, "blind",
                            "sees_again")
@@ -665,7 +813,7 @@ class Daemon:
             self._audited["day"] = day
             self._audit("running", once=("day", day.isoformat()))
             try:
-                self.journal.prune()
+                journal.prune()
             except (OSError, ValueError) as e:
                 print(f"fidus-daemon: audit retention failed: {e!r}", file=sys.stderr)
 
@@ -770,8 +918,10 @@ class Daemon:
             st["opening"] = self._opening_shown
             st["doubts"] = self._doubt_summary
             st["paused"] = self._stranger is not None
-            st["fine"] = self.fine.status() if self.fine is not None else None
-            st["audit"] = self.journal is not None
+            fine = self.fine
+            st["fine"] = fine.status() if fine is not None else None
+            st["protection"] = {"key": self.key.exists, "unlocked": self._private is not None,
+                                "audit": self._audit_status()}
             st["blind"] = self.blind.describe() if self.blind.active else None
         self.console.state.set_status(st)
 
@@ -816,8 +966,9 @@ class Daemon:
             if enrolled is not None:
                 self._model = Model(enrolled, population, time.time(), len(segments))
                 self._engine = enrolled.engine(population)
-                if self.fine is not None:
-                    self._engine.fine = self.fine.counting
+                fine = self.fine
+                if fine is not None:
+                    self._engine.fine = fine.counting
             self._status = status
         self._refresh_doubts()
         if self.history is not None:
@@ -862,9 +1013,10 @@ class Daemon:
         self.console.state.set_learning(d)
         if self.history is not None:
             self.console.state.add_history(self.history.curve(d))
-        if self.fine is not None and self.fine.unlocked:
+        fine = self.fine
+        if fine is not None and fine.unlocked:
             self._fine_learn(segments, days, names)
-            self.fine.measure(segments, days, [(g["id"], self.store.guest_segments(g["id"]))
+            fine.measure(segments, days, [(g["id"], self.store.guest_segments(g["id"]))
                                                for g in self.store.guests() if g.get("fine")])
 
     def _background(self) -> None:
@@ -952,8 +1104,9 @@ class Daemon:
                 self._tick_openings()
                 self._tick_questions()
                 self._tick_audit()
-                if self.fine is not None:
-                    self.fine.write()
+                fine = self.fine
+                if fine is not None:
+                    fine.write()
                 closed = self.segmenter.tick(now_us() - self.secrets.delay_us)
                 if closed is not None:
                     self._close(closed)
@@ -1205,6 +1358,15 @@ def main(argv: list[str]) -> int:
         except Exception as e:  # noqa: BLE001  no PyGObject or no session bus
             print(f"fidus-daemon: no questions on alarms: {e}", file=sys.stderr)
     return daemon.run()
+
+
+def _asked_at(qid: str) -> dict:
+    """When a question was asked, from its id, for the audit journal."""
+    try:
+        at = dt.datetime.strptime(qid[:15], "%Y%m%d-%H%M%S").astimezone(dt.timezone.utc)
+    except ValueError:
+        return {}
+    return {"asked": at.strftime("%Y-%m-%dT%H:%MZ")}
 
 
 def _fine_mode(data: Path) -> FineMode | None:

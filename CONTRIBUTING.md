@@ -18,7 +18,7 @@ These contributions are refused whatever their technical quality:
 - Capture of content, window titles, URLs, file names, the clipboard.
 - Any outbound network from the agent, in any form.
 - Any function allowing the agent's execution to be concealed.
-- Coercive action on the machine (locking, blocking, logout).
+- Coercive action on the machine (locking, blocking, logout), outside the conditions of work package 12.
 - Productivity, presence or attendance metrics.
 - Making granularity level P2 the default configuration.
 

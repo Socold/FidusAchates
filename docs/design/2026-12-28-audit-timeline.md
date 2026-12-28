@@ -6,23 +6,28 @@
 
 ## Use
 
+At home, all of it is in the console: set up in **Protection**, read and extract in **Timeline** ([user guide](../13-USER-GUIDE.md)). The commands are for a company, and for those who prefer them:
+
 | Who | Command |
 |---|---|
-| Me, at home | `python -m fidus_lab.audit init`, then restart the detector. Makes my audit key, behind a passphrase |
+| Me, at home | `python -m fidus_lab.audit init`, then restart the detector. Sealed to my own key, made if needed |
 | An auditor, on their own machine | `... audit keygen KEY.pem`, then hands over `KEY.pub` only |
 | A company computer | `... audit init --company KEY.pub` |
-| Opening it | `... audit extract --key KEY.pem --reason "..." --out DIR [--since D --until D]` |
+| Opening it | `... audit extract [--key KEY.pem] --reason "..." --out DIR [--since D --until D]` |
 
-The extract holds `timeline.jsonl`, which Timesketch imports as is, and `manifest.json`: period, reason, checksum, and whether the journal is intact.
+The extract holds `timeline.jsonl`, which follows the format Timesketch imports (import not tested), and `manifest.json`: period, reason, checksum, and whether the journal is intact.
+
+**The timeline.** One line per day. A doubt lasts until it is lifted or becomes an alarm; an alarm lasts from the first doubt, and after "not me", until that answer. A doubt cut by a crash is given no length, since nothing says how long it lasted. The console draws the same thing without the journal, from the questions asked on alarms, which is less complete and not protected against changes.
 
 ## Two keys
 
 | Key | Opens | Where it is |
 |---|---|---|
 | Keyring key | Model, traces | This computer |
-| Audit key | The journal only | With whoever audits, behind a passphrase |
+| My own key, at home | The journal and the fine mode | Me: a passphrase or a recovery key |
+| Audit key, at work | The journal only | The auditor, behind a passphrase |
 
-The computer has the public half only: it writes entries it cannot read back. The auditor cannot open the model or the traces.
+The computer has the public half, and at home the private half wrapped by secrets it does not keep: it writes entries it cannot read back. The auditor cannot open the model or the traces.
 
 ## What tampering shows
 
@@ -38,7 +43,7 @@ Each entry carries a MAC, and its key is replaced by its own hash right after us
 
 An unplanned stop of the computer is not taken for tampering, nor is retention. A lost first week is reported with its possible innocent explanation, since the two look alike when nothing was written.
 
-**Opening the journal is itself written in it**, with the reason. This holds only when it is opened on the computer it comes from: a copy opened elsewhere leaves no trace here.
+**Opening the journal is itself written in it**, with the reason for an extract, and once per unlock when read in the console. This holds only when it is opened on the computer it comes from: a copy opened elsewhere leaves no trace here.
 
 ## At work
 

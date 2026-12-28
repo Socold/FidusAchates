@@ -1,7 +1,7 @@
 """Sealing to a public key: whoever writes cannot read back.
 
-Used by the audit journal and by the fine mode, each with its own key pair and
-its own `info`, so that a message for one never opens as the other's.
+Used by the audit journal and by the fine mode, each with its own `info`, so
+that a message for one never opens as the other's.
 """
 
 from __future__ import annotations
