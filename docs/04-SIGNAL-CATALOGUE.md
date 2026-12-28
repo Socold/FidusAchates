@@ -172,6 +172,18 @@ The minute after an unlock is also judged as a whole (`fidus_lab.opening`): firs
 
 ---
 
+## Family H - Fine mode (ADR-0016)
+
+Off by default, and counted only once their gain is measured on guests. The "Disc." question is therefore open, and left out.
+
+| ID | Signal | Definition |
+|---|---|---|
+| H01 | Click zone | Which ninth of its monitor a click lands in |
+| H02 | Click zone per application | The same, within one application known by its fingerprint |
+| H03 | Applications used | Which applications the focus goes to, by keyed fingerprint. Never a name |
+
+---
+
 ## Cross-cutting rules
 
 1. **No signal depends on content.** A signal that would require knowing the text, a URL or a file name is rejected by design (PR-1).

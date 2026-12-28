@@ -9,10 +9,13 @@ records, so this is where replay turns a stream into units of judgment.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Iterable, Iterator
+from typing import TYPE_CHECKING, Iterable, Iterator
 
 from .context import ContextEvent
 from .trace import EventKind, Record
+
+if TYPE_CHECKING:
+    from .fine import FineEvent
 
 # Defaults in microseconds: a 2 s gap starts a new segment, a segment spans at
 # most 60 s. Both are tuning parameters, revisited with real traces.
@@ -30,6 +33,9 @@ class Segment:
     # The application category in focus when the segment ended, None when
     # unknown: what kind of usage the segment is judged in.
     category: int | None = None
+    # Fine observations made during the segment (fidus_lab.fine), when that
+    # mode is on and its key is open.
+    fine: list[FineEvent] = field(default_factory=list)
 
     @property
     def duration_us(self) -> int:

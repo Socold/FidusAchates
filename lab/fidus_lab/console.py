@@ -435,7 +435,8 @@ _PAGE = """<!doctype html>
 </style></head><body>
 <header><h1>FidusAchates</h1>
  <nav><button data-tab="now" class="on">Now</button><button data-tab="timeline">Timeline</button>
- <button data-tab="questions">Questions</button><button data-tab="learning">Learning</button><button data-tab="guests">Guests</button></nav>
+ <button data-tab="questions">Questions</button><button data-tab="learning">Learning</button><button data-tab="guests">Guests</button>
+ <button data-tab="fine">Fine mode</button></nav>
  <span id="state-pill" class="pill"><i class="dot" style="background:var(--neutral)"></i>waiting</span>
 </header>
 <main>
@@ -539,6 +540,9 @@ _PAGE = """<!doctype html>
    <label style="display:block;margin:8px 0"><input type="checkbox" id="guest-consent">
     They have agreed, knowing what is recorded, why, for how long (30 days for their session, until deleted
     for the pooled summary), and that they can have both deleted.</label>
+   <label id="guest-fine-line" class="hidden"><input type="checkbox" id="guest-fine">
+    They also agree to the fine observations: which ninth of the screen they click in, and a fingerprint of the
+    applications they use. Deleted with their session.<br></label>
    <button class="act" onclick="startGuest()">Start guest session</button>
    <button class="act stop" onclick="act('guest_stop')">Stop</button></div>
   <div class="card"><h2>Recorded guests</h2><table><thead><tr><th>label</th><th>day</th><th>size</th><th></th></tr></thead>
@@ -547,12 +551,27 @@ _PAGE = """<!doctype html>
    <button class="link" id="pop-forget" onclick="if (confirm('Forget the pooled guest reference?')) act('population_forget')">forget it</button></div>
  </div>
 </section>
+<section id="tab-fine" class="hidden">
+ <div class="grid">
+  <div class="card"><h2>Fine mode</h2><div class="hero" id="fine-hero">-</div>
+   <p class="sub" id="fine-sub"></p>
+   <form id="fine-form" class="hidden"><input type="password" id="fine-secret" autocomplete="off"
+     placeholder="passphrase or recovery key"> <button class="act">Unlock</button>
+     <p class="note" id="fine-error"></p></form>
+   <button class="act stop hidden" id="fine-lock" onclick="act('fine_lock')">Lock</button></div>
+  <div class="card"><h2>What it is worth</h2><p class="sub" id="fine-proof"></p></div>
+  <div class="card"><h2>What it records</h2><p class="sub">On top of the strict mode: which ninth of the screen I
+   click in, and a keyed fingerprint of the application, whose name never leaves the shell. Never a position, a
+   title or a content. Sealed: this computer writes them and only the passphrase opens them. Kept as long as the
+   traces. To delete everything: python -m fidus_lab.fine forget</p></div>
+ </div>
+</section>
 </main>
 <div class="tip" id="tip"></div>
 <script>
 const $ = id => document.getElementById(id);
 const S = {segments: [], status: {}, learning: null, guests: [], history: [], live_hour: null};
-const TABS = ['now', 'timeline', 'questions', 'learning', 'guests'];
+const TABS = ['now', 'timeline', 'questions', 'learning', 'guests', 'fine'];
 let rangeDays = 30;
 function showTab(name) {
   document.querySelectorAll('nav button[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === name));
@@ -570,8 +589,8 @@ async function act(name, body) {
 }
 function startGuest() {
   if (!$('guest-consent').checked) { alert('Their agreement comes first.'); return; }
-  act('guest_start', {label: $('guest-label').value, consent: true});
-  $('guest-consent').checked = false;
+  act('guest_start', {label: $('guest-label').value, consent: true, fine: $('guest-fine').checked});
+  $('guest-consent').checked = $('guest-fine').checked = false;
 }
 function td(text, cls) { const c = document.createElement('td'); c.textContent = text;
   if (cls) c.className = cls; return c; }
@@ -788,12 +807,37 @@ function renderGuests() {
     tr.append(td(g.label), td(g.day), td(Math.round((g.bytes || 0) / 1024) + ' KB'), c);
     rows.append(tr); }
   if (!S.guests.length) rows.innerHTML = '<tr><td class="muted" colspan="4">none yet</td></tr>';
+  $('guest-fine-line').classList.toggle('hidden', !(S.status || {}).fine);
   const pop = (S.status || {}).population;
   $('pop-line').textContent = !pop ? 'None: without guests, someone else is judged against a wide default, ' +
     'which only catches very different typists.' : `From ${pop.sessions} guest session(s), fitted ${pop.fitted_at}` +
     (pop.kept ? ', kept after their sessions were deleted.' : '.') +
     ((S.status || {}).population_reference ? '' : ' Not used yet: one person is not a population, it takes two sessions.');
   $('pop-forget').classList.toggle('hidden', !pop);
+}
+$('fine-secret').onfocus = () => act('secret_typed');
+$('fine-form').onsubmit = async e => {
+  e.preventDefault();
+  const secret = $('fine-secret').value; $('fine-secret').value = '';
+  $('fine-error').textContent = 'Checking...';
+  const r = await fetch('/api/action/fine_unlock', {method: 'POST',
+    headers: {'Content-Type': 'application/json'}, body: JSON.stringify({secret})});
+  $('fine-error').textContent = r.ok ? '' : await r.text();
+};
+function renderFine() {
+  const f = (S.status || {}).fine, p = f && f.proof;
+  $('fine-hero').textContent = !f ? 'Off' : f.unlocked ? 'Unlocked' : 'Locked';
+  $('fine-sub').textContent = !f ? 'To set it up, in a terminal: python -m fidus_lab.fine init' :
+    (f.answers === false ? 'The shell extension does not answer: log out and in again to load its new version. ' : '') +
+    (f.unlocked ? `${f.clicks} clicks and ${f.apps} applications learned, over ${f.days} day(s).` :
+     `Recording, sealed, ${f.days} day(s) so far. Nothing is learned from it until it is unlocked.`);
+  $('fine-form').classList.toggle('hidden', !f || f.unlocked);
+  $('fine-lock').classList.toggle('hidden', !f || !f.unlocked);
+  $('fine-proof').textContent = !f ? 'Nothing measured: the mode is off.' :
+    !p ? 'Not measured yet.' : !p.stretches ?
+    `Not measurable yet: ${p.days} of 5 days, ${p.guests} of 2 guests who agreed to it. Until then it has no say.` :
+    `Guests caught: ${p.caught_strict} of ${p.stretches} without it, ${p.caught_fine} with it. False alarms on me: ` +
+    `${p.alarms_strict} without, ${p.alarms_fine} with. ` + (p.stands ? 'It counts.' : 'Not enough: it has no say.');
 }
 const ANSWER = {me: 'me', other: 'not me', none: 'no answer'};
 function renderQuestions() {
@@ -819,6 +863,7 @@ function render() { if (pending) return; pending = true; requestAnimationFrame((
   if (!$('tab-timeline').classList.contains('hidden')) renderTimeline();
   if (!$('tab-questions').classList.contains('hidden')) renderQuestions();
   if (!$('tab-learning').classList.contains('hidden')) renderLearning();
+  if (!$('tab-fine').classList.contains('hidden')) renderFine();
   if (!$('tab-guests').classList.contains('hidden')) renderGuests(); }); }
 Object.assign(S, /*INITIAL*/{}); S.status = S.status || {}; S.guests = S.guests || [];
 S.segments = S.segments || []; S.history = S.history || []; render();

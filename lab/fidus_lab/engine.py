@@ -20,6 +20,7 @@ from .experts import (
     PointerExpert,
     PointerTemplate,
 )
+from .fine import FineTemplate
 from .segment import Segment
 
 
@@ -53,6 +54,8 @@ class IdentityEngine:
     # too: chatting in a game is still me, typing as I write.
     context_keystroke: dict[int, list[KeystrokeTemplate]] = field(default_factory=dict)
     context_pointer: dict[int, PointerTemplate] = field(default_factory=dict)
+    # The fine mode's own template, given only once it has proven its worth.
+    fine: FineTemplate | None = None
     # Alarm threshold, from the measured run length to a false alarm on my own
     # traces (research/results/2026-12-28-false-alarms).
     cusum_h: float = 35.0
@@ -124,6 +127,11 @@ class IdentityEngine:
             hev, hn = self.habit_expert.evidence(seg, self.habits, self.habits_reference)
             ev.update(hev)
             n += hn
+        fine = self.fine  # locked from another thread at any time
+        if fine is not None and seg.fine:
+            fev, fn = fine.evidence(seg)
+            ev.update(fev)
+            n += fn
         return {k: min(v, self.accuse_cap_db) for k, v in ev.items()}, n
 
     def unlocked(self) -> None:

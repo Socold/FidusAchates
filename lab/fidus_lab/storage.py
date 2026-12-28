@@ -6,6 +6,7 @@
         unlocks.json                  when the screen was unlocked, sealed
         guests/<id>.fidustr|.jsonl    someone else's labelled session
         guests/<id>.json              its label and day
+        fine/                         the fine mode's own data (fidus_lab.fine)
 
 A day that is over, and a guest session from an earlier day, are sealed
 (`.sealed` appended, AES-GCM, key in the keyring: `fidus_lab.vault`) when the
@@ -283,9 +284,11 @@ class Store:
 
     # --- guests ---------------------------------------------------------------
 
-    def new_guest(self, label: str, consent: bool, today: dt.date | None = None) -> "GuestSession":
+    def new_guest(self, label: str, consent: bool, today: dt.date | None = None,
+                  fine: bool = False) -> "GuestSession":
         """Open a guest session. Consent is a precondition, logged with the
-        session before anything is collected (privacy 4.3 and 7.1)."""
+        session before anything is collected (privacy 4.3 and 7.1). `fine`: they
+        also agreed to the fine observations."""
         if consent is not True:
             raise ValueError("a guest session needs the person's explicit consent first")
         day = (today or dt.date.today()).isoformat()
@@ -294,6 +297,7 @@ class Store:
         safe = re.sub(r"[^\w .-]", "", label)[:40] or f"guest {n}"
         meta = self.root / "guests" / f"{gid}.json"
         meta.write_text(json.dumps({"id": gid, "label": safe, "day": day, "consent": True,
+                                    "fine": fine is True,
                                     "consent_at": dt.datetime.now().isoformat(timespec="seconds")}))
         return GuestSession(gid, safe, AppendTrace(self.root / "guests" / f"{gid}.fidustr"),
                             self.root / "guests" / f"{gid}.jsonl")
@@ -319,17 +323,15 @@ class Store:
             if p.exists():
                 p.unlink()
                 hit = True
+        (self.root / "fine" / f"guest-{gid}.jsonl").unlink(missing_ok=True)
         return hit
 
     def load_guest_sessions(self) -> list[list[Segment]]:
-        out = []
-        for d in self.guests():
-            trace = self.root / "guests" / f"{d['id']}.fidustr"
-            ctx = trace.with_suffix(".jsonl")
-            segs = _segments_of(trace, ctx)
-            if segs:
-                out.append(segs)
-        return out
+        return [segs for d in self.guests() if (segs := self.guest_segments(d["id"]))]
+
+    def guest_segments(self, gid: str) -> list[Segment]:
+        trace = self.root / "guests" / f"{gid}.fidustr"
+        return _segments_of(trace, trace.with_suffix(".jsonl"))
 
     # --- reading my activity back --------------------------------------------
 
@@ -390,7 +392,9 @@ class Store:
     def prune(self, today: dt.date | None = None) -> list[Path]:
         cutoff = (today or dt.date.today()) - dt.timedelta(days=self.retention_days)
         removed = []
-        for sub in ("traces", "context"):
+        for sub in ("traces", "context", "fine"):
+            if not (self.root / sub).exists():
+                continue  # the fine mode was never set up
             for p in (self.root / sub).iterdir():
                 m = _DAY_RE.match(p.name)
                 if m and dt.date.fromisoformat(m.group(1)) < cutoff:

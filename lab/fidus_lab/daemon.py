@@ -54,6 +54,7 @@ from .doubt import (
 from .drift import ModelSnapshots
 from .enrolment import CriteriaParams, EnrolmentTracker, Phase
 from .explain import explain
+from .fine import FineMode, FineStore, ShellObserver
 from .history import History
 from .learning import MIN_GUESTS, Enrolled, Population, learning_curve
 from .opening import MIN_OPENINGS, Opening, OpeningWatch, Verdict, judge
@@ -65,7 +66,7 @@ from .registry import SanctionRegistry
 from .segment import LiveSegmenter, Segment
 from .sensitivity import ActionLog, actions_path, follow
 from .storage import GuestSession, Store, default_root
-from .trace import Record, read_stream
+from .trace import EventKind, Record, read_stream
 
 # A break this long starts a new session: fresh CUSUM, new opening sequence.
 NEW_SESSION_IDLE_US = 30 * 60 * 1_000_000
@@ -142,8 +143,12 @@ class Daemon:
                  params: CriteriaParams = CriteriaParams(),
                  history: History | None = None, model_path: Path | None = None,
                  snapshots: ModelSnapshots | None = None,
-                 population_path: Path | None = None, journal: Journal | None = None) -> None:
+                 population_path: Path | None = None, journal: Journal | None = None,
+                 fine: FineMode | None = None) -> None:
         self.store = store
+        # The fine mode (fidus_lab.fine), if it was set up here.
+        self.fine = fine
+        self._unlocking = threading.Lock()
         # The audit journal (fidus_lab.audit), if one was started here.
         self.journal = journal
         self._audited: dict = {}
@@ -193,6 +198,7 @@ class Daemon:
         self._model: Model | None = None
         self._engine = None
         self._guest: GuestSession | None = None
+        self._guest_fine = False
         self._stop = threading.Event()
         self._refit_now = threading.Event()
         self._curve_now = threading.Event()
@@ -220,12 +226,18 @@ class Daemon:
         a["population_forget"] = self._population_forget
         a["recompute"] = self._recompute
         a["doubt_answer"] = self._doubt_answer
+        if self.fine is not None:
+            a["secret_typed"] = self._secret_typed
+            a["fine_unlock"] = self._fine_unlock
+            a["fine_lock"] = self._fine_lock
 
     def _guest_start(self, body: dict) -> dict:
         label = str(body.get("label") or "")
         with self._lock:
             if self._guest is None:
-                self._guest = self.store.new_guest(label, consent=body.get("consent") is True)
+                self._guest = self.store.new_guest(label, consent=body.get("consent") is True,
+                                                   fine=body.get("fine") is True)
+                self._guest_fine = body.get("fine") is True
                 # Someone else from here on: the session starts fresh.
                 self.openings.current = None
                 self._opening_shown = None
@@ -289,6 +301,55 @@ class Daemon:
         self._curve_now.set()
         return {"queued": True}
 
+    # --- fine mode ---------------------------------------------------------------
+
+    def _fine_name(self) -> str | None:
+        """Where an observation made now belongs, None when it must not be made."""
+        if self.fine is None or not self.mine():
+            return None
+        g = self._guest
+        if g is not None:
+            return f"guest-{g.id}" if self._guest_fine else None
+        return dt.date.today().isoformat()
+
+    def _notice(self, at_us: int, click: bool) -> None:
+        name = self._fine_name()
+        if name is not None:
+            self.fine.notice(name, at_us, click)
+
+    def _secret_typed(self, _body: dict) -> dict:
+        """The console's passphrase field has the focus: keep its keys out."""
+        self.secrets.arm(now_us())
+        return {"withheld": True}
+
+    def _fine_unlock(self, body: dict) -> dict:
+        with self._unlocking:  # one guess at a time
+            try:
+                self.fine.unlock(str(body.get("secret") or "").encode("utf-8"))
+            except ValueError:
+                time.sleep(1)
+                raise
+        self._refit_now.set()
+        self._curve_now.set()
+        self._publish_status()
+        return {"unlocked": True}
+
+    def _fine_lock(self, _body: dict) -> dict:
+        self.fine.lock()
+        with self._lock:
+            if self._engine is not None:
+                self._engine.fine = None
+        self._publish_status()
+        return {"unlocked": False}
+
+    def _fine_learn(self, segments: list[Segment], days: list[int], names: list[str]) -> None:
+        if self.fine is None:
+            return
+        try:
+            self.fine.learn(segments, days, names)
+        except (OSError, ValueError) as e:
+            print(f"fidus-daemon: fine mode not learned: {e!r}", file=sys.stderr)
+
     # --- the live path ------------------------------------------------------------
 
     def _new_session(self) -> None:
@@ -349,6 +410,7 @@ class Daemon:
                   file=sys.stderr)
             self._publish_status()
             self._push_panel(force=True)
+        self._notice(now_us(), click=False)
         ev = self.context.tick(now_us(), category)
         if ev is None:
             return
@@ -400,6 +462,9 @@ class Daemon:
                                      if e.time_us > seg.end_us]
             guest = self._guest.id if self._guest else None
             engine = self._engine
+        if self.fine is not None:
+            seg.fine = self.fine.take(f"guest-{guest}" if guest else
+                                      dt.date.today().isoformat(), seg)
         if self._stranger is not None and guest is None:
             # What was still in the buffers when the answer came.
             self.store.exclude(seg)
@@ -515,6 +580,9 @@ class Daemon:
             return
         if answer == OTHER and live:
             self._stranger = qid
+            if self.fine is not None:
+                since = next(x["s"] for x in self.store.doubts() if x["id"] == qid)
+                self.fine.drop_since(since)
             print("fidus-daemon: not me at the keyboard: nothing is recorded until the "
                   "next unlock", file=sys.stderr)
         elif answer == ME and self._stranger == qid:
@@ -702,6 +770,7 @@ class Daemon:
             st["opening"] = self._opening_shown
             st["doubts"] = self._doubt_summary
             st["paused"] = self._stranger is not None
+            st["fine"] = self.fine.status() if self.fine is not None else None
             st["audit"] = self.journal is not None
             st["blind"] = self.blind.describe() if self.blind.active else None
         self.console.state.set_status(st)
@@ -710,7 +779,9 @@ class Daemon:
 
     def _refit(self) -> None:
         self.opening_learner.refresh()
+        names = self.store.days()
         segments, days = self.store.load_owner()
+        self._fine_learn(segments, days, names)
         guests = self.store.load_guest_sessions()
         tracker = EnrolmentTracker(params=self.params)
         for s in segments:
@@ -745,6 +816,8 @@ class Daemon:
             if enrolled is not None:
                 self._model = Model(enrolled, population, time.time(), len(segments))
                 self._engine = enrolled.engine(population)
+                if self.fine is not None:
+                    self._engine.fine = self.fine.counting
             self._status = status
         self._refresh_doubts()
         if self.history is not None:
@@ -780,6 +853,7 @@ class Daemon:
         return enrolled, status
 
     def _curve(self) -> None:
+        names = self.store.days()
         segments, days = self.store.load_owner()
         guests = self.store.load_guest_sessions()
         curve = learning_curve(segments, guests, days=days, params=self.params)
@@ -788,6 +862,10 @@ class Daemon:
         self.console.state.set_learning(d)
         if self.history is not None:
             self.console.state.add_history(self.history.curve(d))
+        if self.fine is not None and self.fine.unlocked:
+            self._fine_learn(segments, days, names)
+            self.fine.measure(segments, days, [(g["id"], self.store.guest_segments(g["id"]))
+                                               for g in self.store.guests() if g.get("fine")])
 
     def _background(self) -> None:
         next_refit = 0.0
@@ -865,6 +943,8 @@ class Daemon:
                         self._push_panel(force=True)
                     if self.mine():
                         self.secrets.push(r)
+                        if r.event.kind == EventKind.BUTTON_DOWN and not r.virtual:
+                            self._notice(r.time_us, click=True)
                     else:
                         self.foreign_dropped += 1
                 for rr in self.secrets.release(now_us()):
@@ -872,6 +952,8 @@ class Daemon:
                 self._tick_openings()
                 self._tick_questions()
                 self._tick_audit()
+                if self.fine is not None:
+                    self.fine.write()
                 closed = self.segmenter.tick(now_us() - self.secrets.delay_us)
                 if closed is not None:
                     self._close(closed)
@@ -894,6 +976,8 @@ class Daemon:
                     self._guest.close()
             if self.history is not None:
                 self.history.flush()
+            if self.fine is not None:
+                self.fine.stop()
             self._close_audit_hour()
             self._audit("stop")
             self.overlay.set_status("off", 0, force=True)
@@ -1108,18 +1192,34 @@ def main(argv: list[str]) -> int:
     # indicator turns off at once instead of after its heartbeat.
     signal.signal(signal.SIGTERM, _terminate)
     journal = Journal(data)
+    fine = _fine_mode(data)
     history = History(Path(args.data), retention_days=args.retention_days)
     snapshots = ModelSnapshots(Path(args.data), retention_days=args.retention_days)
     daemon = Daemon(store, cmd, console, history=history,
                     model_path=Path(args.data) / "model.json", snapshots=snapshots,
                     population_path=Path(args.data) / "population.json",
-                    journal=journal if journal.exists else None)
+                    journal=journal if journal.exists else None, fine=fine)
     if not args.no_questions:
         try:
             daemon.asker = NotificationAsker(lambda qid, a: daemon._answers.put((qid, a)))
         except Exception as e:  # noqa: BLE001  no PyGObject or no session bus
             print(f"fidus-daemon: no questions on alarms: {e}", file=sys.stderr)
     return daemon.run()
+
+
+def _fine_mode(data: Path) -> FineMode | None:
+    """The fine mode if I set it up; the strict mode works without it."""
+    store = FineStore(data)
+    if not store.exists:
+        return None
+    try:
+        fine = FineMode(store, ShellObserver(), now_us)
+        fine.start()
+    except Exception as e:  # noqa: BLE001  no PyGObject, no bus, no keyring key
+        print(f"fidus-daemon: fine mode not started: {e}", file=sys.stderr)
+        return None
+    print("fidus-daemon: fine mode on, locked until its passphrase is given", file=sys.stderr)
+    return fine
 
 
 def _terminate(_signum, _frame) -> None:
