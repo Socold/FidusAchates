@@ -8,6 +8,9 @@
 //   2. Expose the focused application *category* and a bare activity tick, so
 //      the agent can notice window activity that has no hardware input behind
 //      it (phantom activity, E20). Never a title, never an executable name.
+//
+// Only when I turned the fine mode on, it also answers with a ninth of the
+// screen and a keyed fingerprint of the application (fine.js, ADR-0016).
 
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
@@ -21,6 +24,7 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {categorize} from './category.js';
+import {fingerprint, readKey, zoneOf} from './fine.js';
 
 const IFACE = `
 <node>
@@ -42,6 +46,10 @@ const IFACE = `
     <method name="GetContext">
       <arg type="s" name="category" direction="out"/>
       <arg type="b" name="remote_active" direction="out"/>
+    </method>
+    <method name="GetFine">
+      <arg type="i" name="zone" direction="out"/>
+      <arg type="s" name="application" direction="out"/>
     </method>
     <signal name="ActivityTick">
       <arg type="s" name="category"/>
@@ -367,18 +375,30 @@ export default class FidusOverlayExtension extends Extension {
         return [this._focusedCategory(), this._remoteActive()];
     }
 
+    // The ninth of the screen the pointer is in and the application's
+    // fingerprint; -2 and nothing while the fine mode is off.
+    GetFine() {
+        const key = readKey();
+        if (!key)
+            return [-2, ''];
+        const [x, y] = global.get_pointer();
+        return [zoneOf(x, y, Main.layoutManager.monitors), fingerprint(key, this._focusedId())];
+    }
+
     _focusedCategory() {
+        return categorize(this._focusedId());
+    }
+
+    _focusedId() {
         const app = this._tracker?.focus_app;
         if (!app)
-            return 'other';
+            return '';
         // app.get_id() is the .desktop id, not the window title. A window
         // with no .desktop file (most games under Proton) gets a "window:N"
         // id; its wm class is then the only usable name. Either is reduced to
-        // a category here and never leaves the extension.
+        // a category or a fingerprint here and never leaves the extension.
         const id = app.get_id();
-        if (id.startsWith('window:'))
-            return categorize(global.display.focus_window?.get_wm_class() ?? '');
-        return categorize(id);
+        return id.startsWith('window:') ? global.display.focus_window?.get_wm_class() ?? '' : id;
     }
 
     _remoteActive() {

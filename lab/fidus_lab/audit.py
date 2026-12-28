@@ -36,7 +36,6 @@ import base64
 import contextlib
 import datetime as dt
 import fcntl
-import getpass
 import hashlib
 import hmac
 import json
@@ -49,6 +48,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import vault
+from .privacy import ask_secret
+from .sealbox import b64 as _b64
+from .sealbox import load_key, make_key, open_with, seal_to
 
 FORMAT = 1
 HOME, COMPANY = "home", "company"
@@ -86,83 +88,14 @@ def modalities(contributions: dict[str, float]) -> dict[str, float]:
     """What weighed towards someone else, by kind of behaviour only."""
     out: dict[str, float] = {}
     for k, v in contributions.items():
+        if k[:1] == "H":  # fine mode (fidus_lab.fine)
+            kind = "applications" if k.startswith("H03") else "pointer"
+            out[kind] = out.get(kind, 0.0) + v
+            continue
         kind = ("opening" if k[:1] not in ("A", "B", "C") or not k[1:3].isdigit() else
                 {"A": "typing", "B": "pointer", "C": "applications"}[k[0]])
         out[kind] = out.get(kind, 0.0) + v
     return {k: round(v) for k, v in sorted(out.items(), key=lambda kv: -kv[1]) if round(v) > 0}
-
-
-# --- sealing to the auditor --------------------------------------------------------
-
-
-def _x25519():
-    from cryptography.hazmat.primitives.asymmetric import x25519  # optional dependency
-
-    return x25519
-
-
-def _box_key(shared: bytes, ephemeral: bytes, public: bytes) -> bytes:
-    from cryptography.hazmat.primitives import hashes
-    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
-
-    return HKDF(algorithm=hashes.SHA256(), length=32, salt=ephemeral + public,
-                info=_INFO).derive(shared)
-
-
-def seal_to(public: bytes, plain: bytes) -> bytes:
-    """Seal for the holder of the private key: a fresh key pair per message,
-    whose private half is forgotten at once."""
-    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-
-    x = _x25519()
-    eph = x.X25519PrivateKey.generate()
-    epub = eph.public_key().public_bytes_raw()
-    key = _box_key(eph.exchange(x.X25519PublicKey.from_public_bytes(public)), epub, public)
-    # The key serves once, so a fixed nonce is safe.
-    return epub + AESGCM(key).encrypt(bytes(12), plain, _INFO)
-
-
-def open_with(private, blob: bytes) -> bytes:
-    from cryptography.exceptions import InvalidTag
-    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-
-    epub, body = blob[:32], blob[32:]
-    shared = private.exchange(_x25519().X25519PublicKey.from_public_bytes(epub))
-    key = _box_key(shared, epub, private.public_key().public_bytes_raw())
-    try:
-        return AESGCM(key).decrypt(bytes(12), body, _INFO)
-    except InvalidTag as e:
-        raise ValueError("this entry was not sealed for this audit key") from e
-
-
-def make_key(path: Path, passphrase: bytes) -> bytes:
-    """A new audit key, written encrypted by its passphrase. Returns the
-    public half."""
-    from cryptography.hazmat.primitives import serialization as ser
-
-    if len(passphrase) < 12:
-        raise ValueError("the audit passphrase needs at least 12 characters")
-    key = _x25519().X25519PrivateKey.generate()
-    pem = key.private_bytes(ser.Encoding.PEM, ser.PrivateFormat.PKCS8,
-                            ser.BestAvailableEncryption(passphrase))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    # Never over an existing key: what it opens would be lost.
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, "wb") as fh:
-        fh.write(pem)
-    return key.public_key().public_bytes_raw()
-
-
-def load_key(path: Path, passphrase: bytes):
-    from cryptography.hazmat.primitives import serialization as ser
-
-    try:
-        key = ser.load_pem_private_key(path.read_bytes(), passphrase)
-    except (ValueError, TypeError) as e:
-        raise ValueError("wrong passphrase, or not an audit key") from e
-    if not isinstance(key, _x25519().X25519PrivateKey):
-        raise ValueError("not an audit key")
-    return key
 
 
 # --- the journal ---------------------------------------------------------------------
@@ -174,10 +107,6 @@ def _next(key: bytes) -> bytes:
 
 def _mac(key: bytes, n: int, day: str, sealed: str) -> str:
     return hmac.new(key, f"{n}|{day}|{sealed}".encode(), hashlib.sha256).hexdigest()
-
-
-def _b64(b: bytes) -> str:
-    return base64.b64encode(b).decode("ascii")
 
 
 class Journal:
@@ -209,7 +138,7 @@ class Journal:
         first = os.urandom(32)
         info = {"format": FORMAT, "id": str(uuid.uuid4()), "profile": profile,
                 "keep_days": keep_days, "public": _b64(public),
-                "first_key": _b64(seal_to(public, first))}
+                "first_key": _b64(seal_to(public, first, _INFO))}
         self._save_state(0, first)
         tmp = self.dir / "journal.tmp"
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
@@ -283,7 +212,7 @@ class Journal:
                 # Written just before a crash, before its key was replaced.
                 n, key = n + 1, _next(key)
             sealed = _b64(seal_to(base64.b64decode(info["public"]),
-                                  json.dumps(entry).encode("utf-8")))
+                                  json.dumps(entry).encode("utf-8"), _INFO))
             line = json.dumps({"n": n, "c": sealed, "m": _mac(key, n, day, sealed)})
             fd = os.open(self.dir / f"{day}.jsonl", os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
             with os.fdopen(fd, "a", encoding="utf-8") as fh:
@@ -304,7 +233,7 @@ class Journal:
     def read(self, private, today: dt.date | None = None) -> "Reading":
         """Every entry that proves genuine, and what is wrong with the rest."""
         info = self.info
-        key = open_with(private, base64.b64decode(info["first_key"]))
+        key = open_with(private, base64.b64decode(info["first_key"]), _INFO)
         at, problems, entries = 0, [], []
         expected: int | None = None
         for day in self.days():
@@ -332,8 +261,8 @@ class Journal:
                     problems.append(f"{where}: entries {expected} to {n - 1} are missing")
                 at, key, expected = n + 1, _next(k), n + 1
                 try:
-                    entries.append({"n": n} | json.loads(open_with(private,
-                                                                   base64.b64decode(sealed))))
+                    entries.append({"n": n} | json.loads(
+                        open_with(private, base64.b64decode(sealed), _INFO)))
                 except ValueError:
                     problems.append(f"{where}: entry {n} does not open")
         if expected is None:
@@ -414,10 +343,7 @@ def extract(reading: Reading, out: Path, reason: str, since: str | None = None,
 def _passphrase(path: str | None, twice: bool = False) -> bytes:
     if path:
         return Path(path).read_bytes().split(b"\n", 1)[0].rstrip(b"\r")
-    got = getpass.getpass("Audit passphrase: ")
-    if twice and getpass.getpass("Again: ") != got:
-        raise ValueError("the two passphrases differ")
-    return got.encode("utf-8")
+    return ask_secret("Audit passphrase: ", twice)
 
 
 def _init(args, journal: Journal) -> None:

@@ -200,3 +200,8 @@ def test_the_command_line_from_key_to_extract(tmp_path, monkeypatch, capsys):
         assert "incident 12" in (tmp_path / "two" / "timeline.jsonl").read_text()
     finally:
         vault.configure(None)
+
+
+def test_fine_signals_are_named_by_kind_only():
+    assert set(modalities({"H02_zone_in_app": 5.0, "H03_application": 4.0})) <= {
+        "pointer", "applications"}

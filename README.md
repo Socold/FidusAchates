@@ -141,6 +141,12 @@ of its own: the computer writes entries it cannot read back, and changing or
 removing one shows. An extract opens in Timesketch and says nothing of what I
 was doing ([design](docs/design/2026-12-28-audit-timeline.md)).
 
+`python3 -m fidus_lab.fine init` starts the **fine mode**, off by default: it
+also records which ninth of the screen I click in and a keyed fingerprint of
+the application, sealed so that only my passphrase opens them. It has no say in
+the detection until guests show that it helps, which nothing shows yet
+([design](docs/design/2026-12-28-fine-mode.md)).
+
 For action sensitivity (work package 9), add the line the install script prints
 to `~/.bashrc`: each command I run in an interactive bash is reduced to a class
 (read, network, elevation, destructive...) inside the shell, and only the class

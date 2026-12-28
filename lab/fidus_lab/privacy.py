@@ -21,7 +21,10 @@ content-free says a field is one.
 
 from __future__ import annotations
 
+import getpass
+import os
 import threading
+import time
 from collections import deque
 from dataclasses import replace
 
@@ -31,6 +34,32 @@ DELAY_US = 1_500_000
 # An armed prompt that never sees an Enter stops dropping after this long.
 MAX_ARMED_US = 60_000_000
 KEY_KINDS = (EventKind.KEY_DOWN, EventKind.KEY_UP)
+
+
+def announce_secret() -> None:
+    """Tell a running daemon that a passphrase is about to be typed, through
+    the shell hook's file: it drops the keys up to the next Enter."""
+    from .sensitivity import actions_path
+
+    path = actions_path()
+    try:
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        with os.fdopen(fd, "a", encoding="ascii") as fh:
+            fh.write(f"{time.time():.6f} credentials\n")
+    except OSError:
+        pass  # no runtime directory, so no daemon to tell
+
+
+def ask_secret(prompt: str, twice: bool = False) -> bytes:
+    """A passphrase from the terminal, kept out of my own recording."""
+    announce_secret()
+    got = getpass.getpass(prompt)
+    if twice:
+        announce_secret()
+        if getpass.getpass("Again: ") != got:
+            raise ValueError("the two passphrases differ")
+    return got.encode("utf-8")
 
 
 class SecretInputFilter:

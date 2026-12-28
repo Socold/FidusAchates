@@ -1,6 +1,6 @@
 # FidusAchates GNOME Shell extension
 
-Two jobs, and nothing else (architecture section 2.2):
+Two jobs, a third one only on request, and nothing else (architecture section 2.2):
 
 1. **The indicator.** A small icon in the top bar, placed right of the clock
    wherever the clock sits (I look the clock up instead of assuming the default
@@ -26,6 +26,9 @@ Two jobs, and nothing else (architecture section 2.2):
    bare activity tick on focus change, so the agent can notice window activity
    that has no hardware input behind it (phantom activity, E20). Never a window
    title, never an executable name (FR-5).
+3. **Fine observations, only when the fine mode is on** (`fine.js`, ADR-0016).
+   Which ninth of its monitor the pointer is in, and a keyed fingerprint of the
+   focused application.
 
 ## D-Bus interface
 
@@ -44,6 +47,10 @@ Two jobs, and nothing else (architecture section 2.2):
 - `GetContext() -> (s category, b remote_active)`: the focused category and
   whether a remote session is active (the latter is a best-effort placeholder
   for now).
+- `GetFine() -> (i zone, s application)`: zone 0 (top left) to 8 (bottom
+  right), -1 on no monitor; 16 hexadecimal digits, or nothing without a focused
+  application. `(-2, '')` while the fine mode is off, which is when
+  `$XDG_RUNTIME_DIR/fidusachates/fine-key` does not exist.
 - signal `ActivityTick(s category)`: emitted on focus change.
 
 **Heartbeat.** The daemon calls `SetIndicator` about every 30 s. With no

@@ -48,6 +48,9 @@ _TEMPLATES = {
     "C04_dwell": "time spent in each kind of application",
     "C05_switch_interval": "how often I switch applications",
     "E03_dd_cv": "timing regularity",
+    "H01_click": "part of the screen clicked",
+    "H02_zone": "part of the screen clicked in this application",
+    "H03_application": "applications used",
     "keystroke": "keystroke timing",
     "pointer": "pointer behaviour",
 }
