@@ -154,8 +154,8 @@ def test_pages_show_the_month_and_keep_the_day_in_the_metadata(site):
         assert "2026-12-28" in page
 
 
-def test_a_dated_line_reads_well_without_its_days(site_build):
-    f = site_build.months_only
+def test_a_dated_line_reads_well_without_its_days():
+    f = site_build().months_only
     assert f("Étude du 21 octobre 2026, rédigée le 28 décembre 2026.", "fr") == "Étude d'octobre 2026, rédigée en décembre 2026."
     assert f("Étude du 20 septembre 2026.", "fr") == "Étude de septembre 2026."
     assert f("4 November 2026, revised on 28 December 2026.", "en") == "November 2026, revised in December 2026."
