@@ -3,13 +3,13 @@
 --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
 body{margin:0;background:#fff;color:var(--text);font:400 1.0625rem/1.6 var(--serif)}
 a{color:var(--link);text-underline-offset:.15em}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:3}
 h1,h2,h3{color:var(--strong);line-height:1.25;font-weight:700}
-.top{border-bottom:1px solid var(--rule);font:400 .9375rem/1.5 var(--sans)}
+.top{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--rule);font:400 .9375rem/1.5 var(--sans)}
 .top>div,.end>div,.sheet,.full{width:100%;max-width:210mm;margin:0 auto;padding-left:15mm;padding-right:15mm}
 .top>div{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;justify-content:space-between;padding-top:1rem;padding-bottom:1rem}
 .brand{display:flex;gap:.625rem;align-items:center;font-weight:700;color:var(--strong);text-decoration:none}
@@ -69,7 +69,7 @@ pre{overflow-x:auto;background:var(--soft);padding:1rem;font-size:.875rem;line-h
 .pair{display:block}.plot svg{min-width:38rem}.sheet .plot svg{max-height:none}
 .full .toc ul{columns:1}.end>div{grid-template-columns:1fr 1fr}
 }
-@media screen and (max-width:36rem){div.by{flex-direction:column;gap:.5rem}.full .list li{flex-direction:column;gap:.75rem}.end>div{grid-template-columns:1fr}}
+@media screen and (max-width:36rem){html{scroll-padding-top:7.5rem}.top{font-size:.8125rem}.top>div{padding-top:.5rem;padding-bottom:.5rem}.top nav{gap:.125rem .875rem}div.by{flex-direction:column;gap:.5rem}.full .list li{flex-direction:column;gap:.75rem}.end>div{grid-template-columns:1fr}}
 
 /* on paper: the summary is exactly the first page */
 @page{size:A4;margin:16mm;@bottom-center{content:counter(page);font:400 9pt system-ui,sans-serif;color:#555}}
