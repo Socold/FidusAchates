@@ -852,7 +852,7 @@ function renderGuests() {
   $('pop-line').textContent = !pop ? 'None: without guests, someone else is judged against a wide default, ' +
     'which only catches very different typists.' : `From ${pop.sessions} guest session(s), fitted ${pop.fitted_at}` +
     (pop.kept ? ', kept after their sessions were deleted.' : '.') +
-    ((S.status || {}).population_reference ? '' : ' Not used yet: one person is not a population, it takes two sessions.');
+    ((S.status || {}).population_reference ? '' : ' Not used yet: one person is not a population, it takes two different people.');
   $('pop-forget').classList.toggle('hidden', !pop);
 }
 // --- my key, the fine mode and the audit journal

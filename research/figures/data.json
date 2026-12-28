@@ -1,4 +1,134 @@
 {
+ "long-run": [
+  [
+   "Family",
+   "Case",
+   "EER",
+   "95% CI"
+  ],
+  [
+   "Other people in the reference",
+   "Nobody",
+   "0.319",
+   "0.301 to 0.337"
+  ],
+  [
+   "Other people in the reference",
+   "1 person",
+   "0.293",
+   "0.281 to 0.306"
+  ],
+  [
+   "Other people in the reference",
+   "2 people",
+   "0.247",
+   "0.232 to 0.263"
+  ],
+  [
+   "Other people in the reference",
+   "5 people",
+   "0.208",
+   "0.193 to 0.224"
+  ],
+  [
+   "Other people in the reference",
+   "20 people",
+   "0.197",
+   "0.182 to 0.213"
+  ],
+  [
+   "Other people in the reference",
+   "150 people",
+   "0.194",
+   "0.179 to 0.210"
+  ],
+  [
+   "Age of the model",
+   "Under 1 week",
+   "0.113",
+   "0.099 to 0.128"
+  ],
+  [
+   "Age of the model",
+   "1 to 4 weeks",
+   "0.185",
+   "0.157 to 0.214"
+  ],
+  [
+   "Age of the model",
+   "1 to 3 months",
+   "0.214",
+   "0.178 to 0.252"
+  ],
+  [
+   "Age of the model",
+   "3 to 6 months",
+   "0.242",
+   "0.184 to 0.299"
+  ],
+  [
+   "Age of the model",
+   "6 to 12 months",
+   "0.221",
+   "0.171 to 0.275"
+  ],
+  [
+   "Age of the model",
+   "Over 12 months",
+   "0.327",
+   "0.268 to 0.394"
+  ]
+ ],
+ "long-run-alarms": [
+  [
+   "Family",
+   "Case",
+   "False alarms",
+   "95% CI"
+  ],
+  [
+   "Learned again each day",
+   "Nobody",
+   "3.2",
+   "2.5 to 4.0"
+  ],
+  [
+   "Learned again each day",
+   "2 people",
+   "13.2",
+   "11.2 to 15.1"
+  ],
+  [
+   "Learned again each day",
+   "5 people",
+   "14.6",
+   "12.2 to 17.0"
+  ],
+  [
+   "Learned again each day",
+   "150 people",
+   "16.2",
+   "13.9 to 18.6"
+  ],
+  [
+   "Never learned again",
+   "Nobody",
+   "5.7",
+   "4.0 to 7.6"
+  ],
+  [
+   "Never learned again",
+   "2 people",
+   "23.3",
+   "19.5 to 27.4"
+  ],
+  [
+   "Never learned again",
+   "150 people",
+   "29.7",
+   "25.2 to 34.1"
+  ]
+ ],
  "content-levels": [
   [
    "Corpus",

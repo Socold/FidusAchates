@@ -49,6 +49,11 @@ several JSON files (UTF-8, decimal point, rates between 0 and 1 unless stated).
 | `2026-12-28-exposure` | `by_count`, `within_one` | Number of people in the mix, count wrong by at most one |
 | | `*_rescaled` | Same model, after centring on the tested corpus |
 | | `at_1_percent` | Value of an alert when 1% of people have the disease |
+| `2026-12-28-long-run` | `reference_size` | Error by number of reference people; `draws_better_than_none` out of 10 random groups |
+| | `age` | Error by time since learning: `fixed` model, or `learned_again` on the 2,000 events before |
+| | `second_round.again`, `.fixed` | Model learned again each day from the previous 30 days, or never |
+| | `at_35`, `equal_nuisance` | At the threshold in use, at the threshold giving about 1 false alarm per 8 hours |
+| | `personal_threshold` | Threshold chosen on the first half of the days of each person |
 
 `mine` and `my_*` date from the first runs and designate the pilot participant.
 

@@ -2,6 +2,7 @@ import time
 
 from fidus_lab.learning import (
     Enrolled,
+    Population,
     learning_curve,
     replay,
     simulate_impostor,
@@ -103,3 +104,23 @@ def test_split_sessions_cuts_at_a_reboot():
     before = person(OWNER_KEYS, {}, 2, seed=1, t0=50_000_000_000)
     after = person(OWNER_KEYS, {}, 2, seed=2, t0=1_000_000)
     assert [len(x) for x in split_sessions(before + after)] == [2, 2]
+
+
+def test_my_false_alarms_are_measured_with_the_reference_in_service(monkeypatch):
+    """The guests' reference catches more people and raises more alarms on me
+    (research article 2026-12-28-long-run): readiness must see both."""
+    used = []
+    real = Enrolled.engine
+    monkeypatch.setattr(Enrolled, "engine", lambda self, population=None: (
+        used.append(population), real(self, population))[1])
+    owner = person(OWNER_KEYS, {}, 40, seed=6)
+    guests = [person(GUEST_KEYS, {}, 8, seed=10 + i, t0=10**12) for i in range(2)]
+    learning_curve(owner, guests, budgets_min=(3,))
+    assert used and all(p is not None for p in used)
+    used.clear()
+    learning_curve(owner, guests[:1], budgets_min=(3,))  # one person is not a population
+    assert used and all(p is None for p in used)
+    used.clear()
+    kept = Population.fit(guests[0] + guests[1])  # the guests' traces are gone, their summary is not
+    learning_curve(owner, None, budgets_min=(3,), population=kept)
+    assert any(p is kept for p in used)
