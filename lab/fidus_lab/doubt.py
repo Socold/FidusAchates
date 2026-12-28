@@ -106,8 +106,8 @@ class NotificationAsker:
         # No reason is given: it would tell an intruder what gave them away.
         args = G.Variant("(susssasa{sv}i)", (
             "FidusAchates", 0, "security-low-symbolic", "Is it you at the keyboard?",
-            "The last few moments did not look like you. Your answer is used to tune the "
-            "detector. Nothing gets locked.",
+            "The last few moments did not look like you. Your answer tells how often the "
+            "detector is wrong. Nothing gets locked.",
             self.ACTIONS, {"urgency": G.Variant("y", 2)}, 0))
         try:
             nid = self._call("Notify", args).unpack()[0]
