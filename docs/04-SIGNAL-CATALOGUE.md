@@ -70,6 +70,12 @@
 | B23 | Right-click / left-click ratio | And use of the context menu | L | Medium | 3 | 4 |
 | B24 | Selection precision | Length and stability of drag selections | M | Medium | 3 | 4 |
 | B25 | Departure direction after a pause | Which way the hand first moves the pointer after resting at least a second, in eight directions. Gives away hand position and screen habits | L | High | 3 | 4 |
+| B26 | Line following | Slow, mostly horizontal strokes each followed by a quick return, per minute without typing | M | Low (measured) | 3 | 4 |
+| B27 | Highlighting | Mostly horizontal strokes with the button held, and whether a copy follows. Cannot be told from dragging a window | L | Low (measured) | 2 | 4 |
+| B28 | Scroll bursts | Notches per burst, pause between bursts, direction | L | Medium (measured) | 3 | 4 |
+| B29 | Pointer at rest | Share of an episode without typing in which the pointer is still | L | Medium (measured) | 3 | 4 |
+
+B26 to B29 are measured on reading episodes (`fidus_lab.reading`), not on segments, and are not in the live engine yet: see `research/results/2026-12-28-habits/`.
 
 ## Family C - Application context
 
@@ -104,6 +110,8 @@ Implemented in the habits expert: C01 (category of each focus change), C02, C03,
 | D06 | Warm-up rhythm | Evolution of typing speed over the first 5 minutes | M | High | 4 | 4 |
 | D07 | Circadian regularity | Stability of the hourly profile from one day to the next | M | Medium | 3 | 4 |
 | D08 | Locking cadence | Frequency and context of manual locks | L | Medium | 3 | 4 |
+
+The minute after an unlock is also judged as a whole (`fidus_lab.opening`): first delay (D05), order of the first actions, first three movements, clicks and applications. It is shown in the console and counts only once my own openings stand apart from my ordinary returns.
 
 ## Family E - Attribution: human or automation (Attribution channel)
 

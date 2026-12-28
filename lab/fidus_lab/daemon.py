@@ -44,6 +44,8 @@ from .enrolment import CriteriaParams, EnrolmentTracker
 from .explain import explain
 from .history import History
 from .learning import Enrolled, Population, learning_curve
+from .opening import MIN_OPENINGS, Opening, OpeningWatch, Verdict, judge
+from .opening_learning import OpeningLearner
 from .overlay import best_overlay
 from .policy import decide
 from .privacy import SecretInputFilter
@@ -65,6 +67,10 @@ HEARTBEAT_S = 30
 IDLE_POLL_S = 5
 # How often the lock and seat states are re-read, in case a signal was missed.
 STATE_POLL_S = 5
+# A daemon that starts this soon after the graphical session is a login.
+LOGIN_WITHIN_US = 30_000_000
+# Habits the opening already counts, left out of its segments when it counts.
+OPENING_COVERS = ("B25_departure", "C01_repertoire", "C02_transition", "C03_opening")
 # The bar turns red above this, and only once enrolment is complete.
 ALERT_ABOVE = 0.5
 
@@ -72,6 +78,19 @@ ALERT_ABOVE = 0.5
 def now_us() -> int:
     """CLOCK_MONOTONIC, the clock the recorder selects on every device."""
     return time.monotonic_ns() // 1000
+
+
+def session_just_started() -> bool:
+    """Whether the daemon starts with my graphical session (a login) rather
+    than in the middle of it (a restart). False when systemd cannot say."""
+    try:
+        out = subprocess.run(["systemctl", "--user", "show", "graphical-session.target",
+                              "-p", "ActiveEnterTimestampMonotonic", "--value"],
+                             capture_output=True, text=True, timeout=5, check=False).stdout
+        since = int(out.strip() or 0)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+    return 0 < since and now_us() - since < LOGIN_WITHIN_US
 
 
 def panel_state(ready: bool, progress: float, p_impostor: float | None,
@@ -130,6 +149,15 @@ class Daemon:
         self._seat_active = True
         self._locked = False
         self.foreign_dropped = 0
+        # Openings (fidus_lab.opening). Locks and focus changes come from the
+        # D-Bus thread and are handled in order by the main loop.
+        self.openings = OpeningWatch()
+        self.opening_learner = OpeningLearner(store)
+        self._opening_inbox: queue.SimpleQueue = queue.SimpleQueue()
+        self._opening_shown: dict | None = None
+        self._opening_alarmed = False
+        self._opening_next = 0
+        self._locked_at: int | None = None
         self.remote_timing = RemoteTimingWatch()
         self.actions = ActionLog(on_add=self._on_action)
         self._pending_context: list[ContextEvent] = []
@@ -171,6 +199,8 @@ class Daemon:
             if self._guest is None:
                 self._guest = self.store.new_guest(label, consent=body.get("consent") is True)
                 # Someone else from here on: the session starts fresh.
+                self.openings.current = None
+                self._opening_shown = None
                 self._new_session()
             gid = self._guest.id
         self._publish_status()
@@ -229,6 +259,10 @@ class Daemon:
 
     def _new_session(self) -> None:
         self.context.new_session()
+        if self.openings.current is not None:
+            # A long absence that ended with an unlock: `unlocked` has set
+            # what the engine starts from, suspicion included.
+            return
         self._session_t = 0.0
         self._session_sum = 0.0
         if self._engine is not None:
@@ -250,7 +284,9 @@ class Daemon:
     def on_lock(self, active: bool) -> None:
         """Called from the D-Bus thread when the screen locks or unlocks."""
         self._locked = active
-        self.secrets.lock_changed(active, now_us())
+        at = now_us()
+        self.secrets.lock_changed(active, at)
+        self._opening_inbox.put(("lock" if active else "unlock", at, None))
         print(f"fidus-daemon: screen {'locked' if active else 'unlocked'}; "
               f"{self.secrets.dropped} key events withheld so far", file=sys.stderr)
 
@@ -279,6 +315,7 @@ class Daemon:
         ev = self.context.tick(now_us(), category)
         if ev is None:
             return
+        self._opening_inbox.put(("focus", ev.time_us, ev))
         with self._lock:
             self._pending_context.append(ev)
             if self._guest:
@@ -300,6 +337,7 @@ class Daemon:
                 and r.time_us - self._last_record_us > NEW_SESSION_IDLE_US):
             self._new_session()
         self._last_record_us = r.time_us
+        self.openings.record(r)
         self._write(r)
         closed = self.segmenter.feed(r)
         if closed is not None:
@@ -327,7 +365,10 @@ class Daemon:
             engine = self._engine
         if engine is None:
             return
-        d = engine.step(seg)
+        counted = self.opening_learner.proof.stands and self.openings.covers(seg.start_us)
+        d = engine.step(seg, skip=OPENING_COVERS if counted else ())
+        if d.alarmed and self.openings.current is not None:
+            self._opening_alarmed = True
         a = attribute(seg, self.registry, input_path=self._input_path(seg))
         sensitivity, actions = self.actions.sensitivity(seg)
         outcome = decide(a.label, identity_diverged=d.alarmed, sensitivity=sensitivity)
@@ -377,6 +418,78 @@ class Daemon:
             return min(later, key=lambda e: e.time_us).previous
         return self.context.current
 
+    # --- openings -------------------------------------------------------------------
+
+    def _tick_openings(self) -> None:
+        """Main loop: locks and focus changes in the order they came, then the
+        verdict so far. Records reach the opening through `_take`, after the
+        secret-input filter: nothing of the lock screen gets here."""
+        while True:
+            try:
+                kind, at, ev = self._opening_inbox.get_nowait()
+            except queue.Empty:
+                break
+            if kind == "focus":
+                self.openings.context(ev)
+            elif kind == "lock":
+                self._finish_opening(self.openings.close(at, force=True))
+                self._locked_at = at
+            elif self._locked_at is not None:
+                # Without a lock seen first, "unlocked" is only the state read
+                # at start.
+                self._start_opening(at, at - self._locked_at)
+                self._locked_at = None
+        # Records arrive late by the filter's delay: wait for them.
+        done = self.openings.close(now_us() - self.secrets.delay_us)
+        if done is not None:
+            self._finish_opening(done)
+        elif (op := self.openings.current) is not None and now_us() >= self._opening_next:
+            # The whole minute is read again each time: once a second is
+            # enough for the eye, and pointer events come by the hundred.
+            self._opening_next = now_us() + 1_000_000
+            self._show_opening(op, closed=False)
+
+    def _start_opening(self, at_us: int, away_us: int | None) -> None:
+        if self._guest is not None:
+            return
+        self.openings.unlocked(at_us, away_us)
+        self._opening_alarmed = False
+        with self._lock:
+            if self._engine is not None:
+                self._engine.unlocked()
+                self._last_confidence = self._engine.confidence
+        self._push_panel()
+
+    def _judge_opening(self, op: Opening, closed: bool) -> Verdict:
+        ln = self.opening_learner
+        return judge(op, ln.template, closed=closed, reference=ln.reference)
+
+    def _show_opening(self, op: Opening, closed: bool) -> None:
+        v = self._judge_opening(op, closed)
+        proof = self.opening_learner.proof
+        shown = {"state": v.state if closed or v.state == "learning" else "checking",
+                 "variant": v.variant, "learned": min(v.learned, MIN_OPENINGS),
+                 "needed": MIN_OPENINGS, "reasons": v.reasons() if closed else [],
+                 "counts": proof.stands, "separation": proof.eer}
+        if shown != self._opening_shown:
+            self._opening_shown = shown
+            self._publish_status()
+
+    def _finish_opening(self, op: Opening | None) -> None:
+        if op is None:
+            return
+        self._show_opening(op, closed=True)
+        if not self._opening_alarmed:
+            self.store.mark_unlock(op.start_us, op.away_us)
+        if not self.opening_learner.proof.stands:
+            return
+        v = self._judge_opening(op, closed=True)
+        with self._lock:
+            if self._engine is not None and v.contributions:
+                self._engine.add(v.evidence_db)
+                self._last_confidence = self._engine.confidence
+        self._push_panel()
+
     def _push_panel(self, force: bool = False) -> None:
         st = self._status
         state, pct = panel_state(st.get("ready", False), st.get("progress", 0.0), self._last_p,
@@ -390,12 +503,14 @@ class Daemon:
             st["guest"] = ({"id": self._guest.id, "label": self._guest.label}
                            if self._guest else None)
             st["phantom"] = self.phantom.describe() if self.phantom.active else None
+            st["opening"] = self._opening_shown
             st["blind"] = self.blind.describe() if self.blind.active else None
         self.console.state.set_status(st)
 
     # --- background: refit and curves --------------------------------------------
 
     def _refit(self) -> None:
+        self.opening_learner.refresh()
         segments, days = self.store.load_owner()
         guests = self.store.load_guest_sessions()
         tracker = EnrolmentTracker(params=self.params)
@@ -523,6 +638,8 @@ class Daemon:
             self.console.state.set_learning(self.history.load_learning())
             self.console.state.set_history(self.history.load())
         self._new_session()
+        if session_just_started():
+            self._start_opening(now_us(), None)
         self.overlay.set_status("learning", 0)
         last_flush = time.time()
         try:
@@ -547,6 +664,7 @@ class Daemon:
                         self.foreign_dropped += 1
                 for rr in self.secrets.release(now_us()):
                     self._take(rr)
+                self._tick_openings()
                 closed = self.segmenter.tick(now_us() - self.secrets.delay_us)
                 if closed is not None:
                     self._close(closed)

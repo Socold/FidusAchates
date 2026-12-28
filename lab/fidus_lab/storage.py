@@ -3,6 +3,7 @@
     ~/.local/share/fidusachates/
         traces/YYYY-MM-DD.fidustr     my activity, one reduced trace per day
         context/YYYY-MM-DD.jsonl      focus categories, same days
+        unlocks.json                  when the screen was unlocked, sealed
         guests/<id>.fidustr|.jsonl    someone else's labelled session
         guests/<id>.json              its label and day
 
@@ -25,12 +26,14 @@ import io
 import json
 import os
 import re
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Iterator
 
 from . import vault
 from .context import ContextEvent, attach, parse_events, read_events, write_events
+from .opening import Opening
 from .segment import Segment, segment_trace
 from .trace import MAGIC, Record, encode, read_stream, read_trace
 
@@ -105,6 +108,9 @@ class Store:
         os.chmod(self.root, 0o700)
         for d in ("traces", "context", "guests"):
             (self.root / d).mkdir(parents=True, exist_ok=True, mode=0o700)
+        # Marks are added by the main loop and pruned in the background, each
+        # time by rewriting the file.
+        self._marks_lock = threading.Lock()
         self._day: str | None = None
         self._trace: AppendTrace | None = None
 
@@ -134,6 +140,82 @@ class Store:
         fd = os.open(self.root / "excluded.jsonl", os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
         with os.fdopen(fd, "a", encoding="utf-8") as fh:
             fh.write(json.dumps({"d": day, "s": seg.start_us, "e": seg.end_us}) + "\n")
+
+    # --- openings --------------------------------------------------------------
+
+    def _unlocks(self) -> list[dict] | None:
+        """The unlock marks; None when the file is there but does not open,
+        so that nothing is written over it."""
+        p = self.root / "unlocks.json"
+        if not p.exists():
+            return []
+        try:
+            marks = json.loads(vault.read_bytes(p).decode("utf-8"))
+        except (OSError, ValueError):
+            return None
+        return [m for m in marks if isinstance(m, dict) and {"d", "t", "a"} <= m.keys()]
+
+    def mark_unlock(self, at_us: int, away_us: int | None, today: dt.date | None = None) -> None:
+        """Remember when the screen was unlocked (monotonic clock) and after
+        how long an absence (None: a login), so the opening can be learned
+        again from the stored trace. A few lines a day, rewritten whole and
+        sealed like the templates."""
+        day = (today or dt.date.today()).isoformat()
+        with self._marks_lock:
+            marks = self._unlocks()
+            if marks is None or any(m["d"] == day and m["t"] == at_us for m in marks):
+                return
+            marks.append({"d": day, "t": at_us, "a": away_us})
+            marks.sort(key=lambda m: m["d"])
+            vault.write_bytes(self.root / "unlocks.json", json.dumps(marks).encode("utf-8"))
+
+    def load_openings(self, marks: list[tuple] | None = None) -> list[Opening]:
+        """My past openings, oldest first, from the stored marks or from the
+        (day, time, absence) given."""
+        if marks is None:
+            days = sorted({m["d"] for m in self._unlocks() or []})
+            return [o for d in days for o in self.opening_day(d)[2]]
+        return [o for d in sorted({m[0] for m in marks})
+                for o in self.opening_day(d, [(t, a) for x, t, a in marks if x == d])[2]]
+
+    def opening_day(self, day: str, marks: list[tuple] | None = None,
+                    ) -> tuple[list[list[Record]], list[ContextEvent], list[Opening],
+                               list[tuple[int, int]]]:
+        """One day as the openings see it: its runs, its focus changes, the
+        openings to learn, and the spans of every unlock. An opening during
+        which the engine raised an alarm is not learned: it may not be mine
+        (threat M10)."""
+        if marks is None:
+            marks = [(m["t"], m["a"]) for m in self._unlocks() or [] if m["d"] == day]
+        flagged = self._excluded().get(day, [])
+        runs = list(monotonic_runs(_records_of(self.root / "traces" / f"{day}.fidustr")))
+        context = sorted(_context_of(self.root / "context" / f"{day}.jsonl"),
+                         key=lambda e: e.time_us)
+        out, spans = [], []
+        for t, away in marks:
+            op = Opening(int(t), None if away is None else int(away))
+            spans.append((op.start_us, op.end_us))
+            if any(op.start_us <= e and op.end_us >= b for b, e in flagged):
+                continue
+            # A day can hold two boots with overlapping clocks: take the run
+            # that has input in the window.
+            for run in runs:
+                recs = [r for r in run if op.start_us <= r.time_us <= op.end_us]
+                if len(recs) > len(op.records):
+                    op.records = recs
+            op.context = [e for e in context if op.start_us <= e.time_us <= op.end_us]
+            if op.records:
+                out.append(op)
+        return runs, context, out, spans
+
+    def _prune_unlocks(self, cutoff: dt.date) -> bool:
+        with self._marks_lock:
+            marks = self._unlocks() or []
+            keep = [m for m in marks if dt.date.fromisoformat(m["d"]) >= cutoff]
+            if len(keep) == len(marks):
+                return False
+            vault.write_bytes(self.root / "unlocks.json", json.dumps(keep).encode("utf-8"))
+            return True
 
     def _excluded(self) -> dict[str, list[tuple[int, int]]]:
         out: dict[str, list[tuple[int, int]]] = {}
@@ -264,6 +346,8 @@ class Store:
                     removed.append(p)
         if self._prune_excluded(cutoff):
             removed.append(self.root / "excluded.jsonl")
+        if self._prune_unlocks(cutoff):
+            removed.append(self.root / "unlocks.json")
         for d in self.guests():
             if dt.date.fromisoformat(d["day"]) < cutoff:
                 self.delete_guest(d["id"])
@@ -327,32 +411,40 @@ def monotonic_runs(records: Iterable[Record]) -> Iterator[list[Record]]:
         yield run
 
 
-def _segments_of(trace: Path, context: Path) -> list[Segment]:
+def _records_of(trace: Path) -> list[Record]:
+    """A day's or a session's records, sealed or not; none if unreadable."""
     found = resolve(trace)
     if found is None:
         return []
     if found != trace:
         try:
-            records = list(read_stream(io.BytesIO(vault.read_bytes(found))))
+            return list(read_stream(io.BytesIO(vault.read_bytes(found))))
         except ValueError:
             return []  # sealed with a key this session does not have
-    else:
-        try:
-            records = list(read_trace(trace))
-        except ValueError:
-            # A crash can leave a torn final record; keep what precedes it.
-            records = _read_prefix(trace)
+    try:
+        return list(read_trace(trace))
+    except ValueError:
+        # A crash can leave a torn final record; keep what precedes it.
+        return _read_prefix(trace)
+
+
+def _context_of(context: Path) -> list[ContextEvent]:
+    found = resolve(context)
+    if found is None:
+        return []
+    if found == context:
+        return list(read_events(context))
+    try:
+        return list(parse_events(vault.read_bytes(found).decode("utf-8").splitlines()))
+    except ValueError:
+        return []  # segments without their categories rather than none
+
+
+def _segments_of(trace: Path, context: Path) -> list[Segment]:
     segs: list[Segment] = []
-    for run in monotonic_runs(records):
+    for run in monotonic_runs(_records_of(trace)):
         segs += list(segment_trace(run))
-    ctx = resolve(context)
-    if ctx == context:
-        attach(segs, list(read_events(context)))
-    elif ctx is not None:
-        try:
-            attach(segs, list(parse_events(vault.read_bytes(ctx).decode("utf-8").splitlines())))
-        except ValueError:
-            pass  # segments without their categories rather than none
+    attach(segs, _context_of(context))
     return segs
 
 

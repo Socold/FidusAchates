@@ -445,6 +445,7 @@ _PAGE = """<!doctype html>
  <div class="grid">
   <div class="card"><h2>Status</h2><p class="sub" id="phase-line">waiting for the first fit</p>
    <div class="hero" id="hero-state">-</div>
+   <p class="sub" id="opening-line"></p>
    <div id="criteria"></div></div>
   <div class="card"><h2>Someone else? This session</h2>
    <p class="sub">Probability that the person at the keyboard is not me, per window, over active time</p>
@@ -610,6 +611,15 @@ document.addEventListener('mousemove', e => {
 });
 
 const STATE_TEXT = {learning: 'Learning', recognized: 'Recognised', alert: 'Someone else?'};
+function openingText(o) {
+  if (!o) return '';
+  if (o.state === 'learning') return `Opening: learning, ${o.learned} of ${o.needed}`;
+  if (o.state === 'empty') return 'Opening: nothing to judge';
+  const text = {checking: 'checking', usual: 'usual', unusual: 'unusual'}[o.state] || '';
+  const why = (o.reasons || []).length ? ` (${o.reasons.join('; ')})` : '';
+  return `Opening: ${text}${why}` +
+    (o.counts ? '' : '. Shown only: my routine does not stand out enough yet to count');
+}
 function renderStatus() {
   const st = S.status || {}, last = S.segments[S.segments.length - 1];
   const p = last ? last.p_impostor : null;
@@ -621,6 +631,7 @@ function renderStatus() {
   $('state-pill').innerHTML = `<i class="dot" style="background:${color}"></i>`;
   $('state-pill').append(label);
   $('hero-state').textContent = label;
+  $('opening-line').textContent = openingText(st.opening);
   $('phase-line').textContent = st.phase ? `phase ${st.phase}, ${st.days || 0} day(s), ` +
     `${(st.owner_keystrokes || 0).toLocaleString()} keystrokes, model fitted ${st.fitted_at || '-'}` +
     (st.population_reference ? ', guest population in use' : '') +

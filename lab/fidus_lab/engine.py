@@ -114,8 +114,31 @@ class IdentityEngine:
             n += hn
         return ev, n
 
-    def step(self, seg: Segment) -> "Decision":
+    def unlocked(self) -> None:
+        """The screen was just unlocked: who is there is an open question, so
+        recognition starts from even odds rather than from the prior. The
+        suspicion already gathered stays, or locking and unlocking would be a
+        way to erase it."""
+        self._recognition.r = min(self.recognition_bound_db, -self.prior_db)
+
+    def add(self, evidence_db: float) -> bool:
+        """Evidence that belongs to no segment (an opening), counted once.
+        True when it raises the alarm."""
+        self._recognition.update(evidence_db)
+        alarmed = self._cusum.update(evidence_db)
+        if alarmed:
+            self._cusum.reset()
+        return alarmed
+
+    @property
+    def confidence(self) -> float:
+        return self._confidence()
+
+    def step(self, seg: Segment, skip: tuple[str, ...] = ()) -> "Decision":
+        """`skip` names signals already counted elsewhere for this segment."""
         contributions, n = self._collect(seg)
+        if skip:
+            contributions = {k: v for k, v in contributions.items() if k not in skip}
         # Quality gate: a segment with too few observations does not vote.
         if n < self.min_quality:
             return Decision(seg, evidence_db=0.0, cumulative=self._cusum.s,
