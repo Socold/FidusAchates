@@ -9,7 +9,7 @@ and the impostors are the training sessions of the other half, never seen in
 the reference: an impostor who helped build the reference flatters the result.
 Both halves take turns. The worst user is reported next to the mean.
 
-On my own days (`--mine`): fitted on the oldest 70 % of my episodes, how much
+On the owner's days (`--mine`): fitted on the oldest 70 % of their episodes, how much
 evidence against me each signal gives on the newest 30 %. Close to zero or
 below is stable; above, the habit moved.
 """

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 312" class="lf" role="img" aria-label="Error of two enrolment-free detectors of a remote hop, on 11 and 55 keys, for three network paths"><style>
+.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="312" class="bg"/><line x1="640" y1="54" x2="640" y2="248" class="ref"/>
+<text x="646" y="52">0.5, chance</text>
+<text x="180" y="74" text-anchor="end" class="n">Bursts · LAN, 2 ms</text>
+<line x1="240" y1="70" x2="720" y2="70" class="grid"/>
+<circle cx="335.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="343.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="351.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="359.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="367.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="375.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="383.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="391.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="399.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="407.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="415.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="423.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="431.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="439.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="447.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="455.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="463.28" cy="70" r="1.7" class="f-soft"/>
+<circle cx="471.84" cy="70" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="327.28" cy="70" r="5" class="f-ink" stroke-width="0"/>
+<text x="482.84" y="74" class=" halo">0.290</text>
+<text x="316.28" y="74" text-anchor="end" class="v halo">0.109</text>
+<rect x="240" y="54" width="480" height="32" class="hit"><title>Bursts · LAN, 2 ms: EER 0.290 on 11 keys, 0.109 on 55</title></rect>
+<text x="180" y="106" text-anchor="end" class="n">Bursts · WAN, 40 ms</text>
+<line x1="240" y1="102" x2="720" y2="102" class="grid"/>
+<circle cx="309.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="317.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="325.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="333.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="341.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="349.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="357.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="365.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="373.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="381.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="389.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="397.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="405.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="413.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="421.2" cy="102" r="1.7" class="f-soft"/>
+<circle cx="433.2" cy="102" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="301.2" cy="102" r="5" class="f-ink" stroke-width="0"/>
+<text x="444.2" y="106" class=" halo">0.241</text>
+<text x="290.2" y="106" text-anchor="end" class="v halo">0.076</text>
+<rect x="240" y="86" width="480" height="32" class="hit"><title>Bursts · WAN, 40 ms: EER 0.241 on 11 keys, 0.076 on 55</title></rect>
+<text x="180" y="138" text-anchor="end" class="n">Bursts · Far, 150 ms</text>
+<line x1="240" y1="134" x2="720" y2="134" class="grid"/>
+<circle cx="248.4" cy="134" r="1.7" class="f-soft"/>
+<circle cx="256.4" cy="134" r="1.7" class="f-soft"/>
+<circle cx="267.6" cy="134" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="240.4" cy="134" r="5" class="f-ink" stroke-width="0"/>
+<text x="278.6" y="138" class=" halo">0.035</text>
+<text x="229.4" y="138" text-anchor="end" class="v halo">0.001</text>
+<rect x="240" y="118" width="480" height="32" class="hit"><title>Bursts · Far, 150 ms: EER 0.035 on 11 keys, 0.001 on 55</title></rect>
+<text x="180" y="170" text-anchor="end" class="n">Hold spread · LAN, 2 ms</text>
+<line x1="240" y1="166" x2="720" y2="166" class="grid"/>
+<circle cx="616.96" cy="166" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="613.36" cy="166" r="5" class="f-ink" stroke-width="0"/>
+<text x="627.96" y="170" class=" halo">0.471</text>
+<text x="602.36" y="170" text-anchor="end" class="v halo">0.467</text>
+<rect x="240" y="150" width="480" height="32" class="hit"><title>Hold spread · LAN, 2 ms: EER 0.471 on 11 keys, 0.467 on 55</title></rect>
+<text x="180" y="202" text-anchor="end" class="n">Hold spread · WAN, 40 ms</text>
+<line x1="240" y1="198" x2="720" y2="198" class="grid"/>
+<circle cx="511.52" cy="198" r="1.7" class="f-soft"/>
+<circle cx="519.52" cy="198" r="1.7" class="f-soft"/>
+<circle cx="529.92" cy="198" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="503.52" cy="198" r="5" class="f-ink" stroke-width="0"/>
+<text x="540.92" y="202" class=" halo">0.362</text>
+<text x="492.52" y="202" text-anchor="end" class="v halo">0.329</text>
+<rect x="240" y="182" width="480" height="32" class="hit"><title>Hold spread · WAN, 40 ms: EER 0.362 on 11 keys, 0.329 on 55</title></rect>
+<text x="180" y="234" text-anchor="end" class="n">Hold spread · Far, 150 ms</text>
+<line x1="240" y1="230" x2="720" y2="230" class="grid"/>
+<circle cx="259.36" cy="230" r="1.7" class="f-soft"/>
+<circle cx="267.36" cy="230" r="1.7" class="f-soft"/>
+<circle cx="275.36" cy="230" r="1.7" class="f-soft"/>
+<circle cx="283.76" cy="230" r="5" class="f-bg s-ink" stroke-width="2"/>
+<circle cx="251.36" cy="230" r="5" class="f-ink" stroke-width="0"/>
+<text x="294.76" y="234" class=" halo">0.055</text>
+<text x="240.36" y="234" text-anchor="end" class="v halo">0.014</text>
+<rect x="240" y="214" width="480" height="32" class="hit"><title>Hold spread · Far, 150 ms: EER 0.055 on 11 keys, 0.014 on 55</title></rect>
+<text x="240" y="268" text-anchor="middle">0.0</text>
+<text x="320" y="268" text-anchor="middle">0.1</text>
+<text x="400" y="268" text-anchor="middle">0.2</text>
+<text x="480" y="268" text-anchor="middle">0.3</text>
+<text x="560" y="268" text-anchor="middle">0.4</text>
+<text x="640" y="268" text-anchor="middle">0.5</text>
+<text x="720" y="268" text-anchor="middle">0.6</text>
+<circle cx="246" cy="20" r="5" class="f-bg s-ink" stroke-width="2"/>
+<text x="258" y="24">11 keys</text>
+<circle cx="330" cy="20" r="5" class="f-ink" stroke-width="0"/>
+<text x="342" y="24">55 keys</text>
+<text x="480" y="298" text-anchor="middle" class="cap">DETECTION EER · ONE BEAD = 0.01</text></svg>

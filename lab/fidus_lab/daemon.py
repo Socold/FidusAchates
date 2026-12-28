@@ -659,7 +659,7 @@ class Daemon:
     def _input_path(self, seg: Segment) -> str | None:
         """A cue, kept across segments, that my hands are not what the
         recorder reads: a remote hop (E11). Re-timed input is not a cue here:
-        on my own traces the spread of my holds overlaps kloak's
+        on the pilot traces the spread of holds overlaps kloak's
         (docs/09-STUDY-INPUT-PATH.md, `python -m fidus_lab.retiming_check`)."""
         return "remote session timing" if self.remote_timing.feed(seg) else None
 

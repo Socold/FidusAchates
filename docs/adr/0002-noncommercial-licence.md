@@ -5,7 +5,7 @@
 
 ## Context
 
-I want to publish the project as open research, forbid commercial exploitation by third parties, and keep the option of making commercial use of it myself later.
+I want to publish the project as open research, forbid commercial exploitation by third parties, and keep the option of making commercial use of it later.
 
 ## Problem
 

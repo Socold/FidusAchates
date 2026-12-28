@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" class="lf" role="img" aria-label="Identification rate against the number of repetitions averaged, without kloak and at 100 and 200 ms"><style>
+.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="350" class="bg"/><line x1="48" y1="222" x2="592" y2="222" class="grid"/>
+<text x="40" y="226" text-anchor="end">20 %</text>
+<line x1="48" y1="158" x2="592" y2="158" class="grid"/>
+<text x="40" y="162" text-anchor="end">40 %</text>
+<line x1="48" y1="94" x2="592" y2="94" class="grid"/>
+<text x="40" y="98" text-anchor="end">60 %</text>
+<line x1="48" y1="30" x2="592" y2="30" class="grid"/>
+<text x="40" y="34" text-anchor="end">80 %</text>
+<line x1="48" y1="286" x2="592" y2="286" class="floor"/>
+<line x1="60" y1="286" x2="60" y2="279" class="floor"/>
+<line x1="87.37" y1="286" x2="87.37" y2="282" class="floor"/>
+<line x1="114.74" y1="286" x2="114.74" y2="282" class="floor"/>
+<line x1="142.11" y1="286" x2="142.11" y2="282" class="floor"/>
+<line x1="169.47" y1="286" x2="169.47" y2="279" class="floor"/>
+<line x1="196.84" y1="286" x2="196.84" y2="282" class="floor"/>
+<line x1="224.21" y1="286" x2="224.21" y2="282" class="floor"/>
+<line x1="251.58" y1="286" x2="251.58" y2="282" class="floor"/>
+<line x1="278.95" y1="286" x2="278.95" y2="282" class="floor"/>
+<line x1="306.32" y1="286" x2="306.32" y2="279" class="floor"/>
+<line x1="333.68" y1="286" x2="333.68" y2="282" class="floor"/>
+<line x1="361.05" y1="286" x2="361.05" y2="282" class="floor"/>
+<line x1="388.42" y1="286" x2="388.42" y2="282" class="floor"/>
+<line x1="415.79" y1="286" x2="415.79" y2="282" class="floor"/>
+<line x1="443.16" y1="286" x2="443.16" y2="282" class="floor"/>
+<line x1="470.53" y1="286" x2="470.53" y2="282" class="floor"/>
+<line x1="497.89" y1="286" x2="497.89" y2="282" class="floor"/>
+<line x1="525.26" y1="286" x2="525.26" y2="282" class="floor"/>
+<line x1="552.63" y1="286" x2="552.63" y2="282" class="floor"/>
+<line x1="580" y1="286" x2="580" y2="279" class="floor"/>
+<text x="60" y="304" text-anchor="middle" class="n">1</text>
+<text x="60" y="319" text-anchor="middle" class="cap">11 keys</text>
+<text x="169.47" y="304" text-anchor="middle" class="n">5</text>
+<text x="169.47" y="319" text-anchor="middle" class="cap">55 keys</text>
+<text x="306.32" y="304" text-anchor="middle" class="n">10</text>
+<text x="306.32" y="319" text-anchor="middle" class="cap">110 keys</text>
+<text x="580" y="304" text-anchor="middle" class="n">20</text>
+<text x="580" y="319" text-anchor="middle" class="cap">220 keys</text>
+<line x1="48" y1="279.73" x2="592" y2="279.73" class="ref"/>
+<text x="600" y="283.73">chance, 2 %</text>
+<path d="M60 131.66 L169.47 78.93 L306.32 63.57 L580 46.93" class="line s-ink"/>
+<circle cx="60" cy="131.66" r="4.5" class="f-ink" stroke-width="0"/>
+<rect x="49" y="120.66" width="22" height="22" class="hit"><title>no kloak, 11 keys: 48.2 % identified</title></rect>
+<circle cx="169.47" cy="78.93" r="4.5" class="f-ink" stroke-width="0"/>
+<rect x="158.47" y="67.93" width="22" height="22" class="hit"><title>no kloak, 55 keys: 64.7 % identified</title></rect>
+<circle cx="306.32" cy="63.57" r="4.5" class="f-ink" stroke-width="0"/>
+<rect x="295.32" y="52.57" width="22" height="22" class="hit"><title>no kloak, 110 keys: 69.5 % identified</title></rect>
+<circle cx="580" cy="46.93" r="4.5" class="f-ink" stroke-width="0"/>
+<rect x="569" y="35.93" width="22" height="22" class="hit"><title>no kloak, 220 keys: 74.7 % identified</title></rect>
+<text x="600" y="50.93" class="v">75 %</text>
+<text x="638" y="50.93" class="n">no kloak</text>
+<path d="M60 215.86 L169.47 130.86 L306.32 100.27 L580 67.02" class="line s-data"/>
+<circle cx="60" cy="215.86" r="4.5" class="f-bg s-data" stroke-width="2"/>
+<rect x="49" y="204.86" width="22" height="22" class="hit"><title>100 ms (default), 11 keys: 21.9 % identified</title></rect>
+<circle cx="169.47" cy="130.86" r="4.5" class="f-bg s-data" stroke-width="2"/>
+<rect x="158.47" y="119.86" width="22" height="22" class="hit"><title>100 ms (default), 55 keys: 48.5 % identified</title></rect>
+<circle cx="306.32" cy="100.27" r="4.5" class="f-bg s-data" stroke-width="2"/>
+<rect x="295.32" y="89.27" width="22" height="22" class="hit"><title>100 ms (default), 110 keys: 58.0 % identified</title></rect>
+<circle cx="580" cy="67.02" r="4.5" class="f-bg s-data" stroke-width="2"/>
+<rect x="569" y="56.02" width="22" height="22" class="hit"><title>100 ms (default), 220 keys: 68.4 % identified</title></rect>
+<text x="600" y="71.02" class="v">68 %</text>
+<text x="638" y="71.02" class="n">100 ms (default)</text>
+<path d="M60 238.93 L169.47 180.43 L306.32 149.84 L580 119.73" class="line s-soft"/>
+<circle cx="60" cy="238.93" r="4.5" class="f-soft" stroke-width="0"/>
+<rect x="49" y="227.93" width="22" height="22" class="hit"><title>200 ms, 11 keys: 14.7 % identified</title></rect>
+<circle cx="169.47" cy="180.43" r="4.5" class="f-soft" stroke-width="0"/>
+<rect x="158.47" y="169.43" width="22" height="22" class="hit"><title>200 ms, 55 keys: 33.0 % identified</title></rect>
+<circle cx="306.32" cy="149.84" r="4.5" class="f-soft" stroke-width="0"/>
+<rect x="295.32" y="138.84" width="22" height="22" class="hit"><title>200 ms, 110 keys: 42.5 % identified</title></rect>
+<circle cx="580" cy="119.73" r="4.5" class="f-soft" stroke-width="0"/>
+<rect x="569" y="108.73" width="22" height="22" class="hit"><title>200 ms, 220 keys: 52.0 % identified</title></rect>
+<text x="600" y="123.73" class="v">52 %</text>
+<text x="638" y="123.73" class="n">200 ms</text>
+<text x="320" y="344" text-anchor="middle" class="cap">REPETITIONS AVERAGED BY THE OBSERVER</text></svg>

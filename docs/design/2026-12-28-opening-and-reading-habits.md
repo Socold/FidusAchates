@@ -37,7 +37,7 @@ The person to catch here is someone who gets past the lock screen: they know the
 |---|---|
 | **Separate opening model, and reading episodes that span segments (chosen)** | More code, but the opening is not drowned and each habit can be measured and switched off alone |
 | More signals in the current habits expert | Smallest change, but it scores each segment alone, and a 2 s pause ends a segment: it would cut openings and reading into pieces |
-| A learned sequence model | Could find patterns I did not name, but a few dozen openings are far too few, and it could not explain itself |
+| A learned sequence model | Could find patterns nobody named, but a few dozen openings are far too few, and it could not explain itself |
 
 ## Opening routine
 
@@ -62,7 +62,7 @@ A movement already under way when the unlock arrives is skipped: it belongs to t
 - At unlock, displayed confidence goes back to 50 %. A plain reset would show 91 %, the engine's prior, before anything was observed.
 - Suspicion already accumulated is **kept**. Otherwise an intruder who knows the password could lock and unlock to erase it.
 - The opening adds at most 9 dB of suspicion. Both the alarm (25 dB, then 35 since the false alarms were reduced) and the red bar (10 dB, then 25) stay out of its reach alone.
-- It adds at most 6 dB of trust while there is no guest reference. The mouse-only guest of 2026-11-11 showed that without one, a stranger can look more like me than I do.
+- It adds at most 6 dB of trust while there is no guest reference. The mouse-only guest session showed that without one, a stranger can look more like the owner than the owner does.
 - The running opinion is provisional and enters the total once, when the window closes. During the window, direction and opening-sequence signals are counted here and not a second time in the habits expert.
 - An opening during which the engine raises an alarm is never learned.
 
@@ -91,7 +91,7 @@ Not seeing a habit is weak evidence: it adds at most 1 dB of suspicion per episo
 
 1. Recover past unlocks from the journal, line them up with the stored traces, and report how many are usable. If too few are, learning starts from new unlocks.
 2. Learn on the first 70 % of openings in time, test on the last 30 %.
-3. Switch on only if at most 1 of my own openings in 10 is called unusual, and my false alarms per hour do not increase. With so few openings the figure is published with its interval.
+3. Switch on only if at most 1 of the owner's openings in 10 is called unusual, and the owner's false alarms per hour do not increase. With so few openings the figure is published with its interval.
 4. Judge B26 to B29 one by one: how often each is seen, how stable it is from day to day, what it adds. A signal that fails stays off, and its result is published.
 5. No detection rate is claimed without real guests. There are none stored now; the target is two or three, with logged consent, who take over right after an unlock.
 
@@ -132,7 +132,7 @@ The target is both a person on their own computer and a company. That does not c
 
 Figures in `research/results/2026-12-28-habits/`.
 
-- The opening is live in the console. It counts on its own once it passes: EER of 0.25 or less against my ordinary returns, and at most 1 opening in 10 called unusual. Today it is at 0.362 and 3 in 20.
-- The reference is my ordinary returns, not a uniform law, which accepted any minute of mine.
+- The opening is live in the console. It counts on its own once it passes: EER of 0.25 or less against ordinary returns, and at most 1 opening in 10 called unusual. Today it is at 0.362 and 3 in 20.
+- The reference is the owner's ordinary returns, not a uniform law, which accepted any minute of theirs.
 - Reading signals and the public reference are measured and stay out of the live engine until real guests exist.
 - Suspicion is kept across an unlock even after 30 idle minutes, which used to erase it.

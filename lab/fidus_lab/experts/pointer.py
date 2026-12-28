@@ -99,7 +99,7 @@ class PointerExpert:
     # Without a population, how much one pointer signal may say "this is me"
     # in one segment. The wide reference is a straw man: any hand on the same
     # mouse sits near the centre of my own distribution, so a stranger scored
-    # as more like me than I do (the mouse-only guest of 2026-11-11, research
+    # as more like me than I do (a mouse-only guest session, research
     # article 2026-11-14-mouse-vouching). The signal may still accuse in full;
     # it may only vouch up to this. None turns the cap off.
     fallback_vouch_cap_db: float | None = 1.0

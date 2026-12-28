@@ -1,7 +1,7 @@
 """Asking "is it you?" when the engine raises an alarm (test period).
 
 The answer is ground truth (FR-46): it tells a false alarm from a real one,
-which nothing else can on my own machine.
+which nothing else can on a live machine.
 
 It is a plain question, so whoever is at the keyboard can answer it. That is
 fit for measuring, not for protecting: nothing is unlocked or blocked by it,

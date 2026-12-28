@@ -64,7 +64,7 @@ SIGNALS = {
 
 
 # What passed on 2026-12-28 (research/results/2026-12-28-habits): separates
-# Balabit users better than 0.40 and holds on my own days. The others stay
+# Balabit users better than 0.40 and holds on the owner's days. The others stay
 # measured, not used.
 KEPT = ("B28_notches", "B28_pause", "B29_rest")
 

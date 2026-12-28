@@ -88,7 +88,7 @@ def test_re_timed_holds_are_more_scattered_than_my_template():
     mine, n = hold_dispersion_ratio(probe, tpl)
     jittered, n2 = hold_dispersion_ratio(_retimed(probe, 100), tpl)
     assert n >= 15 and n2 >= 15
-    # Clear on a tight synthetic typist; on my own free text the two overlap,
+    # Clear on a tight synthetic typist; on real free text the two overlap,
     # which is why this ratio is measured (retiming_check), not used to label.
     assert jittered > 1.5 * mine
     assert hold_dispersion_ratio(_seg(probe.records[:3]), tpl) == (0.0, 0)

@@ -2,18 +2,18 @@
 
 > 2026-12-28. Extends [00-ANALYSIS.md](00-ANALYSIS.md) section 3 with user and entity behaviour analytics (UEBA), habits, audit logs and the workplace. Section 6 is a proposal; items 1 to 3 were done the same day.
 
-Each claim is marked with how I know it: **[read]** in the source itself, **[summary]** from an abstract, a search summary or a secondary page, **[mine]** measured or already stated in this repository.
+Each claim is marked with its provenance: **[read]** in the source itself, **[summary]** from an abstract, a search summary or a secondary page, **[project]** measured or already stated in this repository.
 
 ## 1. In short
 
 1. UEBA products and FidusAchates answer different questions. UEBA reads server and application logs to find an unusual account. FidusAchates reads the hand, to say whether it is the same person. Their methods transfer; their code and data mostly do not.
-2. The largest gap in the project is not a missing signal. It is that **without other people's data, the engine has nothing to compare me with** [mine].
+2. The largest gap in the project is not a missing signal. It is that **without other people's data, the engine has nothing to compare its user with** [project].
 3. For reading habits, how long the pointer stays still looks more promising than following the line.
 4. An audit key and a template key must not be the same key, above all in a company.
 
 ## 2. The starting list, checked
 
-| Source | What I found | Use here |
+| Source | Finding | Use here |
 |---|---|---|
 | [OpenUBA](https://github.com/GACWR/OpenUBA) | Active (last push 2026-10-17), Apache-2.0, 535 stars. Kubernetes, PostgreSQL, Spark, Elasticsearch [read] | Ideas only: cases, analyst feedback, model versions. Far too heavy for one computer |
 | [variationalkk/UEBA](https://github.com/variationalkk/User-and-Entity-Behavior-Analytics-UEBA) | Last push 2021, TensorFlow 1.8, CERT r4.2. The authors call their features and models "very simple samples" [read] | None directly |
@@ -34,14 +34,14 @@ On imbalance, the starting list gives about 0.02 % of abnormal events for CERT r
   - 83.9 % repeat their habits daily, which supports the opening-routine idea.
   - The best score (F 99.90 %) must not be quoted alone: 95.69 % of the top features are network-related. It mostly recognises which sites and services a person uses.
   - The best window was 10 minutes. That is not "within seconds".
-  - Models that see other people's data beat models that see only mine.
+  - Models that see other people's data beat models that see one person's only.
 
-I found no study of the first actions after an unlock. That is a gap to measure, not proof that it works.
+No study was found of the first actions after an unlock. That is a gap to measure, not proof that it works.
 
 ### 3.2 Pointer
 
 - [Li, Devlen and Hou, 2026](https://arxiv.org/pdf/2611.23859) [read]: mean EER 5.21 % and 12.70 % on the two Balabit protocols, 4.94 % on TWOS. A single sample of 125 events was "impractical for authentication"; scores had to be accumulated. Speed along the path helps, and so does **absolute position**, which the strict trace does not keep.
-- My pointer expert is at 0.29 per session on Balabit [mine]. There is room for better signals before asking for more intrusive data. The protocols differ, so the figures are not directly comparable.
+- The project's pointer expert is at 0.29 per session on Balabit [project]. There is room for better signals before asking for more intrusive data. The protocols differ, so the figures are not directly comparable.
 - [Tan et al.](https://arxiv.org/pdf/1905.11831) [read]: generated trajectories evade mouse models even when the attacker does not have the model, only recorded user data. The pointer must never decide alone.
 
 ### 3.3 Reading

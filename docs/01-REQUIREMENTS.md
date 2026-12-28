@@ -266,7 +266,7 @@ The project is considered to reach its research goal when the following six cond
 | ID | Criterion | v1 target |
 |---|---|---|
 | **AC-1** | **Public corpora** (enough subjects for statistics): EER of the fused decision per window, with a bootstrap confidence interval over subjects | Within 2 points of the published state of the art on the same corpus |
-| **AC-1b** | **My own machine** (case study, too few impostors for an EER): every same-machine impostor session detected, delay reported per session | 100 % of recorded sessions, no EER claimed |
+| **AC-1b** | **Test machine** (case study, too few impostors for an EER): every same-machine impostor session detected, delay reported per session | 100 % of recorded sessions, no EER claimed |
 | **AC-2** | Median time to detection for a human impostor (UC-1) | < 90 seconds of activity |
 | **AC-3** | Time to detection for automated input (UC-2, no enrolment) | < 10 seconds of activity |
 | **AC-4** | False alarms in normal legitimate use | < 1 per 8 hours of use |
@@ -275,7 +275,7 @@ The project is considered to reach its research goal when the following six cond
 
 These targets are working hypotheses drawn from the state of the art (EER of 2.9 % to 10 % depending on the modality for an isolated decision, improved by sequential accumulation). They will be revised with real measurements, and every revision will be justified and dated.
 
-AC-1 is split on purpose. A confidence interval over two or three recruited impostors would span tens of points; claiming an EER from my own machine would be dishonest. **AC-4 is the criterion that matters most in practice**: it decides whether the tool gets kept.
+AC-1 is split on purpose. A confidence interval over two or three recruited impostors would span tens of points; claiming an EER from a single machine would be dishonest. **AC-4 is the criterion that matters most in practice**: it decides whether the tool gets kept.
 
 ## 10. Out of scope
 

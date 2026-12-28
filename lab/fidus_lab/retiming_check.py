@@ -1,10 +1,10 @@
-"""Would a re-timed-input cue work on my own typing? Offline, on my traces.
+"""Would a re-timed-input cue work on free text? Offline, on recorded traces.
 
 `python -m fidus_lab.retiming_check [--data DIR] [--delays 0,25,50,100]`
 
 On CMU, kloak at 100 ms shows in the spread of the holds (EER 0.047 over five
 repetitions, research/results/2026-11-04-input-paths). This asks the same of
-my own free text: fit my template on the first 70 % of my typed segments (in
+the owner's free text: fit a template on the first 70 % of typed segments (in
 time order), then compare, on the remaining 30 %, the spread of my holds
 against the template (`experts.keystroke.hold_dispersion_ratio`, against the
 closest of all my modes, per-usage ones included) with and without kloak's

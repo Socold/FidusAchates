@@ -1,4 +1,4 @@
-# Does a forgery keep my texture over a session, on CMU
+# Does a forgery keep the victim's texture over a session, on CMU
 
 **What this is.** Whether a forger who is accepted one repetition at a time can
 also be told apart over a window of consecutive repetitions, from the

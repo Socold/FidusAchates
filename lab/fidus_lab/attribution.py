@@ -216,7 +216,7 @@ class BlindWatch:
 def near_simultaneous_share(segment: Segment, gap_us: int = 1000) -> tuple[float, int]:
     """Share of consecutive key events (downs and ups) less than `gap_us`
     apart, and the number of pairs. A keyboard puts two events in the same
-    report now and then (2.3 % of pairs on my own traces); a remote hop over a
+    report now and then (2.3 % of pairs on the pilot traces); a remote hop over a
     jittery path lands whole packets at once."""
     ts = [r.time_us for r in segment.records
           if r.event.kind in (EventKind.KEY_DOWN, EventKind.KEY_UP)]
@@ -229,7 +229,7 @@ def near_simultaneous_share(segment: Segment, gap_us: int = 1000) -> tuple[float
 @dataclass
 class RemoteTimingWatch:
     """E11, remote session timing, over the last `n` segments with at least
-    `min_pairs` key-event pairs. Calibrated on 12 days of my own traces (the
+    `min_pairs` key-event pairs. Calibrated on 12 days of pilot traces (the
     rolling mean never went above 0.058) and on a simulated remote-desktop hop
     (research/results/2026-11-04-input-paths): at 0.08 a 150 ms path is
     flagged in 80 % of windows, a 40 ms path in 4 %, a LAN never. The signal

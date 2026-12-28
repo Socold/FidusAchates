@@ -17,10 +17,10 @@ D-Bus), both packaged by the distribution.
 | `experts/`, `signals`, `stats`, `evidence`, `engine` | From a window to evidence in decibans, then to a decision |
 | `context`, `opening`, `opening_learning`, `reading` | Habits: applications, what follows an unlock, reading (measured, not live) |
 | `attribution`, `input_paths`, `policy`, `registry`, `sensitivity` | Human or automation, and what it was doing, as classes |
-| `enrolment`, `learning`, `drift`, `modes`, `profiles`, `poisoning` | Knowing when it knows me, and staying so |
+| `enrolment`, `learning`, `drift`, `modes`, `profiles`, `poisoning` | Knowing when the model is ready, and staying so |
 | `daemon`, `live`, `console`, `overlay`, `history`, `doubt` | The live detector and its interfaces |
 | `vault`, `storage`, `saved_model`, `privacy` | What is kept, sealed with the keyring key, and what is dropped before that |
-| `owner_key`, `sealbox`, `fine`, `audit` | My own key, the fine mode and the audit journal |
+| `owner_key`, `sealbox`, `fine`, `audit` | The owner's key, the fine mode and the audit journal |
 | `*_eval`, `bench`, `metrics`, `corpus` | Measurements, each behind a folder of `research/results` |
 
 The reader is tested against the same fixtures as the Rust writer, so the two

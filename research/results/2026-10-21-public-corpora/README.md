@@ -1,6 +1,6 @@
 # First measurement on public corpora: CMU keystroke and Balabit mouse
 
-**What this is.** The first time I run the engine's code on data from real
+**What this is.** The first run of the engine's code on data from real
 people: the CMU Keystroke Dynamics benchmark (Killourhy and Maxion, 51
 subjects, one fixed password) and the Balabit Mouse Dynamics Challenge (10
 users, RDP mouse sessions). It answers roadmap criteria 2.2 (scaled Manhattan
@@ -10,7 +10,7 @@ every parameter is the published protocol's or the engine's default.
 
 ## Reproducing
 
-Neither corpus is redistributed. I keep them under `.cache/corpora/`
+Neither corpus is redistributed. They are expected under `.cache/corpora/`
 (gitignored):
 
 - `DSL-StrongPasswordData.csv` from https://www.cs.cmu.edu/~keystroke/
@@ -50,7 +50,7 @@ score (`metrics.eer_exact`), then averaged over the 51 subjects.
 
 **Criterion 2.2 is met**: 0.0960 against the published 0.096, well within
 0.01. The fixed 400-step grid of `metrics.eer` gives 0.0986 on the same scores;
-a few extreme impostor distances stretch its range, which is why I added the
+a few extreme impostor distances stretch its range, hence the
 exact reading.
 
 **Criterion 4.2.** With the same detector, pooling into classes costs about
@@ -60,7 +60,7 @@ and the 9 key pairs pooled into 6 digraph classes. Inside the keystroke expert,
 where holds are pooled by class in both runs and only the digraph tagging
 changes, true digraphs gain 1.4 points (0.129 to 0.115). So on this corpus the
 digraph classes cost roughly 1.5 points of EER, and most of the remaining gap to
-the canonical detector comes from elsewhere. My reading: the cost is real but
+the canonical detector comes from elsewhere. The cost is real but
 moderate, the default of ADR-0008 stands for free text (where true digraphs
 would be too sparse to model and would carry content), and the pooled hold is
 the bigger loss on this fixed-text task.
@@ -114,7 +114,7 @@ Per user (wide fallback, combined), session level: user9 0.00, user7 0.08,
 user15 0.26, user16 0.26, user20 0.26, user29 0.30, user23 0.31, user35 0.37,
 user12 0.51, user21 0.51. Two users are recognised well, two are at chance.
 
-**Reading.** These are bad numbers, and I report them as they are. The pointer
+**Reading.** These error rates are high, and they are reported as they are. The pointer
 expert was written as a minimal fallback so the engine is not blind without
 typing: four timing signals (speed, pause before click, click duration, wheel
 interval), each a single log-normal, nothing about trajectory shape,

@@ -65,7 +65,7 @@
 | B18 | Screen coverage | Heat map of positions, normalised | M | Medium | 2 | 4 |
 | B19 | Transition speed | Time to cross between two distant screen zones | L | Medium | 3 | 4 |
 | B20 | Pointing / scrolling ratio | Share of time spent pointing versus scrolling | L | Medium | 2 | 4 |
-| B21 | Device signature | Effective resolution, sampling rate, presence of acceleration. Tells mouse, trackpad and trackball apart. **Mode detection only, never identity evidence**: an impostor at my desk uses my devices | L | n/a (mode) | 2 | 4 |
+| B21 | Device signature | Effective resolution, sampling rate, presence of acceleration. Tells mouse, trackpad and trackball apart. **Mode detection only, never identity evidence**: an impostor at the owner's desk uses the owner's devices | L | n/a (mode) | 2 | 4 |
 | B22 | Trackpad gestures | Number of fingers, swipe speed, pinch | M | High | 3 | 4 |
 | B23 | Right-click / left-click ratio | And use of the context menu | L | Medium | 3 | 4 |
 | B24 | Selection precision | Length and stability of drag selections | M | Medium | 3 | 4 |
@@ -111,7 +111,7 @@ Implemented in the habits expert: C01 (category of each focus change), C02, C03,
 | D07 | Circadian regularity | Stability of the hourly profile from one day to the next | M | Medium | 3 | 4 |
 | D08 | Locking cadence | Frequency and context of manual locks | L | Medium | 3 | 4 |
 
-The minute after an unlock is also judged as a whole (`fidus_lab.opening`): first delay (D05), order of the first actions, first three movements, clicks and applications. It is shown in the console and counts only once my own openings stand apart from my ordinary returns.
+The minute after an unlock is also judged as a whole (`fidus_lab.opening`): first delay (D05), order of the first actions, first three movements, clicks and applications. It is shown in the console and counts only once the owner's openings stand apart from their ordinary returns.
 
 ## Family E - Attribution: human or automation (Attribution channel)
 
@@ -141,7 +141,7 @@ The minute after an unlock is also judged as a whole (`fidus_lab.opening`): firs
 | E20 | **Phantom activity** | The shell reports focus changes or window activity while no hardware input arrives. Signature of input injected into the compositor (remote desktop, portal-driven agent). Deterministic indicator, needs the shell extension | L | Very high | 4 | 3 |
 | E21 | **Remote session active** | The compositor reports an active remote-desktop or screencast session. Deterministic indicator, needs the shell extension | L | Very high | 4 | 3 |
 | E22 | **Sanctioned-actor match** | The segment matches the sanctioned-actor registry (a declared device pattern or an open agent session). Turns an automation label into `automation_sanctioned` (FR-39) | L | n/a (label) | n/a | 3 |
-| E23 | **Blind recorder** | The compositor's idle time (`org.gnome.Mutter.IdleMonitor`) keeps resetting while no event reaches the recorder: input arrives that I cannot read, typically a tool holding an `EVIOCGRAB` on my keyboard and re-injecting through the compositor or elsewhere. Several misses per minute, any recorded event ends it. Deterministic, no extension needed | L | Very high | 4 | 3 |
+| E23 | **Blind recorder** | The compositor's idle time (`org.gnome.Mutter.IdleMonitor`) keeps resetting while no event reaches the recorder: input arrives that the recorder cannot read, typically a tool holding an `EVIOCGRAB` on the keyboard and re-injecting through the compositor or elsewhere. Several misses per minute, any recorded event ends it. Deterministic, no extension needed | L | Very high | 4 | 3 |
 
 ## Family F - Meta-signals
 
@@ -191,5 +191,5 @@ Off by default, and counted only once their gain is measured on guests. The "Dis
 3. **Each signal is measured before it is believed.** The "Disc." columns are hypotheses. Work package 4 produces the real values, and a signal whose measured discriminating power is zero is removed rather than kept out of comfort.
 4. **Each signal has a privacy cost**, assessed and recorded in [05-PRIVACY.md](05-PRIVACY.md). A slightly discriminating but privacy-expensive signal is refused.
 5. **Priority to the Humanity channel**: family E requires no enrolment, stores no personal template, and detects threats M2 to M5. It is the best value-to-risk ratio in the project, which is why it comes first, in work package 3.
-6. **Hardware is not identity.** A signal that mostly encodes the device (sampling rate, key travel, sensor resolution) separates my machine from another one, not me from someone sitting at my desk. Work package 4 measures that sensitivity, and such signals are barred from identity evidence.
+6. **Hardware is not identity.** A signal that mostly encodes the device (sampling rate, key travel, sensor resolution) separates one machine from another, not the owner from someone sitting at the same desk. Work package 4 measures that sensitivity, and such signals are barred from identity evidence.
 7. **Latencies live on a log scale.** Every latency signal is modelled on its logarithm.

@@ -42,3 +42,6 @@ dist/
 
 # Local build cache (cargo home + target used by the Docker workflow)
 /.cache/
+
+# Built web site
+_site/
