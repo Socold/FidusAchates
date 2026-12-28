@@ -579,7 +579,89 @@ def reading_signals():
     return s.render(), [["Signal", "Mean EER", "Worst user"]] + [[n, f"{b:.3f}", f"{a:.3f}"] for n, a, b in rows]
 
 
-FIGURES = {"pipeline": pipeline, "eer-intervals": eer_intervals, "cmu-subjects": cmu_subjects,
+def _ranges(label, groups, caption, lo_v, hi_v, step, ref=None):
+    """Point and 95% interval per row, rows in titled groups. A row is
+    (name, value, low, high)."""
+    n = sum(len(r) for _, r in groups)
+    h = 30 * n + 30 * len(groups) + 62
+    s = Svg(h, label)
+    x0, x1, bottom = 300, 712, h - 50
+
+    def X(v):
+        return x0 + (v - lo_v) / (hi_v - lo_v) * (x1 - x0)
+
+    for i in range(round((hi_v - lo_v) / step) + 1):
+        g = lo_v + i * step
+        s.line(X(g), 12, X(g), bottom, "ref" if ref is not None and abs(g - ref) < 1e-9 else "grid")
+        s.text(X(g), bottom + 18, f"{g:.1f}", "", "middle")
+    y, table = 24, []
+    for title, rows in groups:
+        s.text(12, y, title, "cap")
+        y += 24
+        for name, v, lo, hi in rows:
+            s.text(x0 - 12, y + 4, name, "n", "end")
+            s.path([(X(lo), y), (X(hi), y)], "s-soft")
+            for e in (lo, hi):
+                s.line(X(e), y - 5, X(e), y + 5, "s-soft", stroke_width=2)
+            s.dot(X(v), y, 5, "ink", tip=f"{name}: {v:.3f}, 95% CI {lo:.3f} to {hi:.3f}")
+            s.text(X(hi) + 9, y + 4, f"{v:.3f}", "v halo")
+            table.append([title, name, f"{v:.3f}", f"{lo:.3f} to {hi:.3f}"])
+            y += 30
+        y += 6
+    s.text((x0 + x1) / 2, h - 10, caption, "cap", "middle")
+    return s.render(), table
+
+
+def _eer_row(name, d):
+    return name, d["eer"], *d["ci95"]
+
+
+def content_levels():
+    d = load("2026-12-28-transfer")
+    names = {"keys": "Keys and times", "classes": "Kinds of keys and times", "sides": "Hand and times", "times": "Times only"}
+    both = "Keys, hand and times"
+    groups = [("Aalto, 1000 people, same session", [_eer_row(both, d["aalto"]["sides_and_keys"]["all"])]
+               + [_eer_row(n, d["aalto"]["levels"][k]["all"]) for k, n in names.items()]),
+              ("neuroQWERTY, 31 people, another day, same laptop", [_eer_row(both, d["same_laptop"]["sides_and_keys"]["other_day"])]
+               + [_eer_row(n, d["same_laptop"][k]["other_day"]) for k, n in names.items()])]
+    svg, table = _ranges("Equal error rate for four levels of detail kept about each keystroke", groups,
+                         "Equal error rate (0.5 is chance)", 0, 0.2, 0.1)
+    return svg, [["Corpus", "What is kept", "EER", "95% CI"], *table]
+
+
+def transfer():
+    d = load("2026-12-28-transfer")
+    names = {"impostors_same": "Impostors, same hardware", "impostors_other": "Impostors, other hardware",
+             "cohort_same": "Reference, same hardware", "cohort_other": "Reference, other hardware"}
+    a, p = d["aalto"]["levels"]["sides"], d["pointer"]["all_signals"]
+    groups = [("Keyboard: laptop or full size (Aalto)", [_eer_row(n, a[k]) for k, n in names.items()]),
+              ("Pointer: SapiMouse or Balabit", [_eer_row(n, p["sapimouse"][k + "_corpus"]) for k, n in names.items()])]
+    svg, table = _ranges("Equal error rate when impostors or reference people come from other hardware", groups,
+                         "Equal error rate (0.5 is chance)", 0, 0.4, 0.1)
+    return svg, [["Device", "Comparison", "EER", "95% CI"], *table]
+
+
+def exposure():
+    d = load("2026-12-28-exposure")
+    t, k = d["traits"], d["parkinson"]
+
+    def row(name, x, ci="ci95"):
+        return name, x["auc"], *x[ci]
+    groups = [("Habits (Tappy)", [row("Person, from hours of use alone", d["schedule"], "auc_ci95")]),
+              ("Traits (Aalto)", [row("Nine or ten fingers", t["nine_or_ten_fingers"]), row("Aged 40 or more", t["age_40_or_more"]),
+                                  row("Gender", t["gender"]), row("English as native language", t["english_native"]),
+                                  row("Typing course", t["typing_course"]), row("Laptop or full keyboard", t["laptop"])]),
+              ("Parkinson's disease", [row("In the clinic, same laptop", k["neuroqwerty_within"]),
+                                       row("At home, own computers", k["tappy_within"]),
+                                       row("Learned in the clinic, used at home", k["neuroqwerty_to_tappy"]),
+                                       row("Affected side, at home", d["affected_side"])])]
+    svg, table = _ranges("How well each fact about a person is inferred from timing without the keys", groups,
+                         "Area under the curve (0.5 is chance, 1 is perfect)", 0.2, 1.0, 0.1, ref=0.5)
+    return svg, [["Family", "Fact inferred", "AUC", "95% CI"], *table]
+
+
+FIGURES = {"content-levels": content_levels, "transfer": transfer, "exposure": exposure,
+           "pipeline": pipeline, "eer-intervals": eer_intervals, "cmu-subjects": cmu_subjects,
            "kloak-averaging": kloak_averaging, "buffers": buffers, "forgery": forgery, "texture": texture,
            "vouch-cap": vouch_cap, "remote-hop": remote_hop, "synthetic-remedies": synthetic_remedies,
            "usage-aware": usage_aware, "smoothing": smoothing, "balabit-users": balabit_users, "false-alarms": false_alarms,
@@ -658,6 +740,21 @@ FRENCH = {
     "in-between rhythm": "rythme intermédiaire", "all usages": "tous usages", "per usage": "par usage",
     "Impostor sessions caught, with one model for all usages or one per usage. Synthetic data.":
         "Sessions d'imposteurs détectées, avec un modèle pour tous les usages ou un par usage. Données synthétiques.",
+    # content, transfer, exposure
+    "Keys and times": "Touches et durées", "Keys, hand and times": "Touches, main et durées", "Kinds of keys and times": "Types de touches et durées", "Hand and times": "Main et durées",
+    "Times only": "Durées seules", "same session": "même séance", "another day, same laptop": "un autre jour, même portable",
+    "What is kept": "Ce qui est conservé", "Impostors, same hardware": "Imposteurs, même matériel",
+    "Impostors, other hardware": "Imposteurs, autre matériel", "Reference, same hardware": "Référence, même matériel",
+    "Reference, other hardware": "Référence, autre matériel", "Keyboard: laptop or full size (Aalto)": "Clavier : portable ou complet (Aalto)",
+    "Pointer: SapiMouse or Balabit": "Pointeur : SapiMouse ou Balabit", "Device": "Appareil", "Comparison": "Comparaison",
+    "Habits (Tappy)": "Habitudes (Tappy)", "Person, from hours of use alone": "Personne, par ses seuls horaires",
+    "Traits (Aalto)": "Caractéristiques (Aalto)", "Nine or ten fingers": "Neuf ou dix doigts", "Typing course": "Cours de dactylographie",
+    "Aged 40 or more": "40 ans ou plus", "English as native language": "Anglais langue maternelle",
+    "Laptop or full keyboard": "Clavier portable ou complet", "Gender": "Genre", "Parkinson's disease": "Maladie de Parkinson",
+    "In the clinic, same laptop": "À l'hôpital, même portable", "At home, own computers": "À domicile, ordinateur personnel",
+    "Learned in the clinic, used at home": "Appris à l'hôpital, testé à domicile", "Affected side, at home": "Côté atteint, à domicile",
+    "Area under the curve (0.5 is chance, 1 is perfect)": "Aire sous la courbe (0,5 : hasard, 1 : parfait)", "Family": "Famille",
+    "Fact inferred": "Fait déduit",
     # false alarms
     "Pilot": "Pilote", "simulated impostors": "imposteurs simulés", "real impostors": "imposteurs réels", "no bounds": "sans limite",
     "unbounded": "sans limite", "both bounds": "deux limites", "retained": "retenu", "alarms per 8 h": "alarmes par 8 h", "caught": "détectées",
@@ -666,7 +763,7 @@ FRENCH = {
     "False alarms per 8 hours: clock hours with activity (left), active hours (right)":
         "Fausses alarmes par 8 heures : heures avec activité (gauche), heures actives (droite)",
 }
-SAME = {"CMU", "Balabit", "EER", "kloak", "ms", "s", "dB", "n", "LAN", "WAN", "h"}
+SAME = {"CMU", "Balabit", "Aalto", "neuroQWERTY", "AUC", "EER", "kloak", "ms", "s", "dB", "n", "LAN", "WAN", "h"}
 WORDS = re.compile("|".join(rf"(?<![^\W\d_]){re.escape(k)}(?![^\W\d_])" if k.strip() == k else re.escape(k)
                             for k in sorted(FRENCH, key=len, reverse=True)))
 

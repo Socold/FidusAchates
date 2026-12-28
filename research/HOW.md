@@ -4,7 +4,7 @@ FidusAchates is an independent research project. This page explains where the re
 
 ## Data
 
-Error rates are measured on two public corpora: CMU for typing (51 people) and Balabit for the pointer (10 people). Anyone can download them and run the same calculation. They are not copied here.
+Error rates are measured on public corpora. The first studies use CMU for typing (51 people) and Balabit for the pointer (10 people). Since December 2026, Aalto, neuroQWERTY and Tappy are added for typing, and SapiMouse for the pointer. Anyone can download them and run the same calculation. They are not copied here.
 
 A pilot with a single participant is used to measure daily use, such as the number of false alarms. It describes one case and does not apply to other people. Each article states which data it uses.
 
@@ -18,7 +18,7 @@ Results that do not work are published with the others.
 
 The code and the results are in the [public repository](https://github.com/Socold/FidusAchates). Each [results folder](results) gives the command, the random seeds and the limits of the study. The figures are drawn from these files, and an automatic test checks that they match. The [data dictionary](DATA-DICTIONARY.md) explains the fields.
 
-The articles have not been peer reviewed, and the studies were not preregistered.
+The articles have not been peer reviewed, and the studies were not preregistered. For the two studies on transfer and on what a computer reveals, the analysis plan was committed to the repository before the first result.
 
 ## Personal data
 

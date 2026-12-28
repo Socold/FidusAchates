@@ -1,4 +1,202 @@
 {
+ "content-levels": [
+  [
+   "Corpus",
+   "What is kept",
+   "EER",
+   "95% CI"
+  ],
+  [
+   "Aalto, 1000 people, same session",
+   "Keys, hand and times",
+   "0.025",
+   "0.022 to 0.028"
+  ],
+  [
+   "Aalto, 1000 people, same session",
+   "Keys and times",
+   "0.070",
+   "0.063 to 0.076"
+  ],
+  [
+   "Aalto, 1000 people, same session",
+   "Kinds of keys and times",
+   "0.053",
+   "0.047 to 0.058"
+  ],
+  [
+   "Aalto, 1000 people, same session",
+   "Hand and times",
+   "0.039",
+   "0.034 to 0.043"
+  ],
+  [
+   "Aalto, 1000 people, same session",
+   "Times only",
+   "0.053",
+   "0.047 to 0.059"
+  ],
+  [
+   "neuroQWERTY, 31 people, another day, same laptop",
+   "Keys, hand and times",
+   "0.060",
+   "0.026 to 0.085"
+  ],
+  [
+   "neuroQWERTY, 31 people, another day, same laptop",
+   "Keys and times",
+   "0.065",
+   "0.005 to 0.121"
+  ],
+  [
+   "neuroQWERTY, 31 people, another day, same laptop",
+   "Kinds of keys and times",
+   "0.065",
+   "0.037 to 0.118"
+  ],
+  [
+   "neuroQWERTY, 31 people, another day, same laptop",
+   "Hand and times",
+   "0.069",
+   "0.034 to 0.116"
+  ],
+  [
+   "neuroQWERTY, 31 people, another day, same laptop",
+   "Times only",
+   "0.097",
+   "0.032 to 0.139"
+  ]
+ ],
+ "transfer": [
+  [
+   "Device",
+   "Comparison",
+   "EER",
+   "95% CI"
+  ],
+  [
+   "Keyboard: laptop or full size (Aalto)",
+   "Impostors, same hardware",
+   "0.039",
+   "0.035 to 0.044"
+  ],
+  [
+   "Keyboard: laptop or full size (Aalto)",
+   "Impostors, other hardware",
+   "0.039",
+   "0.034 to 0.042"
+  ],
+  [
+   "Keyboard: laptop or full size (Aalto)",
+   "Reference, same hardware",
+   "0.040",
+   "0.035 to 0.047"
+  ],
+  [
+   "Keyboard: laptop or full size (Aalto)",
+   "Reference, other hardware",
+   "0.040",
+   "0.035 to 0.046"
+  ],
+  [
+   "Pointer: SapiMouse or Balabit",
+   "Impostors, same hardware",
+   "0.200",
+   "0.138 to 0.250"
+  ],
+  [
+   "Pointer: SapiMouse or Balabit",
+   "Impostors, other hardware",
+   "0.001",
+   "0.000 to 0.003"
+  ],
+  [
+   "Pointer: SapiMouse or Balabit",
+   "Reference, same hardware",
+   "0.163",
+   "0.112 to 0.206"
+  ],
+  [
+   "Pointer: SapiMouse or Balabit",
+   "Reference, other hardware",
+   "0.290",
+   "0.238 to 0.349"
+  ]
+ ],
+ "exposure": [
+  [
+   "Family",
+   "Fact inferred",
+   "AUC",
+   "95% CI"
+  ],
+  [
+   "Habits (Tappy)",
+   "Person, from hours of use alone",
+   "0.880",
+   "0.843 to 0.915"
+  ],
+  [
+   "Traits (Aalto)",
+   "Nine or ten fingers",
+   "0.754",
+   "0.734 to 0.776"
+  ],
+  [
+   "Traits (Aalto)",
+   "Aged 40 or more",
+   "0.741",
+   "0.700 to 0.777"
+  ],
+  [
+   "Traits (Aalto)",
+   "Gender",
+   "0.680",
+   "0.655 to 0.706"
+  ],
+  [
+   "Traits (Aalto)",
+   "English as native language",
+   "0.649",
+   "0.617 to 0.680"
+  ],
+  [
+   "Traits (Aalto)",
+   "Typing course",
+   "0.626",
+   "0.598 to 0.652"
+  ],
+  [
+   "Traits (Aalto)",
+   "Laptop or full keyboard",
+   "0.575",
+   "0.550 to 0.599"
+  ],
+  [
+   "Parkinson's disease",
+   "In the clinic, same laptop",
+   "0.664",
+   "0.548 to 0.773"
+  ],
+  [
+   "Parkinson's disease",
+   "At home, own computers",
+   "0.437",
+   "0.317 to 0.556"
+  ],
+  [
+   "Parkinson's disease",
+   "Learned in the clinic, used at home",
+   "0.612",
+   "0.500 to 0.716"
+  ],
+  [
+   "Parkinson's disease",
+   "Affected side, at home",
+   "0.408",
+   "0.268 to 0.542"
+  ]
+ ],
  "eer-intervals": [
   [
    "Corpus",

@@ -124,7 +124,7 @@ def test_every_publication_opens_with_a_summary_in_both_languages(site):
 
 def _numbers(text):
     text = re.sub(r"\]\([^)]*\)|https?://\S+", "]", text)
-    text = re.sub(r"\b([1-9]\d*)[, ](?=\d00\b)", r"\1", text)
+    text = re.sub(r"\b([1-9]\d*)[, ](?=\d{3}\b)", r"\1", text)
     return Counter(n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", text))
 
 

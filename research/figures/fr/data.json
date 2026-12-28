@@ -1,4 +1,202 @@
 {
+ "content-levels": [
+  [
+   "Corpus",
+   "Ce qui est conservé",
+   "EER",
+   "IC à 95 %"
+  ],
+  [
+   "Aalto, 1000 personnes, même séance",
+   "Touches, main et durées",
+   "0,025",
+   "0,022 à 0,028"
+  ],
+  [
+   "Aalto, 1000 personnes, même séance",
+   "Touches et durées",
+   "0,070",
+   "0,063 à 0,076"
+  ],
+  [
+   "Aalto, 1000 personnes, même séance",
+   "Types de touches et durées",
+   "0,053",
+   "0,047 à 0,058"
+  ],
+  [
+   "Aalto, 1000 personnes, même séance",
+   "Main et durées",
+   "0,039",
+   "0,034 à 0,043"
+  ],
+  [
+   "Aalto, 1000 personnes, même séance",
+   "Durées seules",
+   "0,053",
+   "0,047 à 0,059"
+  ],
+  [
+   "neuroQWERTY, 31 personnes, un autre jour, même portable",
+   "Touches, main et durées",
+   "0,060",
+   "0,026 à 0,085"
+  ],
+  [
+   "neuroQWERTY, 31 personnes, un autre jour, même portable",
+   "Touches et durées",
+   "0,065",
+   "0,005 à 0,121"
+  ],
+  [
+   "neuroQWERTY, 31 personnes, un autre jour, même portable",
+   "Types de touches et durées",
+   "0,065",
+   "0,037 à 0,118"
+  ],
+  [
+   "neuroQWERTY, 31 personnes, un autre jour, même portable",
+   "Main et durées",
+   "0,069",
+   "0,034 à 0,116"
+  ],
+  [
+   "neuroQWERTY, 31 personnes, un autre jour, même portable",
+   "Durées seules",
+   "0,097",
+   "0,032 à 0,139"
+  ]
+ ],
+ "transfer": [
+  [
+   "Appareil",
+   "Comparaison",
+   "EER",
+   "IC à 95 %"
+  ],
+  [
+   "Clavier : portable ou complet (Aalto)",
+   "Imposteurs, même matériel",
+   "0,039",
+   "0,035 à 0,044"
+  ],
+  [
+   "Clavier : portable ou complet (Aalto)",
+   "Imposteurs, autre matériel",
+   "0,039",
+   "0,034 à 0,042"
+  ],
+  [
+   "Clavier : portable ou complet (Aalto)",
+   "Référence, même matériel",
+   "0,040",
+   "0,035 à 0,047"
+  ],
+  [
+   "Clavier : portable ou complet (Aalto)",
+   "Référence, autre matériel",
+   "0,040",
+   "0,035 à 0,046"
+  ],
+  [
+   "Pointeur : SapiMouse ou Balabit",
+   "Imposteurs, même matériel",
+   "0,200",
+   "0,138 à 0,250"
+  ],
+  [
+   "Pointeur : SapiMouse ou Balabit",
+   "Imposteurs, autre matériel",
+   "0,001",
+   "0,000 à 0,003"
+  ],
+  [
+   "Pointeur : SapiMouse ou Balabit",
+   "Référence, même matériel",
+   "0,163",
+   "0,112 à 0,206"
+  ],
+  [
+   "Pointeur : SapiMouse ou Balabit",
+   "Référence, autre matériel",
+   "0,290",
+   "0,238 à 0,349"
+  ]
+ ],
+ "exposure": [
+  [
+   "Famille",
+   "Fait déduit",
+   "AUC",
+   "IC à 95 %"
+  ],
+  [
+   "Habitudes (Tappy)",
+   "Personne, par ses seuls horaires",
+   "0,880",
+   "0,843 à 0,915"
+  ],
+  [
+   "Caractéristiques (Aalto)",
+   "Neuf ou dix doigts",
+   "0,754",
+   "0,734 à 0,776"
+  ],
+  [
+   "Caractéristiques (Aalto)",
+   "40 ans ou plus",
+   "0,741",
+   "0,700 à 0,777"
+  ],
+  [
+   "Caractéristiques (Aalto)",
+   "Genre",
+   "0,680",
+   "0,655 à 0,706"
+  ],
+  [
+   "Caractéristiques (Aalto)",
+   "Anglais langue maternelle",
+   "0,649",
+   "0,617 à 0,680"
+  ],
+  [
+   "Caractéristiques (Aalto)",
+   "Cours de dactylographie",
+   "0,626",
+   "0,598 à 0,652"
+  ],
+  [
+   "Caractéristiques (Aalto)",
+   "Clavier portable ou complet",
+   "0,575",
+   "0,550 à 0,599"
+  ],
+  [
+   "Maladie de Parkinson",
+   "À l'hôpital, même portable",
+   "0,664",
+   "0,548 à 0,773"
+  ],
+  [
+   "Maladie de Parkinson",
+   "À domicile, ordinateur personnel",
+   "0,437",
+   "0,317 à 0,556"
+  ],
+  [
+   "Maladie de Parkinson",
+   "Appris à l'hôpital, testé à domicile",
+   "0,612",
+   "0,500 à 0,716"
+  ],
+  [
+   "Maladie de Parkinson",
+   "Côté atteint, à domicile",
+   "0,408",
+   "0,268 à 0,542"
+  ]
+ ],
  "eer-intervals": [
   [
    "Corpus",

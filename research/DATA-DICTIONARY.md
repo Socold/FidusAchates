@@ -43,6 +43,12 @@ several JSON files (UTF-8, decimal point, rates between 0 and 1 unless stated).
 | | `before`, `after`, `both_bounds_h*` | Without bounds, retained setting, other thresholds in dB |
 | | `per_8h`, `caught`, `of` | False alarms per 8 hours, impostor stretches caught, out of |
 | `2026-12-28-habits` | `fallback`, `public` | Widened self-model, reference built from other people |
+| `2026-12-28-transfer` | `keys`, `classes`, `sides`, `times` | What is kept of each keystroke: the key, its kind, the hand, nothing but the times |
+| | `impostors_other`, `cohort_other` | Impostors, reference people, from another type of keyboard or another corpus |
+| | `rank1` | Share of people named first, by number of candidates |
+| `2026-12-28-exposure` | `by_count`, `within_one` | Number of people in the mix, count wrong by at most one |
+| | `*_rescaled` | Same model, after centring on the tested corpus |
+| | `at_1_percent` | Value of an alert when 1% of people have the disease |
 
 `mine` and `my_*` date from the first runs and designate the pilot participant.
 

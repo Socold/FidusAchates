@@ -1,0 +1,464 @@
+{
+  "aalto": {
+    "people_test": 1000,
+    "laptop": 568,
+    "full": 432,
+    "levels": {
+      "keys": {
+        "features": 150,
+        "all": {
+          "eer": 0.0701,
+          "people": 1000,
+          "ci95": [
+            0.063,
+            0.0761
+          ]
+        },
+        "rank1": {
+          "10": 0.8206,
+          "100": 0.2738,
+          "1000": 0.036
+        },
+        "impostors_same": {
+          "eer": 0.0671,
+          "people": 1000,
+          "ci95": [
+            0.061,
+            0.074
+          ]
+        },
+        "impostors_other": {
+          "eer": 0.0691,
+          "people": 1000,
+          "ci95": [
+            0.0622,
+            0.0754
+          ]
+        },
+        "cohort_same": {
+          "eer": 0.105,
+          "people": 1000,
+          "ci95": [
+            0.095,
+            0.113
+          ]
+        },
+        "cohort_other": {
+          "eer": 0.1089,
+          "people": 1000,
+          "ci95": [
+            0.1004,
+            0.1171
+          ]
+        }
+      },
+      "classes": {
+        "features": 39,
+        "all": {
+          "eer": 0.0531,
+          "people": 1000,
+          "ci95": [
+            0.047,
+            0.0583
+          ]
+        },
+        "rank1": {
+          "10": 0.9543,
+          "100": 0.7517,
+          "1000": 0.476
+        },
+        "impostors_same": {
+          "eer": 0.0518,
+          "people": 1000,
+          "ci95": [
+            0.0452,
+            0.057
+          ]
+        },
+        "impostors_other": {
+          "eer": 0.053,
+          "people": 1000,
+          "ci95": [
+            0.0462,
+            0.058
+          ]
+        },
+        "cohort_same": {
+          "eer": 0.0479,
+          "people": 1000,
+          "ci95": [
+            0.041,
+            0.055
+          ]
+        },
+        "cohort_other": {
+          "eer": 0.0422,
+          "people": 1000,
+          "ci95": [
+            0.035,
+            0.05
+          ]
+        }
+      },
+      "sides": {
+        "features": 19,
+        "all": {
+          "eer": 0.039,
+          "people": 1000,
+          "ci95": [
+            0.0341,
+            0.043
+          ]
+        },
+        "rank1": {
+          "10": 0.9656,
+          "100": 0.8028,
+          "1000": 0.524
+        },
+        "impostors_same": {
+          "eer": 0.0392,
+          "people": 1000,
+          "ci95": [
+            0.0349,
+            0.0438
+          ]
+        },
+        "impostors_other": {
+          "eer": 0.039,
+          "people": 1000,
+          "ci95": [
+            0.034,
+            0.0423
+          ]
+        },
+        "cohort_same": {
+          "eer": 0.04,
+          "people": 1000,
+          "ci95": [
+            0.035,
+            0.0467
+          ]
+        },
+        "cohort_other": {
+          "eer": 0.04,
+          "people": 1000,
+          "ci95": [
+            0.035,
+            0.0461
+          ]
+        }
+      },
+      "times": {
+        "features": 2,
+        "all": {
+          "eer": 0.0528,
+          "people": 1000,
+          "ci95": [
+            0.047,
+            0.059
+          ]
+        },
+        "rank1": {
+          "10": 0.9185,
+          "100": 0.6427,
+          "1000": 0.327
+        },
+        "impostors_same": {
+          "eer": 0.053,
+          "people": 1000,
+          "ci95": [
+            0.0476,
+            0.0591
+          ]
+        },
+        "impostors_other": {
+          "eer": 0.049,
+          "people": 1000,
+          "ci95": [
+            0.0437,
+            0.055
+          ]
+        },
+        "cohort_same": {
+          "eer": 0.05,
+          "people": 1000,
+          "ci95": [
+            0.0451,
+            0.056
+          ]
+        },
+        "cohort_other": {
+          "eer": 0.051,
+          "people": 1000,
+          "ci95": [
+            0.047,
+            0.0558
+          ]
+        }
+      }
+    },
+    "sides_and_keys": {
+      "all": {
+        "eer": 0.0249,
+        "people": 1000,
+        "ci95": [
+          0.0216,
+          0.0283
+        ]
+      },
+      "rank1": {
+        "10": 0.9845,
+        "100": 0.8814,
+        "1000": 0.594
+      }
+    }
+  },
+  "same_laptop": {
+    "people": 31,
+    "people_dev": 54,
+    "keys": {
+      "same_day": {
+        "eer": 0.0048,
+        "people": 31,
+        "ci95": [
+          0.0,
+          0.0247
+        ],
+        "rank1": 0.968,
+        "rank1_ci95": [
+          0.9032,
+          1.0
+        ]
+      },
+      "other_day": {
+        "eer": 0.0645,
+        "people": 31,
+        "ci95": [
+          0.0048,
+          0.121
+        ],
+        "rank1": 0.903,
+        "rank1_ci95": [
+          0.8065,
+          1.0
+        ]
+      }
+    },
+    "classes": {
+      "same_day": {
+        "eer": 0.0247,
+        "people": 31,
+        "ci95": [
+          0.0038,
+          0.029
+        ],
+        "rank1": 0.903,
+        "rank1_ci95": [
+          0.8065,
+          1.0
+        ]
+      },
+      "other_day": {
+        "eer": 0.0651,
+        "people": 31,
+        "ci95": [
+          0.0366,
+          0.1183
+        ],
+        "rank1": 0.839,
+        "rank1_ci95": [
+          0.7097,
+          0.9677
+        ]
+      }
+    },
+    "sides": {
+      "same_day": {
+        "eer": 0.0296,
+        "people": 31,
+        "ci95": [
+          0.0011,
+          0.0489
+        ],
+        "rank1": 0.935,
+        "rank1_ci95": [
+          0.8387,
+          1.0
+        ]
+      },
+      "other_day": {
+        "eer": 0.0688,
+        "people": 31,
+        "ci95": [
+          0.0339,
+          0.1161
+        ],
+        "rank1": 0.71,
+        "rank1_ci95": [
+          0.5484,
+          0.871
+        ]
+      }
+    },
+    "times": {
+      "same_day": {
+        "eer": 0.0323,
+        "people": 31,
+        "ci95": [
+          0.0048,
+          0.0548
+        ],
+        "rank1": 0.935,
+        "rank1_ci95": [
+          0.8387,
+          1.0
+        ]
+      },
+      "other_day": {
+        "eer": 0.0968,
+        "people": 31,
+        "ci95": [
+          0.0323,
+          0.1387
+        ],
+        "rank1": 0.71,
+        "rank1_ci95": [
+          0.5484,
+          0.871
+        ]
+      }
+    },
+    "sides_and_keys": {
+      "other_day": {
+        "eer": 0.0602,
+        "people": 31,
+        "ci95": [
+          0.0258,
+          0.0849
+        ],
+        "rank1": 0.806
+      }
+    }
+  },
+  "pointer": {
+    "sapimouse_people": 80,
+    "balabit_people": 10,
+    "corpus_recognised_auc": {
+      "interval": 0.726,
+      "speed": 1.0,
+      "length": 0.968,
+      "duration": 0.944,
+      "straightness": 0.677,
+      "click": 0.779,
+      "pause": 0.83
+    },
+    "all_signals": {
+      "sapimouse": {
+        "impostors_same_corpus": {
+          "eer": 0.2,
+          "people": 80,
+          "ci95": [
+            0.1375,
+            0.2497
+          ]
+        },
+        "impostors_other_corpus": {
+          "eer": 0.0014,
+          "people": 80,
+          "ci95": [
+            0.0,
+            0.003
+          ]
+        },
+        "cohort_same_corpus": {
+          "eer": 0.1625,
+          "people": 80,
+          "ci95": [
+            0.1122,
+            0.2056
+          ]
+        },
+        "cohort_other_corpus": {
+          "eer": 0.29,
+          "people": 80,
+          "ci95": [
+            0.2381,
+            0.3491
+          ]
+        }
+      },
+      "balabit": {
+        "impostors_same_corpus": {
+          "eer": 0.219,
+          "people": 10,
+          "ci95": [
+            0.1729,
+            0.2587
+          ]
+        },
+        "impostors_other_corpus": {
+          "eer": 0.0292,
+          "people": 10,
+          "ci95": [
+            0.0192,
+            0.0371
+          ]
+        }
+      }
+    },
+    "gesture_only": {
+      "sapimouse": {
+        "impostors_same_corpus": {
+          "eer": 0.2,
+          "people": 80,
+          "ci95": [
+            0.1498,
+            0.25
+          ]
+        },
+        "impostors_other_corpus": {
+          "eer": 0.1,
+          "people": 80,
+          "ci95": [
+            0.0641,
+            0.1363
+          ]
+        },
+        "cohort_same_corpus": {
+          "eer": 0.175,
+          "people": 80,
+          "ci95": [
+            0.1378,
+            0.2087
+          ]
+        },
+        "cohort_other_corpus": {
+          "eer": 0.2856,
+          "people": 80,
+          "ci95": [
+            0.2253,
+            0.3375
+          ]
+        }
+      },
+      "balabit": {
+        "impostors_same_corpus": {
+          "eer": 0.1945,
+          "people": 10,
+          "ci95": [
+            0.163,
+            0.2294
+          ]
+        },
+        "impostors_other_corpus": {
+          "eer": 0.0875,
+          "people": 10,
+          "ci95": [
+            0.0699,
+            0.1139
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 482" class="lf" role="img"><style>
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="482" class="bg"/><line x1="300" y1="12" x2="300" y2="432" class="grid"/>
+<text x="300" y="450" text-anchor="middle">0,2</text>
+<line x1="351.5" y1="12" x2="351.5" y2="432" class="grid"/>
+<text x="351.5" y="450" text-anchor="middle">0,3</text>
+<line x1="403" y1="12" x2="403" y2="432" class="grid"/>
+<text x="403" y="450" text-anchor="middle">0,4</text>
+<line x1="454.5" y1="12" x2="454.5" y2="432" class="ref"/>
+<text x="454.5" y="450" text-anchor="middle">0,5</text>
+<line x1="506" y1="12" x2="506" y2="432" class="grid"/>
+<text x="506" y="450" text-anchor="middle">0,6</text>
+<line x1="557.5" y1="12" x2="557.5" y2="432" class="grid"/>
+<text x="557.5" y="450" text-anchor="middle">0,7</text>
+<line x1="609" y1="12" x2="609" y2="432" class="grid"/>
+<text x="609" y="450" text-anchor="middle">0,8</text>
+<line x1="660.5" y1="12" x2="660.5" y2="432" class="grid"/>
+<text x="660.5" y="450" text-anchor="middle">0,9</text>
+<line x1="712" y1="12" x2="712" y2="432" class="grid"/>
+<text x="712" y="450" text-anchor="middle">1,0</text>
+<text x="12" y="24" class="cap">Habitudes (Tappy)</text>
+<text x="288" y="52" text-anchor="end" class="n">Personne, par ses seuls horaires</text>
+<path d="M631.04 48 L668.28 48" class="line s-soft"/>
+<line x1="631.04" y1="43" x2="631.04" y2="53" class="s-soft" stroke-width="2"/>
+<line x1="668.28" y1="43" x2="668.28" y2="53" class="s-soft" stroke-width="2"/>
+<circle cx="650.2" cy="48" r="5" class="f-ink" stroke-width="0"/>
+<rect x="639.2" y="37" width="22" height="22" class="hit"><title>Personne, par ses seuls horaires: 0,880, IC à 95 % 0,843 à 0,915</title></rect>
+<text x="677.28" y="52" class="v halo">0,880</text>
+<text x="12" y="84" class="cap">Caractéristiques (Aalto)</text>
+<text x="288" y="112" text-anchor="end" class="n">Neuf ou dix doigts</text>
+<path d="M574.75 108 L596.69 108" class="line s-soft"/>
+<line x1="574.75" y1="103" x2="574.75" y2="113" class="s-soft" stroke-width="2"/>
+<line x1="596.69" y1="103" x2="596.69" y2="113" class="s-soft" stroke-width="2"/>
+<circle cx="585.31" cy="108" r="5" class="f-ink" stroke-width="0"/>
+<rect x="574.31" y="97" width="22" height="22" class="hit"><title>Neuf ou dix doigts: 0,754, IC à 95 % 0,734 à 0,776</title></rect>
+<text x="605.69" y="112" class="v halo">0,754</text>
+<text x="288" y="142" text-anchor="end" class="n">40 ans ou plus</text>
+<path d="M557.45 138 L597.05 138" class="line s-soft"/>
+<line x1="557.45" y1="133" x2="557.45" y2="143" class="s-soft" stroke-width="2"/>
+<line x1="597.05" y1="133" x2="597.05" y2="143" class="s-soft" stroke-width="2"/>
+<circle cx="578.36" cy="138" r="5" class="f-ink" stroke-width="0"/>
+<rect x="567.36" y="127" width="22" height="22" class="hit"><title>40 ans ou plus: 0,741, IC à 95 % 0,700 à 0,777</title></rect>
+<text x="606.05" y="142" class="v halo">0,741</text>
+<text x="288" y="172" text-anchor="end" class="n">Genre</text>
+<path d="M534.58 168 L560.54 168" class="line s-soft"/>
+<line x1="534.58" y1="163" x2="534.58" y2="173" class="s-soft" stroke-width="2"/>
+<line x1="560.54" y1="163" x2="560.54" y2="173" class="s-soft" stroke-width="2"/>
+<circle cx="547.46" cy="168" r="5" class="f-ink" stroke-width="0"/>
+<rect x="536.46" y="157" width="22" height="22" class="hit"><title>Genre: 0,680, IC à 95 % 0,655 à 0,706</title></rect>
+<text x="569.54" y="172" class="v halo">0,680</text>
+<text x="288" y="202" text-anchor="end" class="n">Anglais langue maternelle</text>
+<path d="M514.7 198 L547.46 198" class="line s-soft"/>
+<line x1="514.7" y1="193" x2="514.7" y2="203" class="s-soft" stroke-width="2"/>
+<line x1="547.46" y1="193" x2="547.46" y2="203" class="s-soft" stroke-width="2"/>
+<circle cx="531.13" cy="198" r="5" class="f-ink" stroke-width="0"/>
+<rect x="520.13" y="187" width="22" height="22" class="hit"><title>Anglais langue maternelle: 0,649, IC à 95 % 0,617 à 0,680</title></rect>
+<text x="556.46" y="202" class="v halo">0,649</text>
+<text x="288" y="232" text-anchor="end" class="n">Cours de dactylographie</text>
+<path d="M505.12 228 L532.57 228" class="line s-soft"/>
+<line x1="505.12" y1="223" x2="505.12" y2="233" class="s-soft" stroke-width="2"/>
+<line x1="532.57" y1="223" x2="532.57" y2="233" class="s-soft" stroke-width="2"/>
+<circle cx="519.39" cy="228" r="5" class="f-ink" stroke-width="0"/>
+<rect x="508.39" y="217" width="22" height="22" class="hit"><title>Cours de dactylographie: 0,626, IC à 95 % 0,598 à 0,652</title></rect>
+<text x="541.57" y="232" class="v halo">0,626</text>
+<text x="288" y="262" text-anchor="end" class="n">Clavier portable ou complet</text>
+<path d="M480.15 258 L505.54 258" class="line s-soft"/>
+<line x1="480.15" y1="253" x2="480.15" y2="263" class="s-soft" stroke-width="2"/>
+<line x1="505.54" y1="253" x2="505.54" y2="263" class="s-soft" stroke-width="2"/>
+<circle cx="493.12" cy="258" r="5" class="f-ink" stroke-width="0"/>
+<rect x="482.12" y="247" width="22" height="22" class="hit"><title>Clavier portable ou complet: 0,575, IC à 95 % 0,550 à 0,599</title></rect>
+<text x="514.54" y="262" class="v halo">0,575</text>
+<text x="12" y="294" class="cap">Maladie de Parkinson</text>
+<text x="288" y="322" text-anchor="end" class="n">À l'hôpital, même portable</text>
+<path d="M479.17 318 L594.99 318" class="line s-soft"/>
+<line x1="479.17" y1="313" x2="479.17" y2="323" class="s-soft" stroke-width="2"/>
+<line x1="594.99" y1="313" x2="594.99" y2="323" class="s-soft" stroke-width="2"/>
+<circle cx="539.22" cy="318" r="5" class="f-ink" stroke-width="0"/>
+<rect x="528.22" y="307" width="22" height="22" class="hit"><title>À l'hôpital, même portable: 0,664, IC à 95 % 0,548 à 0,773</title></rect>
+<text x="603.99" y="322" class="v halo">0,664</text>
+<text x="288" y="352" text-anchor="end" class="n">À domicile, ordinateur personnel</text>
+<path d="M360.05 348 L483.19 348" class="line s-soft"/>
+<line x1="360.05" y1="343" x2="360.05" y2="353" class="s-soft" stroke-width="2"/>
+<line x1="483.19" y1="343" x2="483.19" y2="353" class="s-soft" stroke-width="2"/>
+<circle cx="422" cy="348" r="5" class="f-ink" stroke-width="0"/>
+<rect x="411" y="337" width="22" height="22" class="hit"><title>À domicile, ordinateur personnel: 0,437, IC à 95 % 0,317 à 0,556</title></rect>
+<text x="492.19" y="352" class="v halo">0,437</text>
+<text x="288" y="382" text-anchor="end" class="n">Appris à l'hôpital, testé à domicile</text>
+<path d="M454.65 378 L565.69 378" class="line s-soft"/>
+<line x1="454.65" y1="373" x2="454.65" y2="383" class="s-soft" stroke-width="2"/>
+<line x1="565.69" y1="373" x2="565.69" y2="383" class="s-soft" stroke-width="2"/>
+<circle cx="512.13" cy="378" r="5" class="f-ink" stroke-width="0"/>
+<rect x="501.13" y="367" width="22" height="22" class="hit"><title>Appris à l'hôpital, testé à domicile: 0,612, IC à 95 % 0,500 à 0,716</title></rect>
+<text x="574.69" y="382" class="v halo">0,612</text>
+<text x="288" y="412" text-anchor="end" class="n">Côté atteint, à domicile</text>
+<path d="M335.07 408 L476.34 408" class="line s-soft"/>
+<line x1="335.07" y1="403" x2="335.07" y2="413" class="s-soft" stroke-width="2"/>
+<line x1="476.34" y1="403" x2="476.34" y2="413" class="s-soft" stroke-width="2"/>
+<circle cx="407.07" cy="408" r="5" class="f-ink" stroke-width="0"/>
+<rect x="396.07" y="397" width="22" height="22" class="hit"><title>Côté atteint, à domicile: 0,408, IC à 95 % 0,268 à 0,542</title></rect>
+<text x="485.34" y="412" class="v halo">0,408</text>
+<text x="506" y="472" text-anchor="middle" class="cap">Aire sous la courbe (0,5 : hasard, 1 : parfait)</text></svg>

@@ -1,0 +1,244 @@
+{
+  "counting": {
+    "people_dev": 38,
+    "people_test": 39,
+    "threshold": 0.8,
+    "keystrokes_per_person": 750,
+    "streams_per_count": 60,
+    "by_count": {
+      "1": {
+        "exact": 0.983,
+        "within_one": 1.0
+      },
+      "2": {
+        "exact": 0.933,
+        "within_one": 1.0
+      },
+      "3": {
+        "exact": 0.833,
+        "within_one": 1.0
+      },
+      "4": {
+        "exact": 0.883,
+        "within_one": 1.0
+      },
+      "5": {
+        "exact": 0.483,
+        "within_one": 0.917
+      }
+    },
+    "exact": 0.823,
+    "within_one": 0.983,
+    "adjusted_rand_mean": 0.912,
+    "who": {
+      "candidates": 39,
+      "chance": 0.026,
+      "rank1": 0.915,
+      "ci95": [
+        0.8632,
+        0.9658
+      ]
+    },
+    "same_person_two_days": {
+      "people": 17,
+      "counted_as_one": 0.824,
+      "ci95": [
+        0.6471,
+        1.0
+      ]
+    }
+  },
+  "schedule": {
+    "people": 96,
+    "chance_rank1": 0.0104,
+    "auc": 0.88,
+    "auc_ci95": [
+      0.8428,
+      0.9151
+    ],
+    "rank1": 0.375,
+    "rank1_ci95": [
+      0.2812,
+      0.4688
+    ],
+    "rank10": 0.677
+  },
+  "follow_up": {
+    "people": 83,
+    "with_disease": 62,
+    "without": 21,
+    "week_to_week_change_ms": 3.3,
+    "week_to_week_ci95": [
+      2.8022,
+      3.8685
+    ],
+    "hold_with_ms": 121.2,
+    "hold_without_ms": 107.1,
+    "gap_between_groups_ms": 14.1,
+    "quartiles_without_ms": [
+      93.0,
+      123.7
+    ]
+  },
+  "affected_side": {
+    "auc": 0.4079,
+    "ci95": [
+      0.2681,
+      0.5424
+    ],
+    "positive": 36,
+    "negative": 30
+  },
+  "parkinson": {
+    "neuroqwerty_published_index": {
+      "auc": 0.8068,
+      "ci95": [
+        0.7089,
+        0.8934
+      ],
+      "positive": 42,
+      "negative": 43
+    },
+    "neuroqwerty_within": {
+      "auc": 0.6645,
+      "ci95": [
+        0.5479,
+        0.7728
+      ],
+      "positive": 42,
+      "negative": 43,
+      "at_1_percent": {
+        "prevalence": 0.01,
+        "sensitivity": 0.19,
+        "specificity": 0.953,
+        "share_of_alerts_that_are_true": 0.04
+      }
+    },
+    "tappy_within": {
+      "auc": 0.4369,
+      "ci95": [
+        0.3166,
+        0.5557
+      ],
+      "positive": 98,
+      "negative": 33,
+      "at_1_percent": {
+        "prevalence": 0.01,
+        "sensitivity": 0.01,
+        "specificity": 0.97,
+        "share_of_alerts_that_are_true": 0.003
+      }
+    },
+    "tappy_mild_without_levodopa": {
+      "auc": 0.5742,
+      "ci95": [
+        0.4118,
+        0.7377
+      ],
+      "positive": 19,
+      "negative": 33
+    },
+    "neuroqwerty_to_tappy": {
+      "auc": 0.6119,
+      "ci95": [
+        0.5003,
+        0.7159
+      ],
+      "positive": 98,
+      "negative": 33
+    },
+    "neuroqwerty_to_tappy_rescaled": {
+      "auc": 0.615,
+      "ci95": [
+        0.5018,
+        0.7198
+      ],
+      "positive": 98,
+      "negative": 33
+    },
+    "tappy_to_neuroqwerty": {
+      "auc": 0.7115,
+      "ci95": [
+        0.595,
+        0.8183
+      ],
+      "positive": 42,
+      "negative": 43
+    },
+    "tappy_to_neuroqwerty_rescaled": {
+      "auc": 0.7558,
+      "ci95": [
+        0.6425,
+        0.8579
+      ],
+      "positive": 42,
+      "negative": 43
+    }
+  },
+  "traits": {
+    "people_train": 4000,
+    "people_test": 2000,
+    "gender": {
+      "auc": 0.6805,
+      "ci95": [
+        0.6555,
+        0.7059
+      ],
+      "positive": 940,
+      "negative": 812
+    },
+    "age_40_or_more": {
+      "auc": 0.7405,
+      "ci95": [
+        0.6999,
+        0.7768
+      ],
+      "positive": 196,
+      "negative": 1767
+    },
+    "typing_course": {
+      "auc": 0.626,
+      "ci95": [
+        0.5983,
+        0.6516
+      ],
+      "positive": 647,
+      "negative": 1353
+    },
+    "nine_or_ten_fingers": {
+      "auc": 0.754,
+      "ci95": [
+        0.7335,
+        0.7761
+      ],
+      "positive": 936,
+      "negative": 1064
+    },
+    "laptop": {
+      "auc": 0.575,
+      "ci95": [
+        0.5498,
+        0.5991
+      ],
+      "positive": 1103,
+      "negative": 897
+    },
+    "english_native": {
+      "auc": 0.6488,
+      "ci95": [
+        0.6169,
+        0.6805
+      ],
+      "positive": 1688,
+      "negative": 312
+    },
+    "age_years": {
+      "mean_error": 7.37,
+      "ci95": [
+        7.0751,
+        7.6622
+      ],
+      "mean_error_without_typing": 7.76
+    }
+  }
+}
