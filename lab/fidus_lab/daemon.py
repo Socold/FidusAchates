@@ -51,10 +51,10 @@ from .doubt import (
     top_signals,
 )
 from .drift import ModelSnapshots
-from .enrolment import CriteriaParams, EnrolmentTracker
+from .enrolment import CriteriaParams, EnrolmentTracker, Phase
 from .explain import explain
 from .history import History
-from .learning import Enrolled, Population, learning_curve
+from .learning import MIN_GUESTS, Enrolled, Population, learning_curve
 from .opening import MIN_OPENINGS, Opening, OpeningWatch, Verdict, judge
 from .opening_learning import OpeningLearner
 from .overlay import best_overlay
@@ -261,18 +261,20 @@ class Daemon:
 
     def _population(self, guests: list) -> tuple[Population | None, dict | None]:
         """The pooled guest reference: fitted from the guest sessions while
-        there are any, and kept for when they have been purged."""
+        there are any, and kept for when they have been purged. It is used
+        from MIN_GUESTS sessions on; until then only described."""
         if guests:
             pop = Population.fit([s for g in guests for s in g])
             meta = {"sessions": len(guests), "ids": [g["id"] for g in self.store.guests()],
                     "fitted_at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "kept": False}
             if pop is not None and self.population_path is not None:
                 saved_model.save_population(self.population_path, pop, meta)
-            return pop, meta
+            return (pop if len(guests) >= MIN_GUESTS else None), meta
         if self.population_path is not None:
             got = saved_model.load_population(self.population_path)
             if got is not None:
-                return got[0], got[1] | {"kept": True}
+                enough = got[1].get("sessions", 0) >= MIN_GUESTS
+                return (got[0] if enough else None), got[1] | {"kept": True}
         return None, None
 
     def _recompute(self, _body: dict) -> dict:
@@ -683,6 +685,10 @@ class Daemon:
                 "population_reference": status["population_reference"],
                 "population": status.get("population"),
                 "curve_kind": status["curve_kind"]}
+        if saved is not None and saved[1].get("ready") and not status["ready"]:
+            # Ready once and still fed: my latest activity, without going back
+            # to learning because the last curve dipped.
+            status = status | {"ready": True, "phase": Phase.OPERATIONAL.value}
         if enrolled is not None:
             saved_model.save(self.model_path, enrolled, status)
             if self.snapshots is not None:

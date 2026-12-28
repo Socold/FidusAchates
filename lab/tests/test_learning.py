@@ -74,6 +74,9 @@ def test_curve_without_guests_says_simulated():
     curve = learning_curve(owner, None, budgets_min=(2, 5))
     assert curve.impostor_kind == "simulated"
     assert "simulated" in curve.note
+    # Catching a simulation is not a condition; recognising me is.
+    for p in curve.points:
+        assert p.ready == (p.false_alarms_per_hour <= 0.2 and p.recognised_share >= 0.8)
 
 
 def test_too_little_data_is_said_not_guessed():

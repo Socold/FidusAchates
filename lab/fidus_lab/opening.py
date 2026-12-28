@@ -13,7 +13,7 @@ few openings to find groups in: a login, a return after a short absence, a
 return after a long one. A variant says nothing before `MIN_OPENINGS`.
 
 The evidence is bounded on both sides. An unusual opening alone must never
-turn the bar red (above 50 %, which is 10 dB with the engine's prior): a person
+turn the bar red (above 50 %, which is 25 dB with the engine's prior): a person
 may change habits. And a usual one may only vouch a little, since without other
 people's openings to compare with, what I share with everyone counts as mine.
 """
@@ -34,7 +34,7 @@ WINDOW_US = 60_000_000
 SHORT_ABSENCE_US = 30 * 60 * 1_000_000
 MIN_OPENINGS = 10
 RANKS = 3
-# Bounds of one opening, in decibans: for suspicion, below the 10 dB at which
+# Bounds of one opening, in decibans: for suspicion, below the 25 dB at which
 # the bar turns red; for trust, what an unreferenced comparison deserves.
 MAX_SUSPICION_DB = 9.0
 MAX_TRUST_DB = 6.0

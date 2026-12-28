@@ -34,7 +34,11 @@ They measure. They do not make the detector better by themselves yet, for two re
 - **The live model has been the one of 2026-12-06 since that day.** The fresh fit no longer meets the performance criterion, so the saved model stands in for it, and windows given back to learning do not reach the engine.
 - **Lifting that would not help on its own.** Over nine days, each scored by a model fitted on the days before, the fresh model raises as many alarms as the saved one (59 against 56 per 8 hours of hands moving) and catches as many simulated impostors (37 against 38 of 51). The rule is left as it is.
 
-So false alarms do not come from an old model. The next work is on the evidence itself: which signals accuse me wrongly, and by how much. The answers give the labels for that.
+So false alarms did not come from an old model. They came from the evidence itself.
+
+### Fixed the same day
+
+The cause was one signal accusing without limit, and a reference made of a single guest ([results](../../research/results/2026-12-28-false-alarms/README.md)). Replayed on the same days, the detector goes from 8 alarms per 8 hours to **0.6**. Both reasons above are gone: the fresh model is now the better one (0.6 against 1.7), and it is the one in use, so windows given back by "It is me" reach the engine at the next refit.
 
 ## Part 2: the hardened mode (not implemented)
 

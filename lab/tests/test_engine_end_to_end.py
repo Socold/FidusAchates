@@ -111,3 +111,50 @@ def test_confidence_rises_past_the_prior_then_turns_on_a_takeover():
             turned_at = i
             break
     assert turned_at is not None and turned_at <= 5, turned_at
+
+
+class _Says:
+    """An expert that always gives the same evidence."""
+
+    def __init__(self, **evidence):
+        self._ev = evidence
+
+    def evidence(self, *_):
+        return dict(self._ev), 10
+
+
+def _engine_hearing(**evidence):
+    eng = IdentityEngine(genuine=KeystrokeTemplate())
+    eng.keystroke_expert = _Says(**evidence)
+    return eng
+
+
+def test_one_signal_cannot_raise_the_alarm_in_one_window():
+    seg = segments_from(GENUINE, 1)[0]
+    eng = _engine_hearing(B13_wheel_interval=120.0)
+    d = eng.step(seg)
+    assert d.evidence_db == eng.accuse_cap_db and not d.alarmed and d.p_impostor < 0.5
+    # Insisting, it still does; and several signals together do so faster.
+    assert [eng.step(seg).alarmed for _ in range(3)] == [False, False, True]
+    many = _engine_hearing(a=120.0, b=50.0, c=30.0, d=10.0)
+    assert many.step(seg).alarmed
+
+
+def test_typing_vouches_only_up_to_the_cap_without_a_population():
+    tpl = KeystrokeTemplate.fit(segments_from(GENUINE, 8, seed_start=100))
+    ref = KeystrokeTemplate.fit(segments_from(IMPOSTOR, 8, seed_start=200))
+    seg = segments_from(GENUINE, 1, seed_start=900)[0]
+    alone = IdentityEngine(genuine=tpl).step(seg).contributions
+    assert min(alone.values()) == -1.0
+    # A real population is evidence, not a straw man: no cap.
+    assert min(IdentityEngine(genuine=tpl, reference=ref).step(seg).contributions.values()) < -5
+
+
+def test_the_bar_turns_red_before_the_alarm():
+    seg = segments_from(GENUINE, 1)[0]
+    eng = _engine_hearing(a=9.0)
+    ps = [eng.step(seg) for _ in range(4)]
+    assert [d.p_impostor > 0.5 for d in ps] == [False, False, True, True]
+    assert [d.alarmed for d in ps] == [False, False, False, True]
+    # Before any evidence the meter keeps its own prior.
+    assert abs(IdentityEngine(genuine=KeystrokeTemplate()).confidence - 1 / 1.1) < 1e-9

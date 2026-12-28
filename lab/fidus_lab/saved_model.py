@@ -161,9 +161,17 @@ def prefer_saved(fresh: dict | None, saved: dict) -> bool:
     data at all, the saved one was ready and the fresh one is not, or the
     fresh one is clearly behind (more than 10 points of progress), as after
     a long absence. Small dips while learning do not count, so the model does
-    not flip back and forth."""
+    not flip back and forth.
+
+    A fresh model with enough data, stable, over enough days is never set
+    aside: the measured performance decides when alerts start, not which
+    model serves afterwards. It used to, and one weaker curve kept the same
+    model for three weeks while I drifted away from it."""
     if fresh is None:
         return True
+    c = fresh.get("criteria") or {}
+    if min(c.get(k, 0.0) for k in ("volume", "stability", "coverage")) >= 1.0:
+        return False
     if saved.get("ready") and not fresh.get("ready"):
         return True
     return fresh.get("progress", 0.0) < saved.get("progress", 0.0) - 0.10

@@ -300,9 +300,10 @@ class HabitExpert:
     wide_factor: float = 3.0
     # At most this many observations' worth per signal and segment.
     n_eff_max: int = 20
-    # The pointing habits (B signals) share the pointer's straw-man fallback,
-    # so they share its cap on vouching without a population (see
-    # PointerExpert.fallback_vouch_cap_db). None turns it off.
+    # Without a population, how much one habit may say "this is me" in one
+    # segment (see PointerExpert.fallback_vouch_cap_db). Applications and
+    # shortcuts too: an intruder in the application I left open shares my
+    # context. None turns it off.
     fallback_vouch_cap_db: float | None = 1.0
 
     def evidence(
@@ -337,8 +338,8 @@ class HabitExpert:
         out = {k: pooled(v, self.n_eff_max) for k, v in per.items()}
         cap = self.fallback_vouch_cap_db
         if cap is not None:
-            out = {k: max(v, -cap) if k.startswith("B") and not self._has_reference(k, reference)
-                   else v for k, v in out.items()}
+            out = {k: v if self._has_reference(k, reference) else max(v, -cap)
+                   for k, v in out.items()}
         return out, n
 
     @staticmethod
