@@ -26,7 +26,7 @@ La frappe et les mouvements du pointeur sont des données biométriques. Les enr
 
 ## Usage de l'IA
 
-L'IA est utilisée pour la traduction en français et pour la relecture des articles. Depuis 2026, l'IA aide aussi à la rédaction et à la relecture du code, en mode assisté.
+L'IA est utilisée pour la traduction en anglais et pour la relecture des articles. Depuis 2026, l'IA aide aussi à la rédaction et à la relecture du code, en mode assisté.
 
 ## Dates et corrections
 
