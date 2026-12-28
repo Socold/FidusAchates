@@ -97,7 +97,7 @@ This is a technical reading, not legal advice.
 | 3 | **Pointer rest and scroll style first**, line following and highlighting second | Section 3.3 | Strict | Step 1 |
 | 4 | **Path shape**: speed profile, curvature, straightness | Weakest expert today, no new data needed | Strict | After step 1 |
 | 5 | **Click with no approach movement**, for attribution | Cheap signal against agents | Strict | After step 1 |
-| 6 | **Audit log**: signed entries, sealed quiet periods, two keys, Timesketch export, configurable retention | Sections 4 and 5 | Both | Step 2 |
+| 6 | **Audit log**: signed entries, sealed quiet periods, two keys, Timesketch export, configurable retention | Sections 4 and 5 | Both | Done ([design](design/2026-12-28-audit-timeline.md)) |
 | 7 | **Correlation**: unusual opening followed by an elevation, mapped to ATT&CK, exportable as Sigma rules | Two weak facts together are worth more than one strong score. Command classes already exist (ADR-0014) | Both | After step 2 |
 | 8 | **Coarse pointer zone** (for example a 3 by 3 grid), **encrypted application fingerprint** | First candidates for the fine mode; gain to be measured against strict | Fine | Step 4 |
 

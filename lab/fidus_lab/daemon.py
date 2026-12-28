@@ -37,6 +37,7 @@ from pathlib import Path
 from . import saved_model, vault
 from .analyze import SegmentReport
 from .attribution import BlindWatch, PhantomWatch, RemoteTimingWatch, attribute
+from .audit import Journal, modalities
 from .console import Console, publish_link, start
 from .context import ContextEvent, ContextTracker
 from .doubt import (
@@ -58,7 +59,7 @@ from .learning import MIN_GUESTS, Enrolled, Population, learning_curve
 from .opening import MIN_OPENINGS, Opening, OpeningWatch, Verdict, judge
 from .opening_learning import OpeningLearner
 from .overlay import best_overlay
-from .policy import decide
+from .policy import Outcome, decide
 from .privacy import SecretInputFilter
 from .registry import SanctionRegistry
 from .segment import LiveSegmenter, Segment
@@ -141,8 +142,12 @@ class Daemon:
                  params: CriteriaParams = CriteriaParams(),
                  history: History | None = None, model_path: Path | None = None,
                  snapshots: ModelSnapshots | None = None,
-                 population_path: Path | None = None) -> None:
+                 population_path: Path | None = None, journal: Journal | None = None) -> None:
         self.store = store
+        # The audit journal (fidus_lab.audit), if one was started here.
+        self.journal = journal
+        self._audited: dict = {}
+        self._audit_hour: list | None = None
         self.population_path = population_path
         self.history = history
         self.model_path = model_path
@@ -227,6 +232,7 @@ class Daemon:
                 self._drop_question()
                 self._stranger = None
                 self._new_session()
+                self._audit("guest_start")
             gid = self._guest.id
         self._publish_status()
         return {"guest": gid}
@@ -237,6 +243,7 @@ class Daemon:
             if g:
                 g.close()
                 self._new_session()
+                self._audit("guest_stop")
         self.console.state.set_guests(self.store.guests())
         self._publish_status()
         self._refit_now.set()
@@ -418,6 +425,7 @@ class Daemon:
             identity_p_impostor=d.p_impostor, identity_alarmed=d.alarmed,
             outcome=outcome, explanation=explain(d.contributions, channel="Identity"),
         )
+        self._audit_window(d, outcome is Outcome.ALERT and not d.alarmed, guest is not None)
         if d.alarmed and guest is None:
             # Never learn from a window the engine flagged (threat M10).
             self.store.exclude(seg)
@@ -511,6 +519,9 @@ class Daemon:
                   "next unlock", file=sys.stderr)
         elif answer == ME and self._stranger == qid:
             self._stranger = None
+        self._audit("answer", answer=answer)
+        if self._stranger == qid:
+            self._audit("paused")
         self._refresh_doubts()
         self._push_panel(force=True)
 
@@ -520,6 +531,75 @@ class Daemon:
             hours.append(self.console.state.live_hour)
         self._doubt_summary = summary(self.store.doubts(), hours)
         self._publish_status()
+
+    # --- audit journal ----------------------------------------------------------------
+
+    def _audit(self, kind: str, **fields) -> None:
+        if self.journal is None:
+            return
+        try:
+            self.journal.write(kind, **fields)
+        except Exception as e:  # noqa: BLE001  the live path must survive a full disk
+            print(f"fidus-daemon: audit entry lost ({kind}): {e!r}", file=sys.stderr)
+
+    def _audit_change(self, name: str, value: bool, yes: str, no: str) -> None:
+        """Write a state only when it changes."""
+        if self._audited.get(name, False) != value:
+            self._audited[name] = value
+            self._audit(yes if value else no)
+
+    def _audit_window(self, d, automation: bool, guest: bool) -> None:
+        """What one scored window changes: a doubt, its end, an alarm."""
+        if self.journal is None or not (guest or self._status.get("ready")):
+            return
+        sure = {"confidence": round(100 * d.confidence)}
+        if guest:
+            sure["guest"] = True
+        if d.alarmed:
+            self._audited["doubt"] = False
+            self._audit("alarm", weighed=modalities(self._rise_why), **sure)
+        elif d.p_impostor > ALERT_ABOVE and not self._audited.get("doubt"):
+            self._audited["doubt"] = True
+            self._audit("doubt", weighed=modalities(self._rise_why), **sure)
+        elif d.cumulative == 0 and self._audited.get("doubt"):
+            self._audited["doubt"] = False
+            self._audit("cleared", **sure)
+        if automation:
+            self._audit("automation", **sure)
+        if not guest:
+            hour = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H")
+            if self._audit_hour is not None and self._audit_hour[0] != hour:
+                self._close_audit_hour()
+            if self._audit_hour is None:
+                self._audit_hour = [hour, 0, 0.0]
+            self._audit_hour[1] += 1
+            self._audit_hour[2] += d.confidence
+
+    def _close_audit_hour(self) -> None:
+        if self._audit_hour is not None:
+            hour, n, total = self._audit_hour
+            self._audit_hour = None
+            self._audit("hour", hour=f"{hour}:00Z", confidence=round(100 * total / n))
+
+    def _tick_audit(self) -> None:
+        if self.journal is None:
+            return
+        self._audit_change("blind", self.phantom.active or self.blind.active, "blind",
+                           "sees_again")
+        if self._status.get("phase") != "starting":
+            ready = bool(self._status.get("ready"))
+            if self._audited.get("ready") != ready:
+                self._audited["ready"] = ready
+                self._audit("ready" if ready else "not_ready", once=("ready", ready))
+        # One mark a day, so that an end cut off shows as days without one.
+        day = dt.datetime.now(dt.timezone.utc).date()
+        if self._audited.get("day") != day:
+            self._audited["day"] = day
+            self._audit("running", once=("day", day.isoformat()))
+            try:
+                self.journal.prune()
+            except (OSError, ValueError) as e:
+                print(f"fidus-daemon: audit retention failed: {e!r}", file=sys.stderr)
 
     # --- openings -------------------------------------------------------------------
 
@@ -588,6 +668,8 @@ class Daemon:
         if not self.opening_learner.proof.stands:
             return
         v = self._judge_opening(op, closed=True)
+        if v.state == "unusual":
+            self._audit("opening", evidence_db=round(v.evidence_db))
         alarmed = False
         with self._lock:
             if self._engine is not None and v.contributions:
@@ -598,6 +680,7 @@ class Daemon:
                 alarmed = self._engine.add(v.evidence_db)
                 self._last_confidence = self._engine.confidence
         if alarmed:
+            self._audit("alarm", weighed=modalities(self._rise_why))
             self.store.exclude_span(op.start_us, op.end_us)
             self._ask(op.end_us)
         self._push_panel()
@@ -619,6 +702,7 @@ class Daemon:
             st["opening"] = self._opening_shown
             st["doubts"] = self._doubt_summary
             st["paused"] = self._stranger is not None
+            st["audit"] = self.journal is not None
             st["blind"] = self.blind.describe() if self.blind.active else None
         self.console.state.set_status(st)
 
@@ -757,6 +841,7 @@ class Daemon:
             self.console.state.set_learning(self.history.load_learning())
             self.console.state.set_history(self.history.load())
         self._refresh_doubts()
+        self._audit("start")
         self._new_session()
         if session_just_started():
             self._start_opening(now_us(), None)
@@ -786,6 +871,7 @@ class Daemon:
                     self._take(rr)
                 self._tick_openings()
                 self._tick_questions()
+                self._tick_audit()
                 closed = self.segmenter.tick(now_us() - self.secrets.delay_us)
                 if closed is not None:
                     self._close(closed)
@@ -808,6 +894,8 @@ class Daemon:
                     self._guest.close()
             if self.history is not None:
                 self.history.flush()
+            self._close_audit_hour()
+            self._audit("stop")
             self.overlay.set_status("off", 0, force=True)
 
 
@@ -1019,11 +1107,13 @@ def main(argv: list[str]) -> int:
     # take the same way out as Ctrl-C, so the trace is flushed and the
     # indicator turns off at once instead of after its heartbeat.
     signal.signal(signal.SIGTERM, _terminate)
+    journal = Journal(data)
     history = History(Path(args.data), retention_days=args.retention_days)
     snapshots = ModelSnapshots(Path(args.data), retention_days=args.retention_days)
     daemon = Daemon(store, cmd, console, history=history,
                     model_path=Path(args.data) / "model.json", snapshots=snapshots,
-                    population_path=Path(args.data) / "population.json")
+                    population_path=Path(args.data) / "population.json",
+                    journal=journal if journal.exists else None)
     if not args.no_questions:
         try:
             daemon.asker = NotificationAsker(lambda qid, a: daemon._answers.put((qid, a)))
