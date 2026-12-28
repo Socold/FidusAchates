@@ -58,5 +58,5 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest ruff cryptography
       - name: Lint (ruff)
-        run: cd lab && ruff check .
+        run: cd lab && ruff check --config ruff.toml . ../research/figures ../site
       - run: cd lab && python3 -m pytest
