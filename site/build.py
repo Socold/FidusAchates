@@ -379,7 +379,7 @@ def home(pages: dict) -> str:
 <dl class="kpi">{kpi}</dl>
 <p>{page.inline(rep['summary']['What it means'])}</p></section>
 <h2 id="articles">Articles</h2>
-<p>Each one opens with a single A4 page holding the essentials, followed by the full study. Dates are those of the studies; the <a href="timeline/">timeline</a> follows the project from its first notes.</p>
+<p>Each one opens with a single A4 page holding the essentials, followed by the full study. Dates are those of the studies; the <a href="timeline/">timeline</a> lists the studies in order.</p>
 <ol class="list">{cards}</ol>
 <h2 id="principles">How this research is done</h2>
 <ul>
