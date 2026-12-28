@@ -75,9 +75,10 @@ pre{overflow-x:auto;background:var(--soft);padding:1rem;font-size:.875rem;line-h
 @page{size:A4;margin:16mm;@bottom-center{content:counter(page);font:400 9pt system-ui,sans-serif;color:#555}}
 @page sheet{margin:0;@bottom-center{content:none}}
 @media print{
+:root{--serif:"Noto Serif",serif;--sans:"Noto Sans",sans-serif;--mono:"Noto Sans Mono",monospace}.lf{font-family:var(--sans)!important}
 body{font-size:10.5pt;line-height:1.45}
 .top,.end,.skip,.toc,.sheet .share,details,#figure-data{display:none}
-.sheet{page:sheet;width:210mm;break-after:page}
+.sheet{page:sheet;width:210mm;font-size:10.3pt;break-after:page}
 .full{max-width:none;padding:0}.full h2.start{border:0;padding:0}
 .full h2{font-size:14pt;margin:7mm 0 2mm}.full h3{font-size:11.5pt}h2,h3{break-after:avoid}figure,tr{break-inside:avoid}
 }
