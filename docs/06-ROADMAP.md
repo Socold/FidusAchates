@@ -287,6 +287,8 @@ nature of the tool from an observer to something that can stand in the user's
 way, so it needs its own decision, its own threat model, and numbers that do
 not exist yet.
 
+**Status**: a first step without any coercion is in place, a question on each alarm that measures how often it is wrong. The planned sequence and its conditions are in [Lifting a doubt](design/2026-12-28-lifting-a-doubt.md).
+
 **The idea.** When the doubt is strong enough, do not just show a red square:
 challenge the person at the keyboard, and lift the doubt or lock the session.
 

@@ -131,6 +131,11 @@ class IdentityEngine:
         return alarmed
 
     @property
+    def suspicion(self) -> float:
+        """Evidence gathered towards the next alarm, 0 when there is none."""
+        return self._cusum.s
+
+    @property
     def confidence(self) -> float:
         return self._confidence()
 

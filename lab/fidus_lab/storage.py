@@ -136,24 +136,80 @@ class Store:
 
     def exclude(self, seg: Segment, today: dt.date | None = None) -> None:
         """Keep a flagged window out of every future enrolment."""
+        self.exclude_span(seg.start_us, seg.end_us, today)
+
+    def exclude_span(self, start_us: int, end_us: int, today: dt.date | None = None) -> None:
         day = (today or dt.date.today()).isoformat()
         fd = os.open(self.root / "excluded.jsonl", os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
         with os.fdopen(fd, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"d": day, "s": seg.start_us, "e": seg.end_us}) + "\n")
+            fh.write(json.dumps({"d": day, "s": start_us, "e": end_us}) + "\n")
 
     # --- openings --------------------------------------------------------------
 
-    def _unlocks(self) -> list[dict] | None:
-        """The unlock marks; None when the file is there but does not open,
-        so that nothing is written over it."""
-        p = self.root / "unlocks.json"
+    def _sealed_list(self, name: str, keys: set[str]) -> list[dict] | None:
+        """The entries of a small sealed file; None when it is there but does
+        not open, so that nothing is written over it."""
+        p = self.root / name
         if not p.exists():
             return []
         try:
-            marks = json.loads(vault.read_bytes(p).decode("utf-8"))
+            entries = json.loads(vault.read_bytes(p).decode("utf-8"))
         except (OSError, ValueError):
             return None
-        return [m for m in marks if isinstance(m, dict) and {"d", "t", "a"} <= m.keys()]
+        return [m for m in entries if isinstance(m, dict) and keys <= m.keys()]
+
+    def _write_list(self, name: str, entries: list[dict]) -> None:
+        vault.write_bytes(self.root / name, json.dumps(entries).encode("utf-8"))
+
+    def _prune_list(self, name: str, entries: list[dict] | None, cutoff: dt.date) -> bool:
+        keep = [m for m in entries or [] if dt.date.fromisoformat(m["d"]) >= cutoff]
+        if len(keep) == len(entries or []):
+            return False
+        self._write_list(name, keep)
+        return True
+
+    # --- questions (fidus_lab.doubt) --------------------------------------------
+
+    def _doubts(self) -> list[dict] | None:
+        return self._sealed_list("doubts.json", {"id", "d", "w", "s", "e", "why"})
+
+    def doubts(self) -> list[dict]:
+        """The questions asked on an alarm, oldest first, with their answers."""
+        return self._doubts() or []
+
+    def add_doubt(self, qid: str, start_us: int, end_us: int, why: dict[str, float],
+                  now: dt.datetime | None = None) -> None:
+        now = now or dt.datetime.now()
+        with self._marks_lock:
+            doubts = self._doubts()
+            if doubts is None:
+                return
+            doubts.append({"id": qid, "d": now.date().isoformat(),
+                           "w": now.isoformat(timespec="minutes"),
+                           "s": start_us, "e": end_us, "why": why, "a": None})
+            self._write_list("doubts.json", doubts)
+
+    def answer_doubt(self, qid: str, answer: str, until_us: int | None = None) -> bool:
+        """Record an answer, or change it. "Someone else" keeps the whole span
+        out of enrolment, up to `until_us`: the suspicion rose over several
+        windows and only the last one was flagged. "Me" gives back the flagged
+        windows of the span (see `_excluded`)."""
+        with self._marks_lock:
+            doubts = self._doubts() or []
+            d = next((x for x in doubts if x["id"] == qid), None)
+            if d is None:
+                return False
+            d["a"] = answer
+            d["e"] = max(d["e"], until_us or 0)
+            self._write_list("doubts.json", doubts)
+        if answer == "other":
+            self.exclude_span(d["s"], d["e"], dt.date.fromisoformat(d["d"]))
+        return True
+
+    # --- unlock marks -----------------------------------------------------------
+
+    def _unlocks(self) -> list[dict] | None:
+        return self._sealed_list("unlocks.json", {"d", "t", "a"})
 
     def mark_unlock(self, at_us: int, away_us: int | None, today: dt.date | None = None) -> None:
         """Remember when the screen was unlocked (monotonic clock) and after
@@ -167,7 +223,7 @@ class Store:
                 return
             marks.append({"d": day, "t": at_us, "a": away_us})
             marks.sort(key=lambda m: m["d"])
-            vault.write_bytes(self.root / "unlocks.json", json.dumps(marks).encode("utf-8"))
+            self._write_list("unlocks.json", marks)
 
     def load_openings(self, marks: list[tuple] | None = None) -> list[Opening]:
         """My past openings, oldest first, from the stored marks or from the
@@ -208,16 +264,8 @@ class Store:
                 out.append(op)
         return runs, context, out, spans
 
-    def _prune_unlocks(self, cutoff: dt.date) -> bool:
-        with self._marks_lock:
-            marks = self._unlocks() or []
-            keep = [m for m in marks if dt.date.fromisoformat(m["d"]) >= cutoff]
-            if len(keep) == len(marks):
-                return False
-            vault.write_bytes(self.root / "unlocks.json", json.dumps(keep).encode("utf-8"))
-            return True
-
     def _excluded(self) -> dict[str, list[tuple[int, int]]]:
+        """Flagged spans per day, but for those I said were me."""
         out: dict[str, list[tuple[int, int]]] = {}
         p = self.root / "excluded.jsonl"
         if p.exists():
@@ -227,6 +275,10 @@ class Store:
                     out.setdefault(d["d"], []).append((int(d["s"]), int(d["e"])))
                 except (ValueError, KeyError, TypeError):
                     continue
+        for d in self.doubts():
+            if d.get("a") == "me" and d["d"] in out:
+                out[d["d"]] = [(b, e) for b, e in out[d["d"]]
+                               if not (d["s"] <= b and e <= d["e"])]
         return out
 
     # --- guests ---------------------------------------------------------------
@@ -346,8 +398,11 @@ class Store:
                     removed.append(p)
         if self._prune_excluded(cutoff):
             removed.append(self.root / "excluded.jsonl")
-        if self._prune_unlocks(cutoff):
-            removed.append(self.root / "unlocks.json")
+        with self._marks_lock:
+            for name, entries in (("unlocks.json", self._unlocks()),
+                                  ("doubts.json", self._doubts())):
+                if self._prune_list(name, entries, cutoff):
+                    removed.append(self.root / name)
         for d in self.guests():
             if dt.date.fromisoformat(d["day"]) < cutoff:
                 self.delete_guest(d["id"])
