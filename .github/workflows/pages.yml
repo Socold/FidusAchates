@@ -4,13 +4,15 @@ on:
   push:
     branches: [main]
     paths: ["research/**", "site/**", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["research/**", "site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -35,6 +37,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
