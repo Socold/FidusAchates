@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" class="lf" role="img" aria-label="Mean equal error rate with 95 % bootstrap intervals over subjects, on CMU and Balabit"><style>
-.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" class="lf" role="img" aria-label="Mean equal error rate with 95% bootstrap intervals over subjects, on CMU and Balabit"><style>
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
 .lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
-.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
 .lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
 .lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
@@ -29,35 +28,35 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <line x1="338.6" y1="55" x2="338.6" y2="65" class="s-soft" stroke-width="2"/>
 <line x1="372.79" y1="55" x2="372.79" y2="65" class="s-soft" stroke-width="2"/>
 <circle cx="354.78" cy="60" r="5" class="f-ink" stroke-width="0"/>
-<rect x="343.78" y="49" width="22" height="22" class="hit"><title>Scaled Manhattan, 31 features: EER 0.096, 95 % CI 0.078 to 0.116</title></rect>
+<rect x="343.78" y="49" width="22" height="22" class="hit"><title>Scaled Manhattan, 31 features: EER 0.096, 95% CI 0.078 to 0.116</title></rect>
 <text x="382.79" y="64" class="v halo">0.096</text>
 <text x="258" y="97" text-anchor="end" class="n">Scaled Manhattan, pooled classes</text>
 <path d="M359.14 93 L400.04 93" class="line s-soft"/>
 <line x1="359.14" y1="88" x2="359.14" y2="98" class="s-soft" stroke-width="2"/>
 <line x1="400.04" y1="88" x2="400.04" y2="98" class="s-soft" stroke-width="2"/>
 <circle cx="378.56" cy="93" r="5" class="f-ink" stroke-width="0"/>
-<rect x="367.56" y="82" width="22" height="22" class="hit"><title>Scaled Manhattan, pooled classes: EER 0.122, 95 % CI 0.101 to 0.146</title></rect>
+<rect x="367.56" y="82" width="22" height="22" class="hit"><title>Scaled Manhattan, pooled classes: EER 0.122, 95% CI 0.101 to 0.146</title></rect>
 <text x="410.04" y="97" class="v halo">0.122</text>
 <text x="258" y="130" text-anchor="end" class="n">Keystroke expert, true digraphs</text>
 <path d="M352.86 126 L392.61 126" class="line s-soft"/>
 <line x1="352.86" y1="121" x2="352.86" y2="131" class="s-soft" stroke-width="2"/>
 <line x1="392.61" y1="121" x2="392.61" y2="131" class="s-soft" stroke-width="2"/>
 <circle cx="372.14" cy="126" r="5" class="f-ink" stroke-width="0"/>
-<rect x="361.14" y="115" width="22" height="22" class="hit"><title>Keystroke expert, true digraphs: EER 0.115, 95 % CI 0.094 to 0.138</title></rect>
+<rect x="361.14" y="115" width="22" height="22" class="hit"><title>Keystroke expert, true digraphs: EER 0.115, 95% CI 0.094 to 0.138</title></rect>
 <text x="402.61" y="130" class="v halo">0.115</text>
 <text x="258" y="163" text-anchor="end" class="n">Keystroke expert, digraph classes</text>
 <path d="M362.76 159 L406.57 159" class="line s-soft"/>
 <line x1="362.76" y1="154" x2="362.76" y2="164" class="s-soft" stroke-width="2"/>
 <line x1="406.57" y1="154" x2="406.57" y2="164" class="s-soft" stroke-width="2"/>
 <circle cx="384.34" cy="159" r="5" class="f-ink" stroke-width="0"/>
-<rect x="373.34" y="148" width="22" height="22" class="hit"><title>Keystroke expert, digraph classes: EER 0.129, 95 % CI 0.105 to 0.153</title></rect>
+<rect x="373.34" y="148" width="22" height="22" class="hit"><title>Keystroke expert, digraph classes: EER 0.129, 95% CI 0.105 to 0.153</title></rect>
 <text x="416.57" y="163" class="v halo">0.129</text>
 <text x="258" y="196" text-anchor="end" class="n">Same, before the hold-pairing fix</text>
 <path d="M433.56 192 L497.26 192" class="line s-soft"/>
 <line x1="433.56" y1="187" x2="433.56" y2="197" class="s-soft" stroke-width="2"/>
 <line x1="497.26" y1="187" x2="497.26" y2="197" class="s-soft" stroke-width="2"/>
 <circle cx="465.52" cy="192" r="5" class="f-ink" stroke-width="0"/>
-<rect x="454.52" y="181" width="22" height="22" class="hit"><title>Same, before the hold-pairing fix: EER 0.218, 95 % CI 0.183 to 0.254</title></rect>
+<rect x="454.52" y="181" width="22" height="22" class="hit"><title>Same, before the hold-pairing fix: EER 0.218, 95% CI 0.183 to 0.254</title></rect>
 <text x="507.26" y="196" class="v halo">0.218</text>
 <text x="12" y="227" class="cap">Balabit, n = 10 people</text>
 <text x="258" y="251" text-anchor="end" class="n">Pointer expert, 1 segment</text>
@@ -65,20 +64,20 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <line x1="545.84" y1="242" x2="545.84" y2="252" class="s-soft" stroke-width="2"/>
 <line x1="664.1" y1="242" x2="664.1" y2="252" class="s-soft" stroke-width="2"/>
 <circle cx="609.08" cy="247" r="5" class="f-ink" stroke-width="0"/>
-<rect x="598.08" y="236" width="22" height="22" class="hit"><title>Pointer expert, 1 segment: EER 0.377, 95 % CI 0.307 to 0.438</title></rect>
+<rect x="598.08" y="236" width="22" height="22" class="hit"><title>Pointer expert, 1 segment: EER 0.377, 95% CI 0.307 to 0.438</title></rect>
 <text x="674.1" y="251" class="v halo">0.377</text>
 <text x="258" y="284" text-anchor="end" class="n">Pointer expert, 5 segments</text>
 <path d="M467.8 280 L621.9 280" class="line s-soft"/>
 <line x1="467.8" y1="275" x2="467.8" y2="285" class="s-soft" stroke-width="2"/>
 <line x1="621.9" y1="275" x2="621.9" y2="285" class="s-soft" stroke-width="2"/>
 <circle cx="548.51" cy="280" r="5" class="f-ink" stroke-width="0"/>
-<rect x="537.51" y="269" width="22" height="22" class="hit"><title>Pointer expert, 5 segments: EER 0.310, 95 % CI 0.221 to 0.391</title></rect>
+<rect x="537.51" y="269" width="22" height="22" class="hit"><title>Pointer expert, 5 segments: EER 0.310, 95% CI 0.221 to 0.391</title></rect>
 <text x="631.9" y="284" class="v halo">0.310</text>
 <text x="258" y="317" text-anchor="end" class="n">Pointer expert, whole session</text>
 <path d="M440.39 313 L610.51 313" class="line s-soft"/>
 <line x1="440.39" y1="308" x2="440.39" y2="318" class="s-soft" stroke-width="2"/>
 <line x1="610.51" y1="308" x2="610.51" y2="318" class="s-soft" stroke-width="2"/>
 <circle cx="526.63" cy="313" r="5" class="f-ink" stroke-width="0"/>
-<rect x="515.63" y="302" width="22" height="22" class="hit"><title>Pointer expert, whole session: EER 0.286, 95 % CI 0.191 to 0.379</title></rect>
+<rect x="515.63" y="302" width="22" height="22" class="hit"><title>Pointer expert, whole session: EER 0.286, 95% CI 0.191 to 0.379</title></rect>
 <text x="620.51" y="317" class="v halo">0.286</text>
-<text x="494" y="362" text-anchor="middle" class="cap">EQUAL ERROR RATE · 0.5 IS CHANCE</text></svg>
+<text x="494" y="362" text-anchor="middle" class="cap">Equal error rate (0.5 is chance)</text></svg>

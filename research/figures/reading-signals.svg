@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 338" class="lf" role="img" aria-label="Mean and worst-user error rate of each reading-habit signal on Balabit"><style>
-.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
 .lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
-.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
 .lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
 .lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
@@ -208,6 +207,6 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <text x="720" y="294" text-anchor="middle">1.0</text>
 <circle cx="202" cy="20" r="5" class="f-ink" stroke-width="0"/>
 <text x="214" y="24">mean over users</text>
-<circle cx="334" cy="20" r="5" class="f-bg s-ink" stroke-width="2"/>
-<text x="346" y="24">worst user</text>
-<text x="458" y="324" text-anchor="middle" class="cap">EER OVER TEN EPISODES · ONE BEAD = 0.01</text></svg>
+<circle cx="390" cy="20" r="5" class="f-bg s-ink" stroke-width="2"/>
+<text x="402" y="24">worst user</text>
+<text x="458" y="324" text-anchor="middle" class="cap">EER over ten episodes (one dot = 0.01)</text></svg>

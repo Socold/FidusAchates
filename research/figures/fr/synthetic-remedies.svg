@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" class="lf" role="img"><style>
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
+.lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
+.lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+.lf .s-ink{stroke:var(--ink)}.lf .s-data{stroke:var(--data)}.lf .s-soft{stroke:var(--soft)}
+.lf .f-ink{fill:var(--ink)}.lf .f-data{fill:var(--data)}.lf .f-soft{fill:var(--soft)}.lf .f-bg{fill:var(--bg)}
+.lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
+</style><rect width="760" height="330" class="bg"/><text x="14" y="22" class="v">Imposteur proche détecté, %</text>
+<text x="14" y="39">1 barre = 2 % des 60 sessions</text>
+<line x1="14" y1="271" x2="244" y2="271" class="floor"/>
+<text x="52" y="259" text-anchor="middle" class="halo">0</text>
+<text x="52" y="288" text-anchor="middle">avant</text>
+<rect x="2" y="50" width="100" height="242" class="hit"><title>avant: imposteur proche détecté, % 0</title></rect>
+<line x1="122" y1="268" x2="182" y2="268" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="264.46" x2="182" y2="264.46" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="260.92" x2="182" y2="260.92" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="257.38" x2="182" y2="257.38" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="253.85" x2="182" y2="253.85" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="250.31" x2="182" y2="250.31" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="246.77" x2="182" y2="246.77" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="243.23" x2="182" y2="243.23" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="239.69" x2="182" y2="239.69" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="236.15" x2="182" y2="236.15" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="232.62" x2="182" y2="232.62" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="229.08" x2="182" y2="229.08" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="225.54" x2="182" y2="225.54" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="222" x2="182" y2="222" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="218.46" x2="182" y2="218.46" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="214.92" x2="182" y2="214.92" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="211.38" x2="182" y2="211.38" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="207.85" x2="182" y2="207.85" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="204.31" x2="182" y2="204.31" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="200.77" x2="182" y2="200.77" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="197.23" x2="182" y2="197.23" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="193.69" x2="182" y2="193.69" class="s-ink" stroke-width="1.77"/>
+<line x1="122" y1="190.15" x2="182" y2="190.15" class="s-ink" stroke-width="1.77"/>
+<text x="152" y="181.15" text-anchor="middle" class="v halo">47</text>
+<text x="152" y="288" text-anchor="middle" class="v">après</text>
+<rect x="102" y="50" width="100" height="242" class="hit"><title>après: imposteur proche détecté, % 47</title></rect>
+<text x="264" y="22" class="v">Imposteur mixte détecté, %</text>
+<text x="264" y="39">1 barre = 2 % des 60 sessions</text>
+<line x1="264" y1="271" x2="494" y2="271" class="floor"/>
+<text x="302" y="259" text-anchor="middle" class="halo">0</text>
+<text x="302" y="288" text-anchor="middle">avant</text>
+<rect x="252" y="50" width="100" height="242" class="hit"><title>avant: imposteur mixte détecté, % 0</title></rect>
+<line x1="372" y1="268" x2="432" y2="268" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="264.46" x2="432" y2="264.46" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="260.92" x2="432" y2="260.92" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="257.38" x2="432" y2="257.38" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="253.85" x2="432" y2="253.85" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="250.31" x2="432" y2="250.31" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="246.77" x2="432" y2="246.77" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="243.23" x2="432" y2="243.23" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="239.69" x2="432" y2="239.69" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="236.15" x2="432" y2="236.15" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="232.62" x2="432" y2="232.62" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="229.08" x2="432" y2="229.08" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="225.54" x2="432" y2="225.54" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="222" x2="432" y2="222" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="218.46" x2="432" y2="218.46" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="214.92" x2="432" y2="214.92" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="211.38" x2="432" y2="211.38" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="207.85" x2="432" y2="207.85" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="204.31" x2="432" y2="204.31" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="200.77" x2="432" y2="200.77" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="197.23" x2="432" y2="197.23" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="193.69" x2="432" y2="193.69" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="190.15" x2="432" y2="190.15" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="186.62" x2="432" y2="186.62" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="183.08" x2="432" y2="183.08" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="179.54" x2="432" y2="179.54" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="176" x2="432" y2="176" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="172.46" x2="432" y2="172.46" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="168.92" x2="432" y2="168.92" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="165.38" x2="432" y2="165.38" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="161.85" x2="432" y2="161.85" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="158.31" x2="432" y2="158.31" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="154.77" x2="432" y2="154.77" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="151.23" x2="432" y2="151.23" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="147.69" x2="432" y2="147.69" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="144.15" x2="432" y2="144.15" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="140.62" x2="432" y2="140.62" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="137.08" x2="432" y2="137.08" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="133.54" x2="432" y2="133.54" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="130" x2="432" y2="130" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="126.46" x2="432" y2="126.46" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="122.92" x2="432" y2="122.92" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="119.38" x2="432" y2="119.38" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="115.85" x2="432" y2="115.85" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="112.31" x2="432" y2="112.31" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="108.77" x2="432" y2="108.77" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="105.23" x2="432" y2="105.23" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="101.69" x2="432" y2="101.69" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="98.15" x2="432" y2="98.15" class="s-ink" stroke-width="1.77"/>
+<line x1="372" y1="94.62" x2="432" y2="94.62" class="s-ink" stroke-width="1.77"/>
+<text x="402" y="85.62" text-anchor="middle" class="v halo">100</text>
+<text x="402" y="288" text-anchor="middle" class="v">après</text>
+<rect x="352" y="50" width="100" height="242" class="hit"><title>après: imposteur mixte détecté, % 100</title></rect>
+<text x="514" y="22" class="v">Fausses alarmes, %</text>
+<text x="514" y="39">1 barre = 2 % des 60 sessions</text>
+<line x1="514" y1="271" x2="744" y2="271" class="floor"/>
+<text x="552" y="259" text-anchor="middle" class="halo">0</text>
+<text x="552" y="288" text-anchor="middle">avant</text>
+<rect x="502" y="50" width="100" height="242" class="hit"><title>avant: fausses alarmes, % 0</title></rect>
+<text x="652" y="259" text-anchor="middle" class="v halo">0</text>
+<text x="652" y="288" text-anchor="middle" class="v">après</text>
+<rect x="602" y="50" width="100" height="242" class="hit"><title>après: fausses alarmes, % 0</title></rect>
+<text x="380" y="318" text-anchor="middle" class="cap">Remède : mélange par signal (gauche), un gabarit par régime (milieu). Données synthétiques.</text></svg>

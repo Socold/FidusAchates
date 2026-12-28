@@ -339,6 +339,8 @@ These items are not "planned for later": they are outside the project.
 
 **PolyForm Noncommercial 1.0.0.** Reading, modifying, redistributing and using the project are permitted for **research, study and teaching**. **Commercial use is prohibited.** All commercial rights are reserved to the author, who keeps the option of relicensing later.
 
+The texts, figures and results of [research](research) are under **CC BY-NC-SA 4.0**: they can be quoted, shared and adapted for research and teaching, with attribution, without commercial use, under the same licence ([details](research/LICENSE.md)).
+
 The term "open source" in the sense of the Open Source Initiative does not apply, a field-of-use restriction being incompatible with criterion 6 of the OSI definition. The project therefore describes itself as **source-available** and as an **open research project**. See [ADR-0002](docs/adr/0002-noncommercial-licence.md).
 
 ## Sources and prior work

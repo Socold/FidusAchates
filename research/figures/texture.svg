@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" class="lf" role="img" aria-label="Detection error against the number of consecutive attempts, for five forgers"><style>
-.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
 .lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
-.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
 .lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
 .lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
@@ -96,4 +95,4 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <rect x="549" y="297" width="22" height="22" class="hit"><title>stolen template, 50 attempts: EER 0.010</title></rect>
 <text x="580" y="314" class="v">0.01</text>
 <text x="612" y="314" class="n">stolen template</text>
-<text x="310" y="354" text-anchor="middle" class="cap">CONSECUTIVE ATTEMPTS IN THE WINDOW (LOG SCALE)</text></svg>
+<text x="310" y="354" text-anchor="middle" class="cap">Consecutive attempts in the window (log scale)</text></svg>

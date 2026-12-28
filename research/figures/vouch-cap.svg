@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" class="lf" role="img" aria-label="Effect of the vouching cap on false alarms, simulated impostors caught and guest sessions alarmed"><style>
-.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
 .lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
-.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
 .lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
 .lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
@@ -12,7 +11,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 .lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
 </style><rect width="760" height="330" class="bg"/><text x="14" y="22" class="v">False alarms per hour</text>
-<text x="14" y="39">1 rung = 0.1</text>
+<text x="14" y="39">1 bar = 0.1</text>
 <line x1="14" y1="271" x2="244" y2="271" class="floor"/>
 <line x1="22" y1="268" x2="42" y2="268" class="s-soft" stroke-width="1.77"/>
 <line x1="22" y1="264.46" x2="42" y2="264.46" class="s-soft" stroke-width="1.77"/>
@@ -207,7 +206,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <text x="224" y="288" text-anchor="middle">0</text>
 <rect x="208" y="50" width="32" height="242" class="hit"><title>0: false alarms per hour 5.2</title></rect>
 <text x="264" y="22" class="v">Simulated impostors caught, %</text>
-<text x="264" y="39">1 rung = 1 %</text>
+<text x="264" y="39">1 bar = 1%</text>
 <line x1="264" y1="271" x2="494" y2="271" class="floor"/>
 <line x1="272" y1="268" x2="292" y2="268" class="s-soft" stroke-width="1.77"/>
 <line x1="272" y1="264.46" x2="292" y2="264.46" class="s-soft" stroke-width="1.77"/>
@@ -442,7 +441,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <text x="474" y="288" text-anchor="middle">0</text>
 <rect x="458" y="50" width="32" height="242" class="hit"><title>0: simulated impostors caught, % 50</title></rect>
 <text x="514" y="22" class="v">Guest sessions alarmed, of 6</text>
-<text x="514" y="39">1 rung = 1 session</text>
+<text x="514" y="39">1 bar = 1 session</text>
 <line x1="514" y1="271" x2="744" y2="271" class="floor"/>
 <text x="532" y="259" text-anchor="middle" class="halo">0</text>
 <text x="532" y="288" text-anchor="middle">none</text>
@@ -479,4 +478,4 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <text x="724" y="105.67" text-anchor="middle" class="halo">6</text>
 <text x="724" y="288" text-anchor="middle">0</text>
 <rect x="708" y="50" width="32" height="242" class="hit"><title>0: guest sessions alarmed, of 6 6</title></rect>
-<text x="380" y="318" text-anchor="middle" class="cap">CAP ON THE EVIDENCE A SELF-REFERENCE MAY GIVE TO THE OWNER, IN DB · DARK = VALUE RETAINED</text></svg>
+<text x="380" y="318" text-anchor="middle" class="cap">Cap on the evidence in favour of the owner, in dB (dark: value retained)</text></svg>

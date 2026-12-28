@@ -11,6 +11,9 @@ The visual grammar (barcode lollipop, hairline line, plumb scatter, tick rows,
 rung bars, dumbbell queue) and the "porcelain" palette are adapted from
 Lieflat Charts, https://github.com/larashero3-dotcom/lieflat-charts, under the
 PolyForm Noncommercial License 1.0.0; see THIRD_PARTY_NOTICES.md.
+
+The French figures (`fr/`) are the same drawings with their words replaced: a
+word without a translation stops the build.
 """
 
 from __future__ import annotations
@@ -19,20 +22,20 @@ import argparse
 import json
 import math
 import random
+import re
 import sys
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, unescape
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parent / "results"
 W = 760
 
 STYLE = """
-.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
 .lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
-.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
 .lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
 .lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
@@ -50,7 +53,7 @@ def load(name: str, file: str = "metrics.json") -> dict:
 # --- statistics -------------------------------------------------------------------
 
 def bootstrap_mean(values: list[float], seed: int = 20261228, n: int = 10_000) -> tuple[float, float]:
-    """95 % percentile interval of the mean, resampling the subjects."""
+    """95% percentile interval of the mean, resampling the subjects."""
     rng = random.Random(seed)
     k = len(values)
     means = sorted(sum(values[int(rng.random() * k)] for _ in range(k)) / k for _ in range(n))
@@ -107,7 +110,7 @@ def _kw(kw: dict) -> str:
 
 
 def pct(x: float, d: int = 0) -> str:
-    return f"{100 * x:.{d}f} %"
+    return f"{100 * x:.{d}f}%"
 
 
 # --- figures ----------------------------------------------------------------------
@@ -137,7 +140,6 @@ def pipeline():
         s.text(x, 188, a, "v", "middle")
         s.text(x, 207, b, "cap", "middle")
         s.text(x, 224, c, "cap", "middle")
-    s.text(12, 22, "ONE EVENT, FROM THE DEVICE TO A DECISION", "cap")
     return s.render(), None
 
 
@@ -162,7 +164,7 @@ def _eer_rows():
 
 def eer_intervals():
     rows = _eer_rows()
-    s = Svg(372, "Mean equal error rate with 95 % bootstrap intervals over subjects, on CMU and Balabit")
+    s = Svg(372, "Mean equal error rate with 95% bootstrap intervals over subjects, on CMU and Balabit")
     x0, x1 = 268, 720
 
     def X(v):
@@ -181,11 +183,11 @@ def eer_intervals():
         s.path([(X(lo), y), (X(hi), y)], "s-soft")
         for e in (lo, hi):
             s.line(X(e), y - 5, X(e), y + 5, "s-soft", stroke_width=2)
-        s.dot(X(mean), y, 5, "ink", tip=f"{name}: EER {mean:.3f}, 95 % CI {lo:.3f} to {hi:.3f}")
+        s.dot(X(mean), y, 5, "ink", tip=f"{name}: EER {mean:.3f}, 95% CI {lo:.3f} to {hi:.3f}")
         s.text(X(hi) + 10, y + 4, f"{mean:.3f}", "v halo")
         y += 33
-    s.text((x0 + x1) / 2, 362, "EQUAL ERROR RATE · 0.5 IS CHANCE", "cap", "middle")
-    table = [["Corpus", "Detector", "People", "Mean EER", "95 % CI", "Worst person"]]
+    s.text((x0 + x1) / 2, 362, "Equal error rate (0.5 is chance)", "cap", "middle")
+    table = [["Corpus", "Detector", "People", "Mean EER", "95% CI", "Worst person"]]
     table += [[c, n, k, f"{m:.3f}", f"{lo:.3f} to {hi:.3f}", f"{w:.3f}"] for c, n, k, m, lo, hi, w in rows]
     return s.render(), table
 
@@ -213,10 +215,10 @@ def cmu_subjects():
         s.dot(x, Y(v), 5 if big else 3.4, "ink" if big else "data")
         s.hit(x - step / 2, top, step, base - top, f"Subject {name}: EER {v:.3f}")
     s.line(44, Y(d["mean"]), 744, Y(d["mean"]), "ref")
-    s.text(52, Y(d["mean"]) - 8, f"mean {d['mean']:.3f} · published {m['published_eer_scaled_manhattan']:.3f}", "n halo")
+    s.text(52, Y(d["mean"]) - 8, f"mean {d['mean']:.3f}, published {m['published_eer_scaled_manhattan']:.3f}", "n halo")
     s.text(54, Y(rows[0][1]) - 12, f"{rows[0][1]:.3f}", "v halo", "middle")
     s.text(54 + 50 * step, Y(rows[-1][1]) - 12, f"{rows[-1][1]:.3f}", "v halo", "middle")
-    s.text(394, 306, "ONE STEM = ONE SUBJECT, SORTED BY ERROR", "cap", "middle")
+    s.text(394, 306, "One line per person, sorted by error", "cap", "middle")
     return s.render(), [["Subject", "EER"]] + [[a, f"{b:.4f}"] for a, b in rows]
 
 
@@ -243,7 +245,7 @@ def kloak_averaging():
         s.text(X(k), base + 33, f"{11 * k} keys", "cap", "middle")
     chance = 1 / 51
     s.line(48, Y(chance), 592, Y(chance), "ref")
-    s.text(600, Y(chance) + 4, "chance, 2 %")
+    s.text(600, Y(chance) + 4, "chance, 2%")
     for delay, tone, hollow, name in (("0ms", "ink", False, "no kloak"), ("100ms", "data", True, "100 ms (default)"),
                                       ("200ms", "soft", False, "200 ms")):
         pts = [(int(k[1:]), m[delay]["aware"][k]["identification"]) for k in ks]
@@ -252,7 +254,7 @@ def kloak_averaging():
             s.dot(X(k), Y(v), 4.5, tone, hollow, f"{name}, {11 * k} keys: {pct(v, 1)} identified")
         s.text(600, Y(pts[-1][1]) + 4, pct(pts[-1][1]), "v")
         s.text(638, Y(pts[-1][1]) + 4, name, "n")
-    s.text(320, 344, "REPETITIONS AVERAGED BY THE OBSERVER", "cap", "middle")
+    s.text(320, 344, "Repetitions averaged by the observer", "cap", "middle")
     table = [["Maximum delay"] + [f"{11 * int(k[1:])} keys" for k in ks]]
     table += [[d.replace("ms", " ms")] + [pct(m[d]["aware"][k]["identification"], 1) for k in ks] for d in m]
     return s.render(), table
@@ -291,18 +293,18 @@ def buffers():
         if name in skip:
             continue
         if name == "no defence":
-            s.text(X(ms), Y(v) - 13, f"{name} · {pct(v)}", "n halo")
+            s.text(X(ms), Y(v) - 13, f"{name}, {pct(v)}", "n halo")
         elif name == "clock 250 ms":
-            s.text(X(ms) + 12, Y(v) + 15, f"{name} · {pct(v)}", "n halo")
+            s.text(X(ms) + 12, Y(v) + 15, f"{name}, {pct(v)}", "n halo")
         elif name == "slowest donor":
-            s.text(X(ms), Y(v) - 12, f"{name} · {pct(v)}", "n halo", "middle")
+            s.text(X(ms) + 24, Y(v) - 12, f"{name}, {pct(v)}", "n halo", "end")
         else:
-            s.text(X(ms) + 2, Y(v) - 12, f"{name} · {pct(v)}", "n halo")
-    s.dot(454, 20, 5, "data", True)
-    s.text(466, 24, "random jitter (kloak)")
+            s.text(X(ms) + 2, Y(v) - 12, f"{name}, {pct(v)}", "n halo")
+    s.dot(420, 20, 5, "data", True)
+    s.text(432, 24, "random jitter (kloak)")
     s.dot(612, 20, 5, "ink")
     s.text(624, 24, "re-timing buffer")
-    s.text(394, 348, "MEAN LAG ADDED TO EACH KEY (SQUARE-ROOT SCALE)", "cap", "middle")
+    s.text(394, 348, "Mean lag added to each key (square-root scale)", "cap", "middle")
     table = [["Defence", "Mean lag", "Identified after 220 keys"]]
     table += [[n, f"{ms:.0f} ms", pct(v, 1)] for n, ms, v, _ in pts]
     return s.render(), table
@@ -329,11 +331,11 @@ def forgery():
             s.text(x0 + round(100 * v) * px + 8, yy + 4, pct(v), "v halo")
             s.hit(x0, yy - 9, 100 * px, 18, f"{name}, {label}: {pct(v, 1)} accepted, "
                   f"{a[det][key]['victims_over_half']} of 51 victims forged more than half the time")
-    for x, tone, lab in ((x0, "soft", "scaled Manhattan"), (x0 + 150, "ink", "keystroke expert")):
+    for x, tone, lab in ((x0, "soft", "scaled Manhattan"), (x0 + 180, "ink", "keystroke expert")):
         for t in range(3):
             s.line(x + 2 + t * px, 26, x + 2 + t * px, 14, f"s-{tone}", stroke_width=2)
         s.text(x + 22, 24, lab)
-    s.text(x0 + 50 * px, 408, "ONE TICK = 1 % OF FORGED ATTEMPTS ACCEPTED", "cap", "middle")
+    s.text(x0 + 50 * px, 408, "One tick = 1% of forged attempts accepted", "cap", "middle")
     table = [["Forger", "Scaled Manhattan", "Keystroke expert"]]
     table += [[n, pct(a["manhattan"][k]["mean"], 1), pct(a["expert"][k]["mean"], 1)] for n, k in rows]
     return s.render(), table
@@ -372,7 +374,7 @@ def texture():
         dy = {"gauss_diagonal": 0, "laplace_independent": 6}.get(key, 4)
         s.text(580, Y(pts[-1][1]) + dy, f"{pts[-1][1]:.2f}", "v")
         s.text(612, Y(pts[-1][1]) + dy, name, "n")
-    s.text(310, 354, "CONSECUTIVE ATTEMPTS IN THE WINDOW (LOG SCALE)", "cap", "middle")
+    s.text(310, 354, "Consecutive attempts in the window (log scale)", "cap", "middle")
     table = [["Forger holds"] + [k[1:] for k in ks]]
     table += [[n] + [f"{e[key][k]['texture']:.3f}" for k in ks] for key, n, _, _ in series]
     return s.render(), table
@@ -410,9 +412,9 @@ def balabit_users():
         s.text(X(g / 10), 386, f"{g / 10:.1f}", "", "middle")
     s.dot(102, 20, 5, "ink", True)
     s.text(114, 24, "widened self-model")
-    s.dot(262, 20, 5, "ink")
-    s.text(274, 24, "reference built from other people")
-    s.text(408, 412, "SESSION EER · ONE BEAD = 0.01", "cap", "middle")
+    s.dot(330, 20, 5, "ink")
+    s.text(342, 24, "reference built from other people")
+    s.text(408, 412, "Session EER (one dot = 0.01)", "cap", "middle")
     return s.render(), [["User", "Widened self-model", "Other people as reference"]] + [
         [u, f"{a:.3f}", f"{b:.3f}"] for u, a, b in rows]
 
@@ -431,7 +433,7 @@ def _rungs(s: Svg, panels, names, kept, base=268, height=184, pitch=32, half=10)
                        stroke_width=f(min(3, max(1.4, step * .5))))
             s.text(x, base - max(n - 1, 0) * step - 9, fmt.format(v), "v halo" if dark else "halo", "middle")
             s.text(x, base + 20, names[i], "v" if dark else "", "middle")
-            s.hit(x - pitch / 2, 50, pitch, base - 26, f"{names[i]}: {title.lower()} {fmt.format(v)}")
+            s.hit(x - pitch / 2, 50, pitch, base - 26, f"{names[i]}: {title[0].lower() + title[1:]} {fmt.format(v)}")
     return [["Setting"] + [p[0] for p in panels]] + [
         [names[i]] + [p[4].format(p[2][i]) for p in panels] for i in range(len(names))]
 
@@ -439,13 +441,13 @@ def _rungs(s: Svg, panels, names, kept, base=268, height=184, pitch=32, half=10)
 def vouch_cap():
     caps = load("2026-11-14-mouse-vouching")["own"]["caps"]
     s = Svg(330, "Effect of the vouching cap on false alarms, simulated impostors caught and guest sessions alarmed")
-    panels = [("False alarms per hour", "1 rung = 0.1", [c["owner_false_alarms_per_hour"] for c in caps], .1, "{:.1f}", 5.2),
-              ("Simulated impostors caught, %", "1 rung = 1 %", [100 * c["simulated_detected_share"] for c in caps], 1, "{:.0f}", 52),
-              ("Guest sessions alarmed, of 6", "1 rung = 1 session", [c["guests"][0]["sessions_alarmed"] for c in caps], 1, "{:.0f}", 6)]
+    panels = [("False alarms per hour", "1 bar = 0.1", [c["owner_false_alarms_per_hour"] for c in caps], .1, "{:.1f}", 5.2),
+              ("Simulated impostors caught, %", "1 bar = 1%", [100 * c["simulated_detected_share"] for c in caps], 1, "{:.0f}", 52),
+              ("Guest sessions alarmed, of 6", "1 bar = 1 session", [c["guests"][0]["sessions_alarmed"] for c in caps], 1, "{:.0f}", 6)]
     names = ["none" if c["cap_db"] is None else f"{c['cap_db']:g}" for c in caps]
     table = _rungs(s, panels, names, names.index("1"))
     table[0][0] = "Cap (dB)"
-    s.text(380, 318, "CAP ON THE EVIDENCE A SELF-REFERENCE MAY GIVE TO THE OWNER, IN DB · DARK = VALUE RETAINED", "cap", "middle")
+    s.text(380, 318, "Cap on the evidence in favour of the owner, in dB (dark: value retained)", "cap", "middle")
     return s.render(), table
 
 
@@ -453,20 +455,20 @@ def smoothing():
     d = load("2026-11-04-delivery")["careful_remote"]
     ways = [d["raw"], d["spread"], d["playout_250ms"]]
     s = Svg(330, "Three ways of delivering remote keys: error of the burst detector, error of the owner's template, impostors accepted")
-    panels = [("Burst detector, EER", "1 rung = 0.01 · 0.5 is chance", [w["blind_detection"]["k1"]["bursts"] for w in ways], .01, "{:.2f}", .52),
-              ("Owner's template, EER", "1 rung = 0.01 · 0.5 is chance", [w["my_template_notices"] for w in ways], .01, "{:.2f}", .52),
-              ("Remote impostors accepted, %", f"1 rung = 0.2 % · {100 * d['local_impostor_acceptance']:.1f} % when local",
+    panels = [("Burst detector, EER", "1 bar = 0.01, chance at 0.5", [w["blind_detection"]["k1"]["bursts"] for w in ways], .01, "{:.2f}", .52),
+              ("Owner's template, EER", "1 bar = 0.01, chance at 0.5", [w["my_template_notices"] for w in ways], .01, "{:.2f}", .52),
+              ("Remote impostors accepted, %", f"1 bar = 0.2%, {100 * d['local_impostor_acceptance']:.1f}% when local",
                [100 * w["impostor_acceptance"] for w in ways], .2, "{:.1f}", 10.4)]
-    table = _rungs(s, panels, ["raw", "spread", "250 ms buffer"], 2, pitch=76, half=24)
+    table = _rungs(s, panels, ["raw", "spread", "250 ms buffer"], 2, pitch=78, half=24)
     table[0][0] = "Delivery"
-    s.text(380, 318, "DELIVERY OF KEYS OVER A 150 MS PATH · DARK = THE CAREFUL OPERATOR", "cap", "middle")
+    s.text(380, 318, "Delivery of keys over a 150 ms path (dark: the careful operator)", "cap", "middle")
     return s.render(), table
 
 
 def remote_hop():
     d = load("2026-11-04-input-paths")["remote"]
-    paths = (("lan", "LAN, 2 ms"), ("wan", "WAN, 40 ms"), ("far", "Far, 150 ms"))
-    rows = [(f"{lab} · {name}", d[p]["blind_detection"]["k1"][key], d[p]["blind_detection"]["k5"][key])
+    paths = (("lan", "LAN (2 ms)"), ("wan", "WAN (40 ms)"), ("far", "far (150 ms)"))
+    rows = [(f"{lab}, {name}", d[p]["blind_detection"]["k1"][key], d[p]["blind_detection"]["k5"][key])
             for key, lab in (("bursts", "Bursts"), ("hold_spread", "Hold spread")) for p, name in paths]
     s = Svg(312, "Error of two enrolment-free detectors of a remote hop, on 11 and 55 keys, for three network paths")
     X = _dumbbell(s, rows, 240, 720, 0.6, 70, 32,
@@ -477,7 +479,7 @@ def remote_hop():
     s.text(258, 24, "11 keys")
     s.dot(330, 20, 5, "ink")
     s.text(342, 24, "55 keys")
-    s.text(480, 298, "DETECTION EER · ONE BEAD = 0.01", "cap", "middle")
+    s.text(480, 298, "Detection EER (one dot = 0.01)", "cap", "middle")
     return s.render(), [["Statistic and path", "EER, 11 keys", "EER, 55 keys"]] + [[n, f"{a:.4f}", f"{b:.4f}"] for n, a, b in rows]
 
 
@@ -487,7 +489,7 @@ def synthetic_remedies():
     one, two = r["case_1_bimodal_within_segments_mixture_remedy"], r["case_2_bimodal_across_segments_modes_remedy"]
     single, modes = two["single_template_per_signal_mixtures"], two["modes_joint_templates"]
     s = Svg(330, "Share of synthetic impostors caught before and after each remedy")
-    unit = "1 rung = 2 % of 60 sessions"
+    unit = "1 bar = 2% of 60 sessions"
     panels = [("Close impostor caught, %", unit, [100 * v["close_impostor"]["detected_fraction"],
                                                 100 * one["close_impostor"]["detected_fraction"]], 2, "{:.0f}", 104),
               ("Mixed-regime impostor caught, %", unit, [100 * single["cross_impostor"]["detected_fraction"],
@@ -495,7 +497,7 @@ def synthetic_remedies():
               ("False alarms, %", unit, [100 * max(v["false_alarm_rate_per_session_6_segments"], single["false_alarm_rate"]),
                                        100 * max(one["false_alarm_rate"], modes["false_alarm_rate"])], 2, "{:.0f}", 104)]
     table = _rungs(s, panels, ["before", "after"], 1, pitch=100, half=30)
-    s.text(380, 318, "REMEDY: MIXTURE PER SIGNAL (LEFT), ONE TEMPLATE PER REGIME (MIDDLE) · SYNTHETIC DATA", "cap", "middle")
+    s.text(380, 318, "Remedy: mixture per signal (left), one template per regime (middle). Synthetic data.", "cap", "middle")
     return s.render(), table
 
 
@@ -504,10 +506,10 @@ def usage_aware():
     cases = (("impostor_with_my_playing_rhythm_writing", "Owner's other rhythm, %"),
              ("impostor_cross_writing", "Mixed rhythm, %"), ("impostor_between_my_usages_writing", "In-between rhythm, %"))
     s = Svg(330, "Share of synthetic impostor sessions caught with one model for all usages and with one per usage")
-    panels = [(name, "1 rung = 2 % of 30 sessions", [100 * d[k][e]["alarmed_fraction"] for e in ("global", "usage_aware")],
+    panels = [(name, "1 bar = 2% of 30 sessions", [100 * d[k][e]["alarmed_fraction"] for e in ("global", "usage_aware")],
                2, "{:.0f}", 104) for k, name in cases]
     table = _rungs(s, panels, ["all usages", "per usage"], 1, pitch=100, half=30)
-    s.text(380, 318, "IMPOSTOR SESSIONS CAUGHT · MODEL FOR ALL USAGES OR PER USAGE · SYNTHETIC DATA", "cap", "middle")
+    s.text(380, 318, "Impostor sessions caught, with one model for all usages or one per usage. Synthetic data.", "cap", "middle")
     return s.render(), table
 
 
@@ -518,7 +520,7 @@ def false_alarms():
     sets = [("Pilot, n = 1, simulated impostors", d["mine"]["fresh"], 5, .5), ("Balabit, 10 people, real impostors", d["balabit"], 35, .7)]
     s = Svg(372, "Share of impostor stretches caught against false alarms per 8 hours, for each alarm threshold")
     base, top = 296, 66
-    table = [["Data", "Setting", "False alarms per 8 h", "Caught", "95 % interval"]]
+    table = [["Data", "Setting", "False alarms per 8 h", "Caught", "95% interval"]]
     for p, (title, m, xmax, ymax) in enumerate(sets):
         ox = 52 + p * 380
 
@@ -555,7 +557,7 @@ def false_alarms():
             table.append([title, n + (" dB, both bounds" if k != "before" else ""), f"{x:.2f}",
                           f"{m[k]['caught']} of {m[k]['of']} ({pct(y)})", f"{pct(lo)} to {pct(hi)}"])
     s.text(12, 48, "Impostor stretches caught")
-    s.text(380, 344, "FALSE ALARMS PER 8 HOURS · CLOCK HOURS WITH ACTIVITY (LEFT), ACTIVE HOURS (RIGHT)", "cap", "middle")
+    s.text(380, 344, "False alarms per 8 hours: clock hours with activity (left), active hours (right)", "cap", "middle")
     return s.render(), table
 
 
@@ -571,9 +573,9 @@ def reading_signals():
         s.text(X(g / 10), 294, f"{g / 10:.1f}", "", "middle")
     s.dot(202, 20, 5, "ink")
     s.text(214, 24, "mean over users")
-    s.dot(334, 20, 5, "ink", True)
-    s.text(346, 24, "worst user")
-    s.text(458, 324, "EER OVER TEN EPISODES · ONE BEAD = 0.01", "cap", "middle")
+    s.dot(390, 20, 5, "ink", True)
+    s.text(402, 24, "worst user")
+    s.text(458, 324, "EER over ten episodes (one dot = 0.01)", "cap", "middle")
     return s.render(), [["Signal", "Mean EER", "Worst user"]] + [[n, f"{b:.3f}", f"{a:.3f}"] for n, a, b in rows]
 
 
@@ -584,14 +586,119 @@ FIGURES = {"pipeline": pipeline, "eer-intervals": eer_intervals, "cmu-subjects":
            "reading-signals": reading_signals}
 
 
+# English to French, longest first when replaced.
+FRENCH = {
+    # pipeline
+    "Capture": "Capture", "evdev events": "événements evdev", "no root, no network": "ni root, ni réseau",
+    "Reduction": "Réduction", "timing, key class,": "durées, classes,", "pointer deltas": "déplacements",
+    "Experts": "Experts", "log-likelihood ratio": "log-vraisemblance", "per signal, bounded": "par signal, limitée",
+    "Fusion": "Fusion", "sum of evidence": "somme des preuves", "in decibans": "en décibans", "CUSUM": "CUSUM",
+    "S = max(0, S + E)": "S = max(0, S + E)", "alarm at S": "alarme à S", "Dropped here": "Supprimé ici",
+    "key codes, text,": "codes, texte,", "secret input": "saisie secrète", "Attribution": "Attribution",
+    "human or automation?": "humain ou machine ?", "no enrolment": "sans apprentissage", "Identity": "Identité",
+    "same person?": "même personne ?", "alarm, then a question": "alarme, puis question",
+    # detectors
+    "Scaled Manhattan, 31 features": "Manhattan normalisée, 31 variables",
+    "Scaled Manhattan, pooled classes": "Manhattan normalisée, par classe",
+    "Keystroke expert, true digraphs": "Expert de frappe, vrais digraphes",
+    "Keystroke expert, digraph classes": "Expert de frappe, classes",
+    "Same, before the hold-pairing fix": "Même expert, avant correction",
+    "Pointer expert, 1 segment": "Expert de pointeur, 1 segment", "Pointer expert, 5 segments": "Expert de pointeur, 5 segments",
+    "Pointer expert, whole session": "Expert de pointeur, session", "Scaled Manhattan": "Manhattan normalisée",
+    "scaled Manhattan": "Manhattan normalisée", "Keystroke expert": "Expert de frappe", "keystroke expert": "expert de frappe",
+    "Equal error rate (0.5 is chance)": "Taux d'erreur égal (0,5 : hasard)", "Corpus": "Corpus", "Detector": "Détecteur",
+    "People": "Personnes", "people": "personnes", "Mean EER": "EER moyen", "mean EER": "EER moyen", "95% CI": "IC à 95 %",
+    "Worst person": "Pire personne", "Subject": "Sujet", "One line per person, sorted by error": "Un trait par personne, par erreur croissante",
+    "mean": "moyenne", "published": "publié", " to ": " à ",
+    # kloak and buffers
+    "Repetitions averaged by the observer": "Répétitions moyennées par l'observateur", "keys": "touches",
+    "0.5, chance": "0,5, hasard", "chance": "hasard", "no kloak": "sans kloak", "(default)": "(défaut)", "identified": "identifiés",
+    "Maximum delay": "Délai maximal", "no defence": "sans défense", "clock": "horloge", "median donor": "donneur médian",
+    "slowest donor": "donneur le plus lent", "random jitter (kloak)": "délai aléatoire (kloak)", "re-timing buffer": "tampon",
+    "Mean lag added to each key (square-root scale)": "Retard moyen ajouté à chaque touche (échelle en racine carrée)",
+    "mean lag": "retard moyen", "Defence": "Défense", "Mean lag": "Retard moyen", "Identified after 220 keys": "Identifiés après 220 touches",
+    # forgery and texture
+    "Ordinary impostor": "Imposteur ordinaire", "Stolen template": "Gabarit volé", "Observed": "Observé,",
+    "keys through kloak, unaware": "touches via kloak, non averti", "keys through kloak, aware": "touches via kloak, averti",
+    "accepted": "acceptés", "victims forged more than half the time": "victimes imitées plus d'une fois sur deux",
+    "One tick = 1% of forged attempts accepted": "Un trait = 1 % des essais imités acceptés", "Forger holds": "Le faussaire détient",
+    "Forger": "Faussaire", "full covariance": "covariance complète", "observed 50 attempts": "50 essais observés",
+    "observed 5 attempts": "5 essais observés", "exact spreads only": "dispersions seules", "stolen template": "gabarit volé",
+    "attempts": "essais", "Consecutive attempts in the window (log scale)": "Essais consécutifs dans la fenêtre (échelle logarithmique)",
+    # Balabit users and reading
+    "with the fallback": "avec le modèle élargi", "with other people as reference": "avec d'autres personnes comme référence",
+    "widened self-model": "modèle élargi du propriétaire", "reference built from other people": "référence tirée d'autres personnes",
+    "Session EER (one dot = 0.01)": "EER de session (un point = 0,01)", "User": "Utilisateur", "user": "utilisateur",
+    "Widened self-model": "Modèle élargi du propriétaire", "Other people as reference": "Autres personnes comme référence",
+    "All six together": "Les six ensemble", "Wheel notches per burst": "Crans de molette par rafale",
+    "Pause between bursts": "Pause entre les rafales", "Pointer at rest": "Pointeur au repos", "Following the line": "Suivi de la ligne",
+    "Highlighting": "Surlignage", "Scroll direction": "Sens du défilement", "mean over users": "moyenne des utilisateurs",
+    "worst user": "pire utilisateur", "Worst user": "Pire utilisateur", "Signal": "Signal",
+    "EER over ten episodes (one dot = 0.01)": "EER sur dix épisodes (un point = 0,01)",
+    # bars
+    "bar": "barre", "none": "aucun", "False alarms per hour": "Fausses alarmes par heure", "false alarms per hour": "fausses alarmes par heure",
+    "Simulated impostors caught": "Imposteurs simulés détectés", "simulated impostors caught": "imposteurs simulés détectés",
+    "Guest sessions alarmed, of 6": "Sessions invité en alarme, sur 6", "guest sessions alarmed, of 6": "sessions invité en alarme, sur 6",
+    "of 60 sessions": "des 60 sessions", "of 30 sessions": "des 30 sessions", "session": "session", "sessions": "sessions", "Setting": "Réglage", "Cap (dB)": "Plafond (dB)",
+    "Cap on the evidence in favour of the owner, in dB (dark: value retained)":
+        "Plafond de la preuve en faveur du propriétaire, en dB (foncé : valeur retenue)",
+    "Burst detector": "Détecteur de rafales", "burst detector": "détecteur de rafales", "Owner's template": "Gabarit du propriétaire",
+    "owner's template": "gabarit du propriétaire", "Remote impostors accepted": "Imposteurs distants acceptés",
+    "remote impostors accepted": "imposteurs distants acceptés", "chance at": "hasard à", "when local": "en local", "raw": "brut",
+    "spread": "étalé", "250 ms buffer": "tampon 250 ms", "Delivery": "Transmission",
+    "Delivery of keys over a 150 ms path (dark: the careful operator)": "Touches transmises sur un chemin de 150 ms (foncé : l'opérateur prudent)",
+    "Bursts": "Rafales", "Hold spread": "Appuis", "far": "lointain", "on": "sur", "Detection EER (one dot = 0.01)": "EER de détection (un point = 0,01)",
+    "Statistic and path": "Statistique et chemin", "Close impostor caught": "Imposteur proche détecté",
+    "close impostor caught": "imposteur proche détecté", "Mixed-regime impostor caught": "Imposteur mixte détecté",
+    "mixed-regime impostor caught": "imposteur mixte détecté", "False alarms": "Fausses alarmes", "false alarms": "fausses alarmes",
+    "before": "avant", "after": "après", "Remedy: mixture per signal (left), one template per regime (middle). Synthetic data.":
+        "Remède : mélange par signal (gauche), un gabarit par régime (milieu). Données synthétiques.",
+    "Owner's other rhythm": "Autre rythme du propriétaire", "owner's other rhythm": "autre rythme du propriétaire",
+    "Mixed rhythm": "Rythme mêlé", "mixed rhythm": "rythme mêlé", "In-between rhythm": "Rythme intermédiaire",
+    "in-between rhythm": "rythme intermédiaire", "all usages": "tous usages", "per usage": "par usage",
+    "Impostor sessions caught, with one model for all usages or one per usage. Synthetic data.":
+        "Sessions d'imposteurs détectées, avec un modèle pour tous les usages ou un par usage. Données synthétiques.",
+    # false alarms
+    "Pilot": "Pilote", "simulated impostors": "imposteurs simulés", "real impostors": "imposteurs réels", "no bounds": "sans limite",
+    "unbounded": "sans limite", "both bounds": "deux limites", "retained": "retenu", "alarms per 8 h": "alarmes par 8 h", "caught": "détectées",
+    "Data": "Données", "False alarms per 8 h": "Fausses alarmes par 8 h", "Caught": "Détectées", "95% interval": "Intervalle à 95 %",
+    "Impostor stretches caught": "Séquences d'imposteurs détectées",
+    "False alarms per 8 hours: clock hours with activity (left), active hours (right)":
+        "Fausses alarmes par 8 heures : heures avec activité (gauche), heures actives (droite)",
+}
+SAME = {"CMU", "Balabit", "EER", "kloak", "ms", "s", "dB", "n", "LAN", "WAN", "h"}
+WORDS = re.compile("|".join(rf"(?<![^\W\d_]){re.escape(k)}(?![^\W\d_])" if k.strip() == k else re.escape(k)
+                            for k in sorted(FRENCH, key=len, reverse=True)))
+
+
+def french(text: str) -> str:
+    """The same text in French. Raises on a word it does not know."""
+    left = set(re.findall(r"[^\W\d_]+", re.sub(r"\b(user|s|ms)\d+\b|\bof\b(?= \d)", " ", WORDS.sub(" ", text)))) - SAME
+    if left:
+        raise ValueError(f"no French for {sorted(left)} in {text!r}")
+    kept = re.split(r"(\buser\d+\b)", text)
+    for i in range(0, len(kept), 2):
+        t = re.sub(r"\bof\b(?= \d)", "sur", WORDS.sub(lambda m: FRENCH[m[0]], kept[i]))
+        kept[i] = re.sub(r"(\d)%", "\\1 %", re.sub(r"(\d)\.(\d)", r"\1,\2", t))
+    return "".join(kept)
+
+
+def french_svg(svg: str) -> str:
+    svg = re.sub(r' aria-label="[^"]*"', "", svg, count=1)
+    return re.sub(r"(<text[^>]*>|<title>)([^<]*)", lambda m: m[1] + escape(french(unescape(m[2]))), svg)
+
+
 def build() -> dict[str, str]:
     files, tables = {}, {}
     for name, fn in FIGURES.items():
         svg, table = fn()
         files[f"{name}.svg"] = svg
+        files[f"fr/{name}.svg"] = french_svg(svg)
         if table:
             tables[name] = [[str(c) for c in row] for row in table]
     files["data.json"] = json.dumps(tables, indent=1, ensure_ascii=False) + "\n"
+    fr = {n: [[french(c) for c in row] for row in t] for n, t in tables.items()}
+    files["fr/data.json"] = json.dumps(fr, indent=1, ensure_ascii=False) + "\n"
     return files
 
 
@@ -606,6 +713,7 @@ def main() -> int:
             if not path.exists() or path.read_text(encoding="utf-8") != content:
                 stale.append(name)
         else:
+            path.parent.mkdir(exist_ok=True)
             path.write_text(content, encoding="utf-8")
     if stale:
         print("out of date: " + ", ".join(stale), file=sys.stderr)

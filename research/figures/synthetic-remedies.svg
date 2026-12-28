@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" class="lf" role="img" aria-label="Share of synthetic impostors caught before and after each remedy"><style>
-.lf{--bg:#F7F2EB;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#4C5C86;--grid:#D9D8DB;--floor:#B9BFCF;
+.lf{--bg:#FFFFFF;--ink:#081F5C;--data:#334EAC;--soft:#7096D1;--mut:#444B5C;--grid:#E4E6EB;--floor:#B9BFCF;
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media screen and (prefers-color-scheme:dark){.lf{--bg:#07143A;--ink:#EDEFF1;--data:#9EB3CD;--soft:#4D82C6;--mut:#A9B8D2;--grid:#1D2C57;--floor:#3A4D80}}
 .lf .bg{fill:var(--bg)}.lf text{fill:var(--mut);font-size:12px}
-.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px;letter-spacing:.04em}
+.lf .v{fill:var(--ink);font-weight:700}.lf .n{fill:var(--ink);font-weight:600}.lf .cap{font-size:11px}
 .lf .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .lf .grid{stroke:var(--grid);stroke-width:1}.lf .floor{stroke:var(--floor);stroke-width:1}
 .lf .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
@@ -12,7 +11,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 .lf .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .lf .hit{fill:transparent}.lf .box{fill:var(--bg);stroke:var(--data);stroke-width:1.5}
 </style><rect width="760" height="330" class="bg"/><text x="14" y="22" class="v">Close impostor caught, %</text>
-<text x="14" y="39">1 rung = 2 % of 60 sessions</text>
+<text x="14" y="39">1 bar = 2% of 60 sessions</text>
 <line x1="14" y1="271" x2="244" y2="271" class="floor"/>
 <text x="52" y="259" text-anchor="middle" class="halo">0</text>
 <text x="52" y="288" text-anchor="middle">before</text>
@@ -44,7 +43,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <text x="152" y="288" text-anchor="middle" class="v">after</text>
 <rect x="102" y="50" width="100" height="242" class="hit"><title>after: close impostor caught, % 47</title></rect>
 <text x="264" y="22" class="v">Mixed-regime impostor caught, %</text>
-<text x="264" y="39">1 rung = 2 % of 60 sessions</text>
+<text x="264" y="39">1 bar = 2% of 60 sessions</text>
 <line x1="264" y1="271" x2="494" y2="271" class="floor"/>
 <text x="302" y="259" text-anchor="middle" class="halo">0</text>
 <text x="302" y="288" text-anchor="middle">before</text>
@@ -103,7 +102,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <text x="402" y="288" text-anchor="middle" class="v">after</text>
 <rect x="352" y="50" width="100" height="242" class="hit"><title>after: mixed-regime impostor caught, % 100</title></rect>
 <text x="514" y="22" class="v">False alarms, %</text>
-<text x="514" y="39">1 rung = 2 % of 60 sessions</text>
+<text x="514" y="39">1 bar = 2% of 60 sessions</text>
 <line x1="514" y1="271" x2="744" y2="271" class="floor"/>
 <text x="552" y="259" text-anchor="middle" class="halo">0</text>
 <text x="552" y="288" text-anchor="middle">before</text>
@@ -111,4 +110,4 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ari
 <text x="652" y="259" text-anchor="middle" class="v halo">0</text>
 <text x="652" y="288" text-anchor="middle" class="v">after</text>
 <rect x="602" y="50" width="100" height="242" class="hit"><title>after: false alarms, % 0</title></rect>
-<text x="380" y="318" text-anchor="middle" class="cap">REMEDY: MIXTURE PER SIGNAL (LEFT), ONE TEMPLATE PER REGIME (MIDDLE) · SYNTHETIC DATA</text></svg>
+<text x="380" y="318" text-anchor="middle" class="cap">Remedy: mixture per signal (left), one template per regime (middle). Synthetic data.</text></svg>

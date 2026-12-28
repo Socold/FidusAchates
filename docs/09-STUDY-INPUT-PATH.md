@@ -11,11 +11,11 @@ be told from a local one, and what is a rhythm worth to someone who copies it.
 
 Six write-ups go with this study:
 [Does kloak hide a typing rhythm?](../research/articles/2026-11-04-kloak.md),
-[Decoupling keystroke timing from the typist](../research/articles/2026-11-04-hiding-for-real.md),
-[Key timing through a remote-desktop hop](../research/articles/2026-11-04-remote-hand.md),
-[A typing rhythm as a credential](../research/articles/2026-11-04-stolen-rhythm.md),
-[Right on average, wrong in texture](../research/articles/2026-11-04-session-texture.md),
-[Smoothed remote input, inline devices and a blinded recorder](../research/articles/2026-11-04-delivery.md).
+[Cost and visibility of hiding a typing rhythm](../research/articles/2026-11-04-hiding-for-real.md),
+[Detecting a remote desktop session from key timing](../research/articles/2026-11-04-remote-hand.md),
+[Forging a typing rhythm from a stolen or observed template](../research/articles/2026-11-04-stolen-rhythm.md),
+[Detecting a forged typing rhythm over a session](../research/articles/2026-11-04-session-texture.md),
+[Three ways to evade input path signals](../research/articles/2026-11-04-delivery.md).
 
 ---
 

@@ -5,7 +5,7 @@
    "Detector",
    "People",
    "Mean EER",
-   "95 % CI",
+   "95% CI",
    "Worst person"
   ],
   [
@@ -293,38 +293,38 @@
   ],
   [
    "0 ms",
-   "48.2 %",
-   "64.7 %",
-   "69.5 %",
-   "74.7 %"
+   "48.2%",
+   "64.7%",
+   "69.5%",
+   "74.7%"
   ],
   [
    "25 ms",
-   "42.2 %",
-   "63.3 %",
-   "69.1 %",
-   "75.1 %"
+   "42.2%",
+   "63.3%",
+   "69.1%",
+   "75.1%"
   ],
   [
    "50 ms",
-   "33.7 %",
-   "58.5 %",
-   "66.5 %",
-   "73.5 %"
+   "33.7%",
+   "58.5%",
+   "66.5%",
+   "73.5%"
   ],
   [
    "100 ms",
-   "21.9 %",
-   "48.5 %",
-   "58.0 %",
-   "68.4 %"
+   "21.9%",
+   "48.5%",
+   "58.0%",
+   "68.4%"
   ],
   [
    "200 ms",
-   "14.7 %",
-   "33.0 %",
-   "42.5 %",
-   "52.0 %"
+   "14.7%",
+   "33.0%",
+   "42.5%",
+   "52.0%"
   ]
  ],
  "buffers": [
@@ -336,52 +336,52 @@
   [
    "no defence",
    "0 ms",
-   "74.7 %"
+   "74.7%"
   ],
   [
    "kloak 25 ms",
    "12 ms",
-   "75.1 %"
+   "75.1%"
   ],
   [
    "kloak 50 ms",
    "25 ms",
-   "73.5 %"
+   "73.5%"
   ],
   [
    "kloak 100 ms",
    "53 ms",
-   "68.4 %"
+   "68.4%"
   ],
   [
    "kloak 200 ms",
    "122 ms",
-   "52.0 %"
+   "52.0%"
   ],
   [
    "clock 150 ms",
    "29 ms",
-   "24.1 %"
+   "24.1%"
   ],
   [
    "clock 250 ms",
    "243 ms",
-   "13.7 %"
+   "13.7%"
   ],
   [
    "clock 400 ms",
    "835 ms",
-   "8.6 %"
+   "8.6%"
   ],
   [
    "median donor",
    "187 ms",
-   "14.3 %"
+   "14.3%"
   ],
   [
    "slowest donor",
    "1407 ms",
-   "1.4 %"
+   "1.4%"
   ]
  ],
  "forgery": [
@@ -392,38 +392,38 @@
   ],
   [
    "Ordinary impostor",
-   "9.6 %",
-   "12.8 %"
+   "9.6%",
+   "12.8%"
   ],
   [
    "Stolen template",
-   "96.0 %",
-   "89.0 %"
+   "96.0%",
+   "89.0%"
   ],
   [
    "Observed 55 keys",
-   "91.0 %",
-   "78.9 %"
+   "91.0%",
+   "78.9%"
   ],
   [
    "Observed 550 keys",
-   "93.9 %",
-   "79.5 %"
+   "93.9%",
+   "79.5%"
   ],
   [
    "550 keys through kloak, unaware",
-   "16.1 %",
-   "1.7 %"
+   "16.1%",
+   "1.7%"
   ],
   [
    "55 keys through kloak, aware",
-   "52.2 %",
-   "28.9 %"
+   "52.2%",
+   "28.9%"
   ],
   [
    "550 keys through kloak, aware",
-   "77.7 %",
-   "55.8 %"
+   "77.7%",
+   "55.8%"
   ]
  ],
  "texture": [
@@ -533,32 +533,32 @@
    "EER, 55 keys"
   ],
   [
-   "Bursts · LAN, 2 ms",
+   "Bursts, LAN (2 ms)",
    "0.2898",
    "0.1091"
   ],
   [
-   "Bursts · WAN, 40 ms",
+   "Bursts, WAN (40 ms)",
    "0.2415",
    "0.0765"
   ],
   [
-   "Bursts · Far, 150 ms",
+   "Bursts, far (150 ms)",
    "0.0345",
    "0.0005"
   ],
   [
-   "Hold spread · LAN, 2 ms",
+   "Hold spread, LAN (2 ms)",
    "0.4712",
    "0.4667"
   ],
   [
-   "Hold spread · WAN, 40 ms",
+   "Hold spread, WAN (40 ms)",
    "0.3624",
    "0.3294"
   ],
   [
-   "Hold spread · Far, 150 ms",
+   "Hold spread, far (150 ms)",
    "0.0547",
    "0.0142"
   ]
@@ -692,77 +692,77 @@
    "Setting",
    "False alarms per 8 h",
    "Caught",
-   "95 % interval"
+   "95% interval"
   ],
   [
    "Pilot, n = 1, simulated impostors",
    "unbounded, 25 dB",
    "4.15",
-   "37 of 116 (32 %)",
-   "24 % to 41 %"
+   "37 of 116 (32%)",
+   "24% to 41%"
   ],
   [
    "Pilot, n = 1, simulated impostors",
    "25 dB, both bounds",
    "1.62",
-   "43 of 116 (37 %)",
-   "29 % to 46 %"
+   "43 of 116 (37%)",
+   "29% to 46%"
   ],
   [
    "Pilot, n = 1, simulated impostors",
    "30 dB, both bounds",
    "1.11",
-   "38 of 116 (33 %)",
-   "25 % to 42 %"
+   "38 of 116 (33%)",
+   "25% to 42%"
   ],
   [
    "Pilot, n = 1, simulated impostors",
    "35 dB, both bounds",
    "0.61",
-   "31 of 116 (27 %)",
-   "20 % to 35 %"
+   "31 of 116 (27%)",
+   "20% to 35%"
   ],
   [
    "Pilot, n = 1, simulated impostors",
    "40 dB, both bounds",
    "0.41",
-   "25 of 116 (22 %)",
-   "15 % to 30 %"
+   "25 of 116 (22%)",
+   "15% to 30%"
   ],
   [
    "Balabit, 10 people, real impostors",
    "unbounded, 25 dB",
    "31.09",
-   "1053 of 1800 (58 %)",
-   "56 % to 61 %"
+   "1053 of 1800 (58%)",
+   "56% to 61%"
   ],
   [
    "Balabit, 10 people, real impostors",
    "25 dB, both bounds",
    "8.01",
-   "820 of 1800 (46 %)",
-   "43 % to 48 %"
+   "820 of 1800 (46%)",
+   "43% to 48%"
   ],
   [
    "Balabit, 10 people, real impostors",
    "30 dB, both bounds",
    "3.77",
-   "710 of 1800 (39 %)",
-   "37 % to 42 %"
+   "710 of 1800 (39%)",
+   "37% to 42%"
   ],
   [
    "Balabit, 10 people, real impostors",
    "35 dB, both bounds",
    "1.88",
-   "631 of 1800 (35 %)",
-   "33 % to 37 %"
+   "631 of 1800 (35%)",
+   "33% to 37%"
   ],
   [
    "Balabit, 10 people, real impostors",
    "40 dB, both bounds",
    "0.94",
-   "551 of 1800 (31 %)",
-   "29 % to 33 %"
+   "551 of 1800 (31%)",
+   "29% to 33%"
   ]
  ],
  "reading-signals": [
