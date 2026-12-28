@@ -1,0 +1,48 @@
+{
+  "balabit_session_eer": {
+    "fallback": {
+      "mean": 0.402,
+      "worst": 0.526,
+      "per_user": {
+        "user12": 0.446,
+        "user15": 0.389,
+        "user16": 0.412,
+        "user20": 0.499,
+        "user21": 0.526,
+        "user23": 0.345,
+        "user29": 0.359,
+        "user35": 0.371,
+        "user7": 0.347,
+        "user9": 0.321
+      }
+    },
+    "public": {
+      "mean": 0.28,
+      "worst": 0.428,
+      "per_user": {
+        "user12": 0.302,
+        "user15": 0.357,
+        "user16": 0.428,
+        "user20": 0.333,
+        "user21": 0.391,
+        "user23": 0.329,
+        "user29": 0.21,
+        "user35": 0.088,
+        "user7": 0.084,
+        "user9": 0.28
+      }
+    }
+  },
+  "mine": {
+    "fallback": {
+      "segments": 206,
+      "mean_db": -0.68,
+      "share_against_me": 0.35
+    },
+    "public": {
+      "segments": 206,
+      "mean_db": -6.86,
+      "share_against_me": 0.238
+    }
+  }
+}

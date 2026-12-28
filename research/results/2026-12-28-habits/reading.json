@@ -1,0 +1,121 @@
+{
+  "group": 10,
+  "episodes": {
+    "user12": [
+      674,
+      219
+    ],
+    "user15": [
+      414,
+      127
+    ],
+    "user16": [
+      454,
+      168
+    ],
+    "user20": [
+      233,
+      82
+    ],
+    "user21": [
+      264,
+      107
+    ],
+    "user23": [
+      288,
+      98
+    ],
+    "user29": [
+      291,
+      108
+    ],
+    "user35": [
+      279,
+      105
+    ],
+    "user7": [
+      220,
+      74
+    ],
+    "user9": [
+      185,
+      70
+    ]
+  },
+  "balabit_eer": {
+    "B26_line_following": {
+      "mean": 0.408,
+      "worst": 0.613,
+      "users": 10
+    },
+    "B27_highlighting": {
+      "mean": 0.438,
+      "worst": 0.592,
+      "users": 10
+    },
+    "B28_notches": {
+      "mean": 0.323,
+      "worst": 0.499,
+      "users": 9
+    },
+    "B28_pause": {
+      "mean": 0.361,
+      "worst": 0.503,
+      "users": 9
+    },
+    "B28_direction": {
+      "mean": 0.552,
+      "worst": 0.968,
+      "users": 9
+    },
+    "B29_rest": {
+      "mean": 0.381,
+      "worst": 0.575,
+      "users": 10
+    },
+    "all": {
+      "mean": 0.285,
+      "worst": 0.458,
+      "users": 10
+    },
+    "kept": {
+      "mean": 0.34,
+      "worst": 0.534,
+      "users": 10
+    }
+  },
+  "passes": [
+    "B28_notches",
+    "B28_pause",
+    "B29_rest"
+  ],
+  "mine": {
+    "episodes": 970,
+    "signals": {
+      "B29_rest": {
+        "self_db": -0.09,
+        "episodes_showing_it": 1.0
+      },
+      "B26_line_following": {
+        "self_db": -3.24,
+        "episodes_showing_it": 0.201
+      },
+      "B27_highlighting": {
+        "self_db": -3.3,
+        "episodes_showing_it": 0.125
+      },
+      "B28_notches": {
+        "self_db": 0.01,
+        "episodes_showing_it": 0.732
+      },
+      "B28_direction": {
+        "self_db": -0.63,
+        "episodes_showing_it": 0.732
+      },
+      "B28_pause": {
+        "self_db": -0.01,
+        "episodes_showing_it": 0.633
+      }
+    }
+  }
+}

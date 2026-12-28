@@ -1,0 +1,23 @@
+{
+  "unlocks_in_journal": 32,
+  "openings": {
+    "login": 0,
+    "short": 8,
+    "long": 20
+  },
+  "ordinary_returns": 327,
+  "proof": {
+    "judged": 20,
+    "eer_against_ordinary_returns": 0.362,
+    "false_unusual": 0.15,
+    "counts": false
+  },
+  "forward_in_time": {
+    "judged": 10,
+    "unusual": 3,
+    "interval_95": [
+      0.108,
+      0.603
+    ]
+  }
+}

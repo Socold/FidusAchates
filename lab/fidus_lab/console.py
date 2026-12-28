@@ -430,21 +430,26 @@ _PAGE = """<!doctype html>
   border-radius:6px;padding:6px 8px;font:inherit}
  .hidden{display:none}
  td.reasons{white-space:normal;min-width:280px}
+ #q-rows td.reasons{min-width:140px}
  .out-alert{color:var(--critical);font-weight:600}.out-tag{color:var(--warning)}
 </style></head><body>
 <header><h1>FidusAchates</h1>
  <nav><button data-tab="now" class="on">Now</button><button data-tab="timeline">Timeline</button>
- <button data-tab="learning">Learning</button><button data-tab="guests">Guests</button></nav>
+ <button data-tab="questions">Questions</button><button data-tab="learning">Learning</button><button data-tab="guests">Guests</button></nav>
  <span id="state-pill" class="pill"><i class="dot" style="background:var(--neutral)"></i>waiting</span>
 </header>
 <main>
 <section id="tab-now">
+ <div id="pause-banner" class="card hidden" style="border-color:var(--critical);margin-bottom:16px">
+  Someone else is at the keyboard, says the last answer. Nothing is recorded or judged until the next
+  unlock. Answered by mistake? Correct it in Questions.</div>
  <div id="guest-banner" class="card hidden" style="border-color:var(--warning);margin-bottom:16px">
   Guest session running: <b id="guest-name"></b>. This activity is recorded as someone else and never
   enrols. <button class="act stop" onclick="act('guest_stop')">Stop guest session</button></div>
  <div class="grid">
   <div class="card"><h2>Status</h2><p class="sub" id="phase-line">waiting for the first fit</p>
    <div class="hero" id="hero-state">-</div>
+   <p class="sub" id="opening-line"></p>
    <div id="criteria"></div></div>
   <div class="card"><h2>Someone else? This session</h2>
    <p class="sub">Probability that the person at the keyboard is not me, per window, over active time</p>
@@ -457,6 +462,17 @@ _PAGE = """<!doctype html>
   <div class="scroll"><table><thead><tr><th>time</th><th>events</th><th>actor</th>
   <th>P(someone else)</th><th>evidence</th><th>outcome</th><th>main reasons</th></tr></thead>
   <tbody id="rows"></tbody></table></div></div>
+</section>
+<section id="tab-questions" class="hidden">
+ <div class="grid">
+  <div class="card"><h2>Was it me?</h2><div class="hero" id="q-rate">-</div>
+   <p class="sub" id="q-rate-sub"></p><p id="q-counts"></p><p class="sub" id="q-misled"></p></div>
+  <div class="card"><h2>Last questions</h2>
+   <p class="sub">Asked when an alarm is raised. "Me" gives the moment back to learning, "not me" keeps it out.
+   A wrong answer can be corrected here.</p>
+   <div class="scroll"><table><thead><tr><th>when</th><th>what looked unusual</th><th>answer</th><th></th></tr></thead>
+   <tbody id="q-rows"></tbody></table></div></div>
+ </div>
 </section>
 <section id="tab-timeline" class="hidden">
  <div style="margin-bottom:12px"><span class="muted">Range </span><nav style="display:inline">
@@ -535,7 +551,7 @@ _PAGE = """<!doctype html>
 <script>
 const $ = id => document.getElementById(id);
 const S = {segments: [], status: {}, learning: null, guests: [], history: [], live_hour: null};
-const TABS = ['now', 'timeline', 'learning', 'guests'];
+const TABS = ['now', 'timeline', 'questions', 'learning', 'guests'];
 let rangeDays = 30;
 function showTab(name) {
   document.querySelectorAll('nav button[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === name));
@@ -610,17 +626,29 @@ document.addEventListener('mousemove', e => {
 });
 
 const STATE_TEXT = {learning: 'Learning', recognized: 'Recognised', alert: 'Someone else?'};
+function openingText(o) {
+  if (!o) return '';
+  if (o.state === 'learning') return `Opening: learning, ${o.learned} of ${o.needed}`;
+  if (o.state === 'empty') return 'Opening: nothing to judge';
+  const text = {checking: 'checking', usual: 'usual', unusual: 'unusual'}[o.state] || '';
+  const why = (o.reasons || []).length ? ` (${o.reasons.join('; ')})` : '';
+  return `Opening: ${text}${why}` +
+    (o.counts ? '' : '. Shown only: my routine does not stand out enough yet to count');
+}
 function renderStatus() {
   const st = S.status || {}, last = S.segments[S.segments.length - 1];
   const p = last ? last.p_impostor : null;
   let state = st.ready ? (p != null && p > 0.5 ? 'alert' : 'recognized') : 'learning';
   if (!st.phase || st.phase === 'starting') state = 'waiting';
+  if (st.paused) state = 'alert';
   const color = {learning: 'var(--neutral)', recognized: 'var(--good)', alert: 'var(--critical)'}[state] || 'var(--neutral)';
   const label = state === 'learning' ? `Learning ${Math.round((st.progress || 0) * 100)} %` :
+                st.paused ? 'Someone else: paused' :
                 state === 'alert' ? `Someone else? ${Math.round(p * 100)} %` : (STATE_TEXT[state] || 'waiting');
   $('state-pill').innerHTML = `<i class="dot" style="background:${color}"></i>`;
   $('state-pill').append(label);
   $('hero-state').textContent = label;
+  $('opening-line').textContent = openingText(st.opening);
   $('phase-line').textContent = st.phase ? `phase ${st.phase}, ${st.days || 0} day(s), ` +
     `${(st.owner_keystrokes || 0).toLocaleString()} keystrokes, model fitted ${st.fitted_at || '-'}` +
     (st.population_reference ? ', guest population in use' : '') +
@@ -638,6 +666,7 @@ function renderStatus() {
   const g = st.guest;
   $('guest-banner').classList.toggle('hidden', !g);
   if (g) $('guest-name').textContent = g.label;
+  $('pause-banner').classList.toggle('hidden', !st.paused);
 }
 function renderNow() {
   const segs = S.segments.slice(-300);
@@ -760,11 +789,29 @@ function renderGuests() {
     (pop.kept ? ', kept after their sessions were deleted.' : '.');
   $('pop-forget').classList.toggle('hidden', !pop);
 }
+const ANSWER = {me: 'me', other: 'not me', none: 'no answer'};
+function renderQuestions() {
+  const q = (S.status || {}).doubts, rows = $('q-rows'); rows.innerHTML = '';
+  if (!q) return;
+  $('q-rate').textContent = q.rate.per_8h == null ? '-' : q.rate.per_8h;
+  $('q-rate-sub').textContent = `false alarms per 8 hours of use, over ${q.rate.hours} hours with activity. ` +
+    'Unanswered alarms count as false. The goal is less than 1, and nothing may lock the screen before that.';
+  $('q-counts').textContent = `${q.asked} asked: ${q.answers.me} me, ${q.answers.other} not me, ${q.answers.none} unanswered`;
+  $('q-misled').textContent = q.misleading.length ? 'Most often wrong about me: ' + q.misleading.join(', ') : '';
+  for (const d of q.last) { const tr = document.createElement('tr'), c = document.createElement('td');
+    for (const a of ['me', 'other']) if (d.answer !== a) { const b = document.createElement('button');
+      b.className = 'link'; b.textContent = ANSWER[a];
+      b.onclick = () => act('doubt_answer', {id: d.id, answer: a}); c.append(b, ' '); }
+    tr.append(td(d.at.replace('T', ' ')), td(d.why.join(', '), 'muted reasons'), td(ANSWER[d.answer] || 'waiting'), c);
+    rows.append(tr); }
+  if (!q.last.length) rows.innerHTML = '<tr><td class="muted" colspan="4">none yet</td></tr>';
+}
 let pending = false;
 function render() { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false;
   renderStatus();
   if (!$('tab-now').classList.contains('hidden')) renderNow();
   if (!$('tab-timeline').classList.contains('hidden')) renderTimeline();
+  if (!$('tab-questions').classList.contains('hidden')) renderQuestions();
   if (!$('tab-learning').classList.contains('hidden')) renderLearning();
   if (!$('tab-guests').classList.contains('hidden')) renderGuests(); }); }
 Object.assign(S, /*INITIAL*/{}); S.status = S.status || {}; S.guests = S.guests || [];
