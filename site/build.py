@@ -5,7 +5,7 @@
 
 The Markdown under `research/` is the only source: `X.md` in English, `X.fr.md`
 in French. Standard library only. The site loads nothing from another host; its
-only script is the share menu. The build fails on a link to a file that does not
+only script copies the address of a page. The build fails on a link to a file that does not
 exist, and on a publication without its French version.
 """
 
@@ -220,7 +220,7 @@ TEXT = {
            "home": "Publications", "report": "Report", "how": "How this research is done", "other": "Français", "skip": "Skip to content",
            "brand": "FidusAchates research", "contents": "Contents", "full": "Full study", "cite": "How to cite", "history": "Version history",
            "values": "Values of figure {}", "data": "Figure data", "missing": "Page not found", "all": "All publications",
-           "share": "Share", "mail": "E-mail", "copy": "Copy the link", "copied": "Link copied",
+           "share": "Share on ", "mail": "E-mail", "copy": "Copy the link", "copied": "Link copied",
            "title": "Continuous authentication from typing and pointer movements",
            "name": "Fidus Achates: the faithful companion of Aeneas. The one who walks alongside, who recognises, and who warns.",
            "lead": "FidusAchates studies whether a computer can tell, on its own, that its user has changed. "
@@ -236,7 +236,7 @@ TEXT = {
            "home": "Publications", "report": "Rapport", "how": "Comment cette recherche est menée", "other": "English", "skip": "Aller au contenu",
            "brand": "Recherche FidusAchates", "contents": "Sommaire", "full": "Étude complète", "cite": "Comment citer", "history": "Historique des versions",
            "values": "Valeurs de la figure {}", "data": "Données des figures", "missing": "Page introuvable", "all": "Toutes les publications",
-           "share": "Partager", "mail": "E-mail", "copy": "Copier le lien", "copied": "Lien copié",
+           "share": "Partager : ", "mail": "E-mail", "copy": "Copier le lien", "copied": "Lien copié",
            "title": "Authentification continue par la frappe et les mouvements du pointeur",
            "name": "Fidus Achates : le fidèle compagnon d'Énée. Celui qui marche à ses côtés, qui reconnaît et qui prévient.",
            "lead": "FidusAchates étudie si un ordinateur peut constater seul que son utilisateur a changé. "
@@ -333,7 +333,7 @@ def shell(url: str, title: str, desc: str, main: str, extra: str = "", twin: boo
 {extra}{share}</head>
 <body>
 <a class="skip" href="#main">{t['skip']}</a>
-<header class="top"><div><a class="brand" href="{up(root)}">FidusAchates</a><nav>{"".join(pages)}{switch}</nav></div></header>
+<header class="top"><div><a class="brand" href="{up(root)}"><img src="{up('icon.svg')}" alt="" width="28" height="28">FidusAchates</a><nav>{"".join(pages)}{switch}</nav></div></header>
 <main id="main">
 {main}
 </main>
@@ -359,14 +359,66 @@ def scholar(p: dict, url: str, desc: str) -> str:
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>\n')
 
 
-def share_menu(title: str, url: str, t: dict) -> str:
-    """Plain links, so it works without the script; the script adds the system menu and the copy button."""
+# Paths of the network icons: Simple Icons 13.21.0, see THIRD_PARTY_NOTICES.md. The last two are drawn here.
+ICONS = {
+    "linkedin": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
+    "x": "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z",
+    "bluesky": "M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z",
+    "mastodon": "M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.545c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054c1.517.363 3.072.546 4.632.546.376 0 .75 0 1.125-.01 1.57-.044 3.224-.124 4.768-.422.038-.008.077-.015.11-.024 2.435-.464 4.753-1.92 4.989-5.604.008-.145.03-1.52.03-1.67.002-.512.167-3.63-.024-5.545zm-3.748 9.195h-2.561V8.29c0-1.309-.55-1.976-1.67-1.976-1.23 0-1.846.79-1.846 2.35v3.403h-2.546V8.663c0-1.56-.617-2.35-1.848-2.35-1.112 0-1.668.668-1.67 1.977v6.218H4.822V8.102c0-1.31.337-2.35 1.011-3.12.696-.77 1.608-1.164 2.74-1.164 1.311 0 2.302.5 2.962 1.498l.638 1.06.638-1.06c.66-.999 1.65-1.498 2.96-1.498 1.13 0 2.043.395 2.74 1.164.675.77 1.012 1.81 1.012 3.12z",
+    "mail": "M2 4h20v16H2zM4 7.2V18h16V7.2l-8 5.6zM5.2 6 12 10.8 18.8 6z",
+    "link": "M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a1 1 0 0 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 21a5.5 5.5 0 0 1-3.9-9.4l3-3L9 10l-3 3a3.5 3.5 0 0 0 5 5l3-3 "
+            "1.4 1.4-3 3A5.5 5.5 0 0 1 8.5 21zM16.400 15.400 15 14l3-3a3.5 3.5 0 0 0-5-5l-3 3-1.400-1.400 3-3a5.500 5.500 0 0 1 7.800 7.800z",
+}
+
+
+def share_links(title: str, url: str, t: dict) -> str:
+    """One icon per destination: plain links, nothing is loaded from the networks."""
     link, text = quote(SITE + url, safe=""), quote(title, safe="")
-    rows = ((f"mailto:?subject={text}&amp;body={link}", t["mail"]), (f"https://www.linkedin.com/sharing/share-offsite/?url={link}", "LinkedIn"),
-            (f"https://bsky.app/intent/compose?text={text}%20{link}", "Bluesky"), (f"https://x.com/intent/post?text={text}&amp;url={link}", "X"))
-    items = "".join(f'<li><a href="{h}" rel="noopener noreferrer">{n}</a></li>' for h, n in rows)
-    return (f'<details class="share"><summary>{t["share"]}</summary><ul>'
-            f'<li hidden><button type="button" data-copied="{t["copied"]}">{t["copy"]}</button></li>{items}</ul></details>')
+    rows = (("linkedin", "LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={link}"),
+            ("x", "X", f"https://x.com/intent/post?text={text}&amp;url={link}"),
+            ("bluesky", "Bluesky", f"https://bsky.app/intent/compose?text={text}%20{link}"),
+            ("mastodon", "Mastodon", f"https://share.joinmastodon.org/#text={text}%20{link}"),
+            ("mail", t["mail"], f"mailto:?subject={text}&amp;body={link}"))
+
+    def icon(name: str) -> str:
+        return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="{ICONS[name]}"/></svg>'
+
+    items = "".join(f'<li><a href="{h}" rel="noopener noreferrer" aria-label="{t["share"]}{n}" title="{n}">{icon(k)}</a></li>' for k, n, h in rows)
+    copy = f'<li hidden><button type="button" aria-label="{t["copy"]}" title="{t["copy"]}">{icon("link")}</button><span role="status" data-copied="{t["copied"]}"></span></li>'
+    return f'<ul class="share">{items}{copy}</ul>'
+
+
+def thumbnail(name: str) -> str:
+    """The figure without its words, cropped to what is drawn, in an 8:5 frame."""
+    svg = (ROOT / f"research/figures/{name}.svg").read_text(encoding="utf-8")
+    svg = re.sub(r'<style>.*?</style>|<text.*?</text>|<rect[^>]*class="(?:bg|hit)".*?(?:/>|</rect>)', "", svg, flags=re.S)
+    svg = re.sub(r'<circle[^>]* cy="20"[^>]*/>|<line[^>]* y1="26"[^>]*/>', "", svg)  # the legend
+    bars = "<circle" not in svg
+    svg = re.sub(r'(class="f-[^>]*|<circle[^>]*) r="(?:3.4|4.5|5|6)"', r'\1 r="9"', svg)
+    xs = [float(v) for v in re.findall(r' (?:x[12]?|cx)="([\d.]+)"', svg)]
+    ys = [float(v) for v in re.findall(r' (?:y[12]?|cy)="([\d.]+)"', svg)]
+    for d in re.findall(r' d="([^"]+)"', svg):
+        pts = [float(v) for v in re.findall(r"[\d.]+", d)]
+        xs, ys = xs + pts[::2], ys + pts[1::2]
+    w, h = max(xs) - min(xs) + 24, max(ys) - min(ys) + 24
+    fw, fh = (w, h) if bars else (max(w, h * 1.6), max(h, w / 1.6))
+    x, y = (min(xs) + max(xs) - fw) / 2, (min(ys) + max(ys) - fh) / 2
+    svg = re.sub(r'viewBox="[^"]*"', f'viewBox="{x:.0f} {y:.0f} {fw:.0f} {fh:.0f}"' + (' preserveAspectRatio="none"' if bars else ""), svg, count=1)
+    style = figures.STYLE + ".lf .line{stroke-width:5}.lf .grid,.lf .floor{stroke-width:2}.lf .ref{stroke-width:3}"
+    if bars:
+        style += ".lf .s-ink,.lf .s-soft{stroke-width:4.5}"
+    return re.sub(r' role="img" aria-label="[^"]*">', f"><style>{style}</style>", svg, count=1)
+
+
+def logo() -> str:
+    """Five of the 51 people of the CMU figure, sorted by error."""
+    d = json.loads((ROOT / "research/results/2026-10-21-public-corpora/metrics.json").read_text(encoding="utf-8"))
+    v = sorted(d["cmu"]["scaled_manhattan_all_31_features"]["per_unit"].values())
+    stems = ""
+    for i, person in enumerate((0, 25, -6, -4, -1)):
+        x, y = 5 + i * 5.5, 25 - 18 * v[person] / v[-1]
+        stems += f'<path d="M{x} 26V{y:.1f}" stroke="#fff" stroke-width="1.6"/><circle cx="{x}" cy="{y:.1f}" r="2.3" fill="#fff"/>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#081F5C"/>{stems}</svg>\n'
 
 
 def contents(toc: list[tuple[int, str, str]], t: dict) -> str:
@@ -382,7 +434,7 @@ def publication(src: str, url: str, pages: dict, tables: dict) -> str:
     title = page.inline(p["title"])
     sheet = f"""<article class="sheet">
 <h1>{title}</h1>
-<div class="by"><p>{AUTHOR}. {page.inline(p['by'])}</p>{share_menu(p['title'], url, t)}</div>
+<div class="by"><p>{AUTHOR}. {page.inline(p['by'])}</p>{share_links(p['title'], url, t)}</div>
 <h2>{t['summary'][0]}</h2>
 <div class="pair">{q}{m}</div>
 {r}
@@ -407,6 +459,16 @@ def document(src: str, url: str, pages: dict) -> str:
     return shell(url, title, lead, f'<div class="full">{page.blocks(text)}</div>')
 
 
+def thumbnails(pages: dict) -> dict[str, str]:
+    """For each publication, its first figure that no other one shows already."""
+    out: dict[str, str] = {}
+    for src, url in pages.items():
+        if lang_of(url) == "en" and url != "how/":
+            names = re.findall(r"^!\[[^\]]*\]\(\S*?([\w-]+)\.svg\)", (ROOT / src).read_text(encoding="utf-8"), re.M)
+            out[url] = next((n for n in names if n not in out.values()), names[0])
+    return out
+
+
 def home(url: str, pages: dict) -> str:
     lang = lang_of(url)
     t = TEXT[lang]
@@ -414,10 +476,12 @@ def home(url: str, pages: dict) -> str:
     mine = {u.removeprefix(url): parse(s) for s, u in pages.items() if lang_of(u) == lang and not u.endswith("how/")}
     order = sorted((u for u in mine if u != "report/"), key=lambda u: (mine[u]["date"], u), reverse=True)
 
+    thumbs, up = thumbnails(pages), "../" if lang == "fr" else ""
+
     def entry(u: str) -> str:
         p = mine[u]
-        return (f'<li><h3><a href="{u}">{page.inline(p["title"])}</a></h3><p class="by"><time datetime="{p["date"]}">{day(p["date"], lang)}</time></p>'
-                f'<p>{page.inline(p["summary"]["Question"].strip())}</p></li>')
+        return (f'<li><div><p class="by"><time datetime="{p["date"]}">{day(p["date"], lang)}</time></p><h3><a href="{u}">{page.inline(p["title"])}</a></h3>'
+                f'<p>{page.inline(p["summary"]["Question"].strip())}</p></div><img src="{up}thumbs/{thumbs[u]}.svg" alt="" width="176" height="110"></li>')
 
     main = f"""<div class="full">
 <h1>{t['title']}</h1>
@@ -427,13 +491,9 @@ def home(url: str, pages: dict) -> str:
 <ul class="list">{entry('report/')}</ul>
 <h2 id="articles">{t['articles']}</h2>
 <p>{t['order']}</p>
-<ul class="list">{"".join(entry(u) for u in order)}</ul>
+<ol class="list line" reversed>{"".join(entry(u) for u in order)}</ol>
 </div>"""
     return shell(url, t["brand"], t["lead"], main)
-
-
-ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#081F5C"/>'
-        '<path d="M11 25V7h12M11 16h9" stroke="#fff" stroke-width="3.4" fill="none"/></svg>\n')
 
 
 def build(out: Path) -> dict[str, str]:
@@ -445,7 +505,9 @@ def build(out: Path) -> dict[str, str]:
         files[url + "index.html"] = document(src, url, pages) if url.endswith("how/") else publication(src, url, pages, tables[lang_of(url)])
     files["style.css"] = asset("style.css")
     files["share.js"] = asset("share.js")
-    files["icon.svg"] = ICON
+    files["icon.svg"] = logo()
+    for name in thumbnails(pages).values():
+        files[f"thumbs/{name}.svg"] = thumbnail(name)
     lost = "".join(f'<h1 lang="{k}">{TEXT[k]["missing"]}</h1><p lang="{k}"><a href="{SITE}{r}">{TEXT[k]["all"]}</a></p>' for k, r in (("en", ""), ("fr", "fr/")))
     page = shell("", "Page not found", "Page not found.", f'<div class="full">{lost}</div>', twin=False)
     files["404.html"] = re.sub(r'href="(?!https?:|#|mailto:)(?:\./)?', f'href="{SITE}', page)
