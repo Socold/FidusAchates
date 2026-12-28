@@ -5,21 +5,21 @@
 > was confirmed in the source before being written down, and every one is now
 > fixed; the fix and the test that guards it are named. Kept as a record: the
 > point of a review is what it teaches, and most of what it taught here was that
-> my own tests were not looking in the right places.
+> the existing tests were not looking in the right places.
 
 ## Verdict at review time
 
 The architecture was sound and matched the specifications; the code was clean
 and well tested on its pure logic; but the project was more "verified
 foundations" than "system that works for real", and it held several bugs the
-tests had not caught, two of which contradicted my own security requirements.
+tests had not caught, two of which contradicted the project's own security requirements.
 
 ## Confirmed bugs
 
 | # | Where | What | Severity | Fix |
 |---|---|---|---|---|
 | 1 | `engine.py` | The CUSUM was never reset after an alarm: one alarm made every later window "alarmed" for the session. The spec said reset at L4. | High | Reset at L4; the decision carries the statistic before the reset. Test: a genuine window after an alarm is not alarmed. |
-| 2 | `console.py` | The session token travelled in the URL, including the SSE stream. My own SR-9 says cookie, never URL. | High | HttpOnly, SameSite=Strict cookie set by a one-time bootstrap link that dies on first use. Tests: link works once, then 403; foreign Host refused even with the cookie. |
+| 2 | `console.py` | The session token travelled in the URL, including the SSE stream. SR-9 says cookie, never URL. | High | HttpOnly, SameSite=Strict cookie set by a one-time bootstrap link that dies on first use. Tests: link works once, then 403; foreign Host refused even with the cookie. |
 | 3 | `confine.rs` | The seccomp filter checked no ABI (a 32-bit syscall uses another table: bypass) and did not block io_uring (which can create sockets). Both identified at design time, neither implemented. | High | Non-native ABI is killed; io_uring_setup refused; the self-test checks both. Verified on the real machine and by an integration test on the real binary. |
 | 4 | `live.py` | The console's profile count added the same enrolled template every segment, so it always collapsed to one. | Medium | A template per observed segment. |
 | 5 | demos | `reference=genuine` made every likelihood ratio exactly zero: the Identity channel looked alive and was inert. | Medium | The engine refuses it; `None` uses a wide fallback and says so; demos enrol on a temporal split and announce when a trace is too short. |

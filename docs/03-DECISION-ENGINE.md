@@ -46,14 +46,14 @@ E = b + Σ_i  w_i · q_i · e_i
 - `b`: offset learned at the same time; together with the weights it calibrates the fused score.
 - `q_i`: **quality** of the current observation, in `[0, 1]` (enough observations, acceptable estimator variance). Zero if the evidence is too thin (FR-11): the signal then does not vote at all.
 
-**Within** a signal, the per-observation evidence of one window is not a plain sum. Each observation is clamped (6 dB), and a signal counts at most `n_eff_max` observations' worth: up to that, the sum; beyond, the mean per observation times `n_eff_max`. Observations of one signal in one window are strongly correlated (successive pointer motion events belong to one gesture), and the plain sum treated them as independent: pointer velocity, with one observation per motion event, reached hundreds of decibans per window and drowned every other signal, so a different typist who handled the pointer like me went unseen. The mean keeps the direction and strength of a signal; the cap bounds how many independent votes it gets. Measured on synthetic data (a different typist, same pointer): detected 8 times out of 8 in a median 26 s, against 7 out of 8 in 104 s before, with no false alarm on me either way. The cost, also measured: someone with my exact typing and pointer speed who differs only by habits (directions, overshoot, shortcuts) is no longer caught on habits alone (0 out of 8, against 4 out of 8), because the keystroke signals now outvote them. Results committed before 2026-10-21 were computed with plain sums.
+**Within** a signal, the per-observation evidence of one window is not a plain sum. Each observation is clamped (6 dB), and a signal counts at most `n_eff_max` observations' worth: up to that, the sum; beyond, the mean per observation times `n_eff_max`. Observations of one signal in one window are strongly correlated (successive pointer motion events belong to one gesture), and the plain sum treated them as independent: pointer velocity, with one observation per motion event, reached hundreds of decibans per window and drowned every other signal, so a different typist who handled the pointer like the owner went unseen. The mean keeps the direction and strength of a signal; the cap bounds how many independent votes it gets. Measured on synthetic data (a different typist, same pointer): detected 8 times out of 8 in a median 26 s, against 7 out of 8 in 104 s before, with no false alarm on the owner either way. The cost, also measured: someone with the owner's exact typing and pointer speed who differs only by habits (directions, overshoot, shortcuts) is no longer caught on habits alone (0 out of 8, against 4 out of 8), because the keystroke signals now outvote them. Results committed before 2026-10-21 were computed with plain sums.
 
 **Across** signals, each one is bounded in each window, on both sides:
 
 - It accuses by at most **10 dB** (`accuse_cap`). The tails of the models are not exact, and the observations of one scroll or one gesture are one event: without the bound, one odd turn of the wheel reached 120 dB and raised the alarm alone.
-- Without a population to compare with, it vouches by at most **1 dB** (`fallback_vouch_cap`). First set for the pointer ([research article](../research/articles/2026-11-14-mouse-vouching.md)), it now holds for typing, shortcuts and applications too: against a widened copy of myself, everyone looks a little like me, and one typed line used to erase any suspicion.
+- Without a population to compare with, it vouches by at most **1 dB** (`fallback_vouch_cap`). First set for the pointer ([research article](../research/articles/2026-11-14-mouse-vouching.md)), it now holds for typing, shortcuts and applications too: against a widened copy of the owner, everyone looks a little like the owner, and one typed line used to erase any suspicion.
 
-Measured on 2026-12-28 (`research/results/2026-12-28-false-alarms`). The weights `w_i` are still all 1: learning them needs real people on my machine.
+Measured on 2026-12-28 (`research/results/2026-12-28-false-alarms`). The weights `w_i` are still all 1: learning them needs real people on the same machine.
 
 The fusion is linear, so the contribution `w_i · q_i · e_i` of each signal is **exact**. That is the property the whole explainability argument rests on (ADR-0004), and it is untouched.
 
@@ -66,11 +66,11 @@ posterior_dB = prior_dB + S
 P(impostor)  = 1 / (1 + 10^(-posterior_dB / 10))
 ```
 
-where `S` is the accumulated evidence of section 4. The prior is **-25 dB** (about one chance in three hundred that a given stretch of activity is not mine). With it, `P = 0.50` is reached at `S = 25 dB`, and `P = 0.91` at the alarm. It was -10 dB until 2026-12-28, and the bar was red during 15 % of my own windows as the detector ran; replayed, it is 2.5 % now.
+where `S` is the accumulated evidence of section 4. The prior is **-25 dB** (about one chance in three hundred that a given stretch of activity is not the owner's). With it, `P = 0.50` is reached at `S = 25 dB`, and `P = 0.91` at the alarm. It was -10 dB until 2026-12-28, and the bar was red during 15 % of the owner's windows in the pilot; replayed with the current settings, it is 2.5 %.
 
 The displayed probability is an **aid to reading**. Alarms are not triggered by it but by the run-length thresholds of section 4; the two are specified separately on purpose.
 
-Because the CUSUM stops at zero, `1 - P(impostor)` never rises above what the prior says, however strongly I am recognised. The confidence shown next to the learning progress therefore comes from a second, two-sided sum, the **recognition meter**: `R = clamp(R + E, -20 dB, +20 dB)`, read as `1 - P` with a prior of its own, -10 dB: 91 % before any evidence. It reaches 99.9 % when I am clearly recognised, and since it is bounded it needs at most 20 dB of contrary evidence to turn when someone else takes over. It resets with the session and never raises an alarm.
+Because the CUSUM stops at zero, `1 - P(impostor)` never rises above what the prior says, however strongly the owner is recognised. The confidence shown next to the learning progress therefore comes from a second, two-sided sum, the **recognition meter**: `R = clamp(R + E, -20 dB, +20 dB)`, read as `1 - P` with a prior of its own, -10 dB: 91 % before any evidence. It reaches 99.9 % when the owner is clearly recognised, and since it is bounded it needs at most 20 dB of contrary evidence to turn when someone else takes over. It resets with the session and never raises an alarm.
 
 ## 3. Reference densities
 
@@ -80,10 +80,10 @@ Each signal needs two densities: under the genuine hypothesis and under the impo
 - **Latencies are modelled on a log scale.** Hold times, flight times and pointing times are right-skewed, close to log-normal. A Gaussian on the raw scale gives wrong likelihood ratios in the tails, which is exactly where the evidence is. Default model: Gaussian on the **log** value, or a **two-component mixture** when the distribution is clearly bimodal. The mixture is chosen only when it wins on BIC by a margin and its components are separated (pooled sigma), after trimming heavy-tail outliers, so a merely skewed sample is not split. A single log-normal over two regimes inflates its sigma and lets a close impostor through; the mixture keeps the density low in the valley (measured in `research/results/2026-09-20-off-model-remedies`).
 - **The no-population reference is scaled from the within-regime spread**, never from a bimodal signal's envelope: the envelope is inflated by the distance between regimes, and a reference built on it was so wide that everything near the user looked genuine.
 - **Impostor**: two sources, in order of preference:
-  1. The other profiles observed **on the same machine**, from two people on. One person is not a population: with a single guest as reference, my own unusual windows looked more like them than like me, and false alarms doubled (3.7 to 8 per 8 hours).
+  1. The other profiles observed **on the same machine**, from two people on. One person is not a population: with a single guest as reference, the owner's unusual windows looked more like the guest than like the owner, and false alarms doubled (3.7 to 8 per 8 hours).
   2. A wide non-informative model centred on the genuine one.
 
-Public corpora are **not** an impostor reference for my machine: they were recorded on other hardware, and hardware differences dominate differences between people (design review B4). They serve within-corpus experiments only.
+Public corpora are **not** an impostor reference for a given machine: they were recorded on other hardware, and hardware differences dominate differences between people (design review B4). They serve within-corpus experiments only.
 
 **Calibration is mandatory.** Raw expert scores are not probabilities. Each expert goes through calibration, validated with a reliability diagram (FR-30). Without this step the addition is wrong and the explanation misleading.
 
@@ -107,7 +107,7 @@ What the reflecting barrier at zero buys:
 
 ### 4.2 Thresholds from run lengths
 
-Thresholds are set from **average run lengths**, which are my primary metrics:
+Thresholds are set from **average run lengths**, which are the primary metrics:
 
 | Quantity | Meaning | Metric |
 |---|---|---|
@@ -128,7 +128,7 @@ Levels are bands of the CUSUM statistic. With the prior of -25 dB:
 | **L3** | `25 ≤ S < h` | 0.50 and above | Doubt | **Red overlay** (FR-60) |
 | **L4** | `S ≥ h` | | Alarm | Alert, full decision event, statistic reset |
 
-The probabilities in this table are computed from the formula of section 2.2, and a unit test recomputes them: the table can no longer drift from the formula. `h` is **35 dB**, from the run length measured on my own days: 0.6 false alarm per 8 hours.
+The probabilities in this table are computed from the formula of section 2.2, and a unit test recomputes them: the table can no longer drift from the formula. `h` is **35 dB**, from the run length measured in the single-participant pilot: 0.6 false alarm per 8 hours.
 
 **Hysteresis** (FR-62): going down a level requires dropping 3 dB below the rising threshold.
 
@@ -175,7 +175,7 @@ Some facts need no statistics: a remote-desktop session is active, or the shell 
 
 ## 5. Calibration: when is the model ready?
 
-My starting question: from what duration of use do I have enough data to recognise someone reliably?
+The starting question: from what duration of use is there enough data to recognise someone reliably?
 
 **Answer: `X` is not a duration, it is a statistical condition, and its value in hours depends on the machine and the user.** The system measures `X` instead of postulating it.
 
@@ -192,9 +192,9 @@ The enrolment phase ends when all four criteria are satisfied simultaneously. Ea
 
 The code asked for 90 % of *simulated* impostors caught as well until 2026-12-28. It no longer does; with real guests, it still asks for 90 % of them.
 
-Once ready, the model stays ready and keeps following me: a weaker curve no longer brings an older model back, only missing data does.
+Once ready, the model stays ready and keeps following its user: a weaker curve no longer brings an older model back, only missing data does.
 
-C3 is the decisive criterion. It deliberately measures only what can be measured honestly on one machine: that the model **keeps recognising me** on sessions it has not seen. It says nothing about rejecting impostors; an EER estimated against foreign hardware would be flattering and false (design review B4). Impostor rejection is measured separately, with real same-machine sessions, in the evaluation protocol. C1 prevents computing C3 on too little data, C2 guarantees that a transient regime has not been frozen, C4 that a single context has not been learned.
+C3 is the decisive criterion. It deliberately measures only what can be measured honestly on one machine: that the model **keeps recognising its user** on sessions it has not seen. It says nothing about rejecting impostors; an EER estimated against foreign hardware would be flattering and false (design review B4). Impostor rejection is measured separately, with real same-machine sessions, in the evaluation protocol. C1 prevents computing C3 on too little data, C2 guarantees that a transient regime has not been frozen, C4 that a single context has not been learned.
 
 ### 5.2 The convergence curve (FR-22)
 
@@ -247,7 +247,7 @@ A new, well-separated regime that is **temporally interleaved** with a known reg
 
 **At enrolment**, segments are grouped into regimes by agglomeration on their per-segment templates (`fit_modes`) and one template is fitted per regime. **At decision time**, a segment is scored against its best-matching mode (the one with the least evidence for the impostor hypothesis), so a person on two keyboards is not their own impostor, while an impostor has to be far from every mode. What modes add over per-signal mixtures is **joint structure**: a mixture makes each signal bimodal on its own, so someone copying regime A's holds and regime B's rhythm is plausible signal by signal, and only modes reject the combination (measured: 0 % detected by mixtures alone, 100 % with modes). Modes only help when regimes are well separated on every signal involved; otherwise the impostor borrows the mode where its mismatch is mild.
 
-**Usage is a known regime.** Some regimes have an observable cause: I type and point differently when I play, write or browse, and the focus category says which (FR-5, eight values). Each window carries the category in focus when it ended. Once a usage holds enough of my data (30 windows, 1500 keystrokes; 3000 pointer moves for the pointer), it gets its own keystroke modes and pointer template, and a window of that usage is scored against them only; a usage without them falls back to the global modes. The best-matching rule then only chooses among the modes of the usage I am in, so an impostor cannot borrow my gaming rhythm while writing a document (measured on synthetic typists: 0 % detected by global modes, 100 % at the first window with usage-aware ones, no false alarm on me in either usage nor when I type in a game's chat; `research/results/2026-10-21-usage-aware/`). Modes stay inside each usage for exactly that chat case.
+**Usage is a known regime.** Some regimes have an observable cause: people type and point differently when they play, write or browse, and the focus category says which (FR-5, eight values). Each window carries the category in focus when it ended. Once a usage holds enough of the owner's data (30 windows, 1500 keystrokes; 3000 pointer moves for the pointer), it gets its own keystroke modes and pointer template, and a window of that usage is scored against them only; a usage without them falls back to the global modes. The best-matching rule then only chooses among the modes of the current usage, so an impostor cannot borrow the owner's gaming rhythm while writing a document (measured on synthetic typists: 0 % detected by global modes, 100 % at the first window with usage-aware ones, no false alarm on the owner in either usage nor when typing in a game's chat; `research/results/2026-10-21-usage-aware/`). Modes stay inside each usage for exactly that chat case.
 
 ### 6.2 Clustering
 
@@ -255,7 +255,7 @@ Representation: each activity window produces a vector of normalised signals. Cl
 
 ### 6.3 Revision (FR-41, FR-43)
 
-This is the behaviour I want: start by believing in several users, then understand through cross-checking that there are fewer.
+This is the intended behaviour: start by believing in several users, then understand through cross-checking that there are fewer.
 
 At regular intervals the system tests each pair of profiles:
 

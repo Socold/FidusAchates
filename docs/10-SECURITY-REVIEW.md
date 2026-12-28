@@ -108,15 +108,15 @@ key and the package is missing, for instance after a new version of Python, the
 daemon stops with an import error. That is safe, nothing is written in clear, but
 the message does not say what to do.
 
-### My own key
+### The owner's key
 
 The fine mode and, at home, the audit journal are sealed to a second key, which
 the session does not hold ([ADR-0016](adr/0016-fine-mode.md)).
 
 - The private half is stored wrapped twice (scrypt with 128 MiB, AES-256-GCM): by
   a generated passphrase of about 75 bits, and by a recovery key of 160.
-- It is in the daemon's memory between unlock and lock. A process running as me
-  can read it then, or show me a false passphrase field. This protects a locked
+- It is in the daemon's memory between unlock and lock. A process running as the owner
+  can read it then, or show a false passphrase field. This protects a locked
   computer, a disk and a backup, not a session that is already taken over.
 - One key opens both at home. An auditor's key, at work, is separate and opens
   the journal only.
@@ -164,14 +164,14 @@ tests in CI (`crates/fidus-agent/tests/content_free.rs`, `lockdown.rs`). No gap.
   port.
   Its actions (POST) need the session cookie and a loopback `Origin`. They can
   now also delete the journal or the fine data, without the passphrase: someone
-  with my open session could delete the files anyway. **It asks for no
-  re-authentication** (F5): whoever sits at my open session can read why the
-  detector doubts, and correct answers. What is sealed to my own key stays closed.
+  with the owner's open session could delete the files anyway. **It asks for no
+  re-authentication** (F5): whoever sits at the open session can read why the
+  detector doubts, and correct answers. What is sealed to the owner's key stays closed.
 - **Browser**: the clipboard holds a secret after "copy", and the downloaded
   extract is not encrypted. Both are said in the console or the user guide.
 - **UNIX socket / console link**: `0600`, in `$XDG_RUNTIME_DIR`. Good.
 - **D-Bus to the GNOME extension**: carries focus category and overlay state, no
-  content. With the fine mode on, any program of my session can also ask for the
+  content. With the fine mode on, any program of the session can also ask for the
   ninth of the screen the pointer is in and the application's fingerprint. In scope for the WP3 attack bench, still to be run.
 - **Shell hook** (`contrib/shell/fidus-actions.bash`, ADR-0014): sends action
   **classes** only, never the command or its arguments, to a `0600` file in the
@@ -228,7 +228,7 @@ for exactly that. The project does the opposite:
 - It keeps no network path, so there is nothing for egress monitoring to catch
   and nothing to hide.
 
-The correct answer to "antivirus flags my behavioural tool" is code signing,
+The correct answer to "antivirus flags a behavioural tool" is code signing,
 notarization and allowlisting — being known — not evasion. This position is
 deliberate and is not open for a build-time flag that reverses it.
 

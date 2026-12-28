@@ -25,14 +25,14 @@ zone and fingerprint in fine mode           └──► ~/.local/share/fidusach
 | No raw events | The reduced trace is kept 30 days, to replay it |
 | `fidus-cli` | The console, and `python -m fidus_lab.audit` and `fidus_lab.fine` |
 | Console started on demand | Part of the daemon, always there |
-| System re-authentication to open the console (SR-10) | Not done: a one-time link, readable by my session only. What is sealed to my own key does ask for the passphrase |
+| System re-authentication to open the console (SR-10) | Not done: a one-time link, readable by the user's session only. What is sealed to the owner's key does ask for the passphrase |
 
 Two keys protect what is stored:
 
 | Key | Opens | Held by |
 |---|---|---|
 | Keyring key | Model, closed days, guests, technical state | The session, so the daemon reads them at any time |
-| My own key (`fidus_lab.owner_key`) | Fine observations and, at home, the audit journal | Me: a passphrase or a recovery key. The daemon writes without it and holds it in memory only between unlock and lock |
+| Owner's key (`fidus_lab.owner_key`) | Fine observations and, at home, the audit journal | The owner: a passphrase or a recovery key. The daemon writes without it and holds it in memory only between unlock and lock |
 
 At work the journal is sealed to an auditor's key instead, and nothing on the computer opens it.
 

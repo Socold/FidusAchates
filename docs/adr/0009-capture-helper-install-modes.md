@@ -26,7 +26,7 @@ In both modes, network isolation is **self-applied**: `no_new_privs`, a seccomp 
 
 The helper is the recorder's capture stage and nothing else, so it costs little code, and it is the part that would have to be audited in any case. Privacy reduction happens inside it: what crosses the socket already contains no keycode.
 
-On my own machine the account was already in `input`, so simple mode adds no exposure there. That is a fact about one machine, and the reason I did not see the problem sooner.
+On the test machine the account was already in `input`, so simple mode adds no exposure there. That is a fact about one machine, and the reason I did not see the problem sooner.
 
 ## Consequences
 

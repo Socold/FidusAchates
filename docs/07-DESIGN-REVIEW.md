@@ -44,7 +44,7 @@ S_t = max(0, S_{t-1} + e_t)        alarm when S_t ≥ h
 Three things make it a better fit than what I specified:
 
 1. The reflecting barrier at zero replaces the half-life. One hard-to-tune parameter disappears, and genuine evidence accumulated over a long morning can no longer be "spent" by an impostor in the afternoon.
-2. The threshold `h` is set from a target **average run length to false alarm**, which is exactly my primary metric ANGA. Expected detection delay is about `h` divided by the mean evidence per window under the impostor hypothesis, which is ANIA. The engine and the evaluation protocol finally speak the same language.
+2. The threshold `h` is set from a target **average run length to false alarm**, which is exactly the primary metric ANGA. Expected detection delay is about `h` divided by the mean evidence per window under the impostor hypothesis, which is ANIA. The engine and the evaluation protocol finally speak the same language.
 3. `S_t` is still a sum of per-signal contributions since the last reset, so exact explainability is preserved.
 
 There is some irony in the catalogue listing CUSUM as meta-signal F01 while the engine itself uses the wrong tool.
@@ -102,7 +102,7 @@ I dismissed the alternative in ADR-0006 with a bad argument ("the confinement ga
 
 Alternative: a very small privileged helper, a system service running as a dedicated `fidus` account in the `input` group, that opens the devices and forwards only **already reduced** events (timestamp, key class, device) over a UNIX socket, checking the peer's credentials. The user never joins `input`. Cost: root at installation and a system service, which breaks INS-12.
 
-On my own machine the account is already in `input`, so the marginal cost is nil. For anyone else it is real. **Proposal**: support both. "Simple" mode (group) documented as acceptable on a personal research machine only, with the exposure stated plainly; "hardened" mode (helper) as the recommended installation everywhere else. INS-12 and ADR-0006 to be rewritten accordingly.
+On the test machine the account is already in `input`, so the marginal cost is nil. For anyone else it is real. **Proposal**: support both. "Simple" mode (group) documented as acceptable on a personal research machine only, with the exposure stated plainly; "hardened" mode (helper) as the recommended installation everywhere else. INS-12 and ADR-0006 to be rewritten accordingly.
 
 ### B2. Writing ninety extractors in Rust before knowing which signals matter
 
@@ -110,7 +110,7 @@ ADR-0001 puts the whole pipeline in Rust from work package 1. But which signals 
 
 **Proposal**: the Rust agent starts as a **recorder** only: capture, privacy reduction, trace writing. Small, stable, auditable. All feature extraction, experts and fusion live in Python, offline, until measurement has selected the useful signals. Only those get ported.
 
-This exposes a contradiction I had not seen. FR-8 forbids persisting raw events; FR-71 demands replay. Replaying stored *window vectors* can re-run the fusion, but it cannot evaluate a **new signal**, which needs the events. Research replay requires reduced event traces. This has to be said openly: a `research-trace` build feature, off by default, absent from release builds, storing reduced events only (timestamp, class, biomechanical class, device), encrypted, used on my machine. FR-8 then applies to release builds, and the privacy register gains a line.
+This exposes a contradiction I had not seen. FR-8 forbids persisting raw events; FR-71 demands replay. Replaying stored *window vectors* can re-run the fusion, but it cannot evaluate a **new signal**, which needs the events. Research replay requires reduced event traces. This has to be said openly: a `research-trace` build feature, off by default, absent from release builds, storing reduced events only (timestamp, class, biomechanical class, device), encrypted, used on the test machine. FR-8 then applies to release builds, and the privacy register gains a line.
 
 ### B3. One global damping factor cannot correct heterogeneous correlations
 
@@ -120,17 +120,17 @@ The engine corrects the false independence assumption with a single factor `λ` 
 
 ### B4. The self-estimated EER of criterion C3 is biased by hardware
 
-C3 estimates the EER against "a reference impostor population drawn from the public corpora". Those corpora were recorded on other keyboards, other mice, other operating systems, with other timer resolutions. Hardware and capture-stack differences dominate differences between people. The classifier will learn to tell *my keyboard* from *theirs* and report an excellent, meaningless EER.
+C3 estimates the EER against "a reference impostor population drawn from the public corpora". Those corpora were recorded on other keyboards, other mice, other operating systems, with other timer resolutions. Hardware and capture-stack differences dominate differences between people. The classifier will learn to tell *this keyboard* from *theirs* and report an excellent, meaningless EER.
 
-The real impostor sits at **my** machine with **my** devices, where every hardware-correlated feature is worthless.
+The real impostor sits at the **same** machine with the **same** devices, where every hardware-correlated feature is worthless.
 
 **Corrections**: use public corpora only for within-corpus experiments; state that the self-estimated figure is an optimistic bound; treat same-machine impostor sessions as the only honest measurement; and demote signals such as B21 (device signature) to mode detection, never identity evidence.
 
 ### B5. AC-1 cannot be measured by one person
 
-AC-1 demands an EER under 5 % against human impostors, and my own protocol demands bootstrap confidence intervals **over subjects**. With the two or three consenting friends I can realistically recruit, that interval spans tens of points. I wrote a criterion I cannot verify.
+AC-1 demands an EER under 5 % against human impostors, and the protocol demands bootstrap confidence intervals **over subjects**. With the two or three consenting participants I can realistically recruit, that interval spans tens of points. I wrote a criterion I cannot verify.
 
-**Proposal**: two explicit tiers. Statistical claims come from public corpora, where the number of subjects supports them. My own machine is a **case study**: detection delays per session, false alarm counts, no EER claim. AC-1 to be reworded; AC-4 (false alarms per 8 h) stays as is, being both measurable alone and the criterion that decides whether the tool gets kept.
+**Proposal**: two explicit tiers. Statistical claims come from public corpora, where the number of subjects supports them. The test machine is a **case study**: detection delays per session, false alarm counts, no EER claim. AC-1 to be reworded; AC-4 (false alarms per 8 h) stays as is, being both measurable alone and the criterion that decides whether the tool gets kept.
 
 ### B6. Ninety signals is a liability
 

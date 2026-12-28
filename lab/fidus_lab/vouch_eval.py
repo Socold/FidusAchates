@@ -5,7 +5,7 @@ wide reference centred on my own model. Anyone on the same mouse lands near
 that centre, so the reference says "more like the owner" for nearly every
 hand. This bench measures that, and the cap on vouching that answers it:
 
-- on my own data (the daemon's store, read with the keyring key): my
+- on the owner's data (the daemon's store, read with the keyring key): my
   held-out sessions (false alarms per hour, recognition), every recorded
   guest, and impostors simulated from my held-out data, for each cap;
 - per signal, the mean evidence of my segments and of each guest's;

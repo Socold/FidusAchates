@@ -12,7 +12,7 @@ Speeds, distances in counts and wheel cadence are therefore left out.
 
 Measured on Balabit with three groups that never mix: the user, half of the
 others as reference, the other half as impostors, and then the halves
-exchanged. On my own traces (`--mine`), what the reference does to my own
+exchanged. On the owner's traces (`--mine`), what the reference does to my own
 evidence. The step that decides, a real guest on my own hardware, cannot be
 done here.
 """

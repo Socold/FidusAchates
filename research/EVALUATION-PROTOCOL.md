@@ -64,7 +64,7 @@ Mean and 95th percentile CPU, resident memory, storage growth per day, decision 
 
 The corpora are not redistributed in the repository: `fidus-lab` provides ingestion scripts and the access conditions.
 
-**Public corpora are used for within-corpus experiments only.** They were recorded on other keyboards, mice and capture stacks, and hardware differences dominate differences between people. Using them as an impostor population against my own machine would measure "my keyboard versus theirs" and yield an excellent, meaningless figure.
+**Public corpora are used for within-corpus experiments only.** They were recorded on other keyboards, mice and capture stacks, and hardware differences dominate differences between people. Using them as an impostor population against the test machine would measure "this keyboard versus theirs" and yield an excellent, meaningless figure.
 
 ### 2.2 Own collection
 
@@ -82,7 +82,7 @@ Any trace involving a third party requires their prior written consent, in line 
 
 ## 3. Methodological rules
 
-0. **Two tiers of evidence, never mixed.** *Statistical claims* (EER, DET curves, confidence intervals) come from public corpora, where the number of subjects supports them. *My own machine is a case study*: per-session detection delays, false alarm counts from annotated alerts, run lengths. With two or three recruited impostors, a bootstrap over subjects spans tens of points, so no EER is claimed from it.
+0. **Two tiers of evidence, never mixed.** *Statistical claims* (EER, DET curves, confidence intervals) come from public corpora, where the number of subjects supports them. *The test machine is a case study*: per-session detection delays, false alarm counts from annotated alerts, run lengths. With two or three recruited impostors, a bootstrap over subjects spans tens of points, so no EER is claimed from it.
 1. **Temporal cross-validation only.** Training on the first `k` sessions, test on the next. Random cross-validation would mix past and future and produce optimistic, false figures.
 2. **No leakage of the impostor population.** Profiles used as the impostor reference during training are never those of the test.
 3. **Confidence intervals are mandatory.** 95 % bootstrap, over subjects and not over windows (the windows of one subject are not independent). **An EER quoted without a confidence interval is rejected.**
@@ -114,7 +114,7 @@ Reminder of the overall acceptance criteria of the [requirements](../docs/01-REQ
 | ID | Target |
 |---|---|
 | AC-1 | Public corpora: fused EER per window within 2 points of the published state of the art, with confidence interval |
-| AC-1b | My machine: every same-machine impostor session detected, delay reported per session, no EER claimed |
+| AC-1b | Test machine: every same-machine impostor session detected, delay reported per session, no EER claimed |
 | AC-2 | Median TTD under 90 s for a human impostor |
 | AC-3 | TTD under 10 s for automated input, with no enrolment |
 | AC-4 | Fewer than one false alarm per 8 h of legitimate use |

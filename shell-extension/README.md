@@ -8,7 +8,7 @@ Two jobs, a third one only on request, and nothing else (architecture section 2.
    of four states, driven over D-Bus:
    - `off`: the daemon is not running (dim grey icon, no text);
    - `learning`: enrolment in progress, with its percentage, then how sure the
-     engine is that I am the one typing once a window has been scored (grey,
+     engine is that the owner is the one typing once a window has been scored (grey,
      `34% · 91%`);
    - `recognized`: the current actor matches the enrolled user (green icon,
      with the same confidence, `91%`);
@@ -37,7 +37,7 @@ Two jobs, a third one only on request, and nothing else (architecture section 2.
 - `SetStatus(s state, u percent)`: set the state (`off`, `learning`,
   `recognized`, `alert`; anything else is treated as `off`) and its percentage.
 - `SetIndicator(s state, u percent, i confidence)`: as `SetStatus`, plus the
-  confidence that the person at the keyboard is me, in percent (`-1`: no
+  confidence that the person at the keyboard is the owner, in percent (`-1`: no
   score yet). The daemon uses this one and falls back to `SetStatus` when the
   loaded extension predates it.
 - `SetConfidence(u percent, s channel)`: above 50, switch to `alert` with that
@@ -91,7 +91,7 @@ Wayland), and enable it:
     gdbus call --session -d org.fidusachates.Overlay \
       -o /org/fidusachates/Overlay -m org.fidusachates.Overlay.GetContext
 
-I test it without touching my session in a headless shell with its own bus and
+It can be tested without touching the running session, in a headless shell with its own bus and
 data directories:
 
     XDG_DATA_HOME=... XDG_CONFIG_HOME=... XDG_RUNTIME_DIR=/tmp/short \

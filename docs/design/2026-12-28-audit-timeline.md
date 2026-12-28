@@ -1,6 +1,6 @@
 # The audit timeline
 
-> 2026-12-28. Implemented in `fidus_lab.audit`, off until I start it. Follows sections 4 and 5 of the [study](../12-STUDY-EXISTING-WORK.md).
+> 2026-12-28. Implemented in `fidus_lab.audit`, off until started. Follows sections 4 and 5 of the [study](../12-STUDY-EXISTING-WORK.md).
 
 **Purpose.** Let someone check afterwards what the detector decided and how sure it was, for instance after an incident, without learning what the person was doing.
 
@@ -10,7 +10,7 @@ At home, all of it is in the console: set up in **Protection**, read and extract
 
 | Who | Command |
 |---|---|
-| Me, at home | `python -m fidus_lab.audit init`, then restart the detector. Sealed to my own key, made if needed |
+| The owner, at home | `python -m fidus_lab.audit init`, then restart the detector. Sealed to the owner's key, made if needed |
 | An auditor, on their own machine | `... audit keygen KEY.pem`, then hands over `KEY.pub` only |
 | A company computer | `... audit init --company KEY.pub` |
 | Opening it | `... audit extract [--key KEY.pem] --reason "..." --out DIR [--since D --until D]` |
@@ -24,7 +24,7 @@ The extract holds `timeline.jsonl`, which follows the format Timesketch imports 
 | Key | Opens | Where it is |
 |---|---|---|
 | Keyring key | Model, traces | This computer |
-| My own key, at home | The journal and the fine mode | Me: a passphrase or a recovery key |
+| Owner's key, at home | The journal and the fine mode | The owner: a passphrase or a recovery key |
 | Audit key, at work | The journal only | The auditor, behind a passphrase |
 
 The computer has the public half, and at home the private half wrapped by secrets it does not keep: it writes entries it cannot read back. The auditor cannot open the model or the traces.
@@ -33,7 +33,7 @@ The computer has the public half, and at home the private half wrapped by secret
 
 Each entry carries a MAC, and its key is replaced by its own hash right after use. The first key is sealed to the auditor, who recomputes the others.
 
-| Someone who takes over my session... | Seen by the auditor? |
+| Someone who takes over the session... | Seen by the auditor? |
 |---|---|
 | changes, removes, reorders or copies an earlier entry | Yes |
 | deletes the most recent entries and lets the detector go on | Yes, numbers are missing |

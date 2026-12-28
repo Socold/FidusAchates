@@ -14,7 +14,7 @@ existed stays readable and is sealed the next time it is written.
 What this protects: copies of the data folder that leave the session (a
 backup, a sync, a disk image, another account). What it does not: a process
 running as me while the session is open can ask the keyring for the key, as
-the daemon does. /home is already encrypted at the block level on my machine;
+the daemon does. Disk encryption, where present, is a separate layer;
 sealing adds the copies that the disk encryption does not follow.
 
 `configure` is called once by the daemon. Without it (tests, offline tools,

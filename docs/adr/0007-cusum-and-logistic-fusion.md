@@ -36,5 +36,5 @@ Both choices are **linear in the per-signal evidence**, so the contribution of e
 
 - CUSUM has no "conclude genuine" outcome. The adaptation admission filter, which relied on it, becomes: `S = 0` over several consecutive windows **and** clearly negative window evidence.
 - `S` only moves on input. Clearing an alert when an impostor walks away needs events: session lock and idle, both delivered by logind, so the agent still never polls.
-- The fusion weights need labelled development data. On public corpora that is available; on my machine the impostor side is thin, which is one more reason the Identity channel is calibrated on corpora first.
+- The fusion weights need labelled development data. On public corpora that is available; on a single machine the impostor side is thin, which is one more reason the Identity channel is calibrated on corpora first.
 - The level table in 03 is computed from the formula, and a unit test recomputes it. It was wrong once because it was written by hand.

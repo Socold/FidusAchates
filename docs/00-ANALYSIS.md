@@ -6,7 +6,7 @@
 
 ## 1. Restating the problem
 
-What I am trying to build goes, in academic terms, by the following name:
+In academic terms, the subject of the project has the following name:
 
 > **Multimodal implicit continuous authentication through behavioural biometrics, local, explainable, with unsupervised estimation of the number of distinct users and detection of non-human input.**
 
@@ -33,7 +33,7 @@ The GDPR (art. 4-14) defines biometric data as *"personal data resulting from sp
 
 In other words: **a tool whose very function is to tell one user from another produces biometric data by construction.** A behavioural template is not anonymous, it is pseudonymised at best.
 
-**Decision.** I drop the word "anonymous" and replace it with three verifiable commitments, stronger in practice than the label:
+**Decision.** The project drops the word "anonymous" and replaces it with three verifiable commitments, stronger in practice than the label:
 
 - **Content-free**: no typed content is captured, stored or reconstructible (no text, URL, file name, or window title in clear).
 - **Identity-free**: no civil identifier, account, e-mail, MAC address, serial number. Profiles are opaque labels (`profile-a1b2`).
@@ -88,7 +88,7 @@ So the GNOME Shell extension is not a convenience: it is a required component, f
 
 Displaying a suspicion indicator tells the impostor he has been detected and lets him iterate until he slips under the threshold. That is acceptable, and desirable, for a research bench (it is the visual feedback that makes the project demonstrable), but it would be a fault in a real deployment.
 
-**Decision**: two explicit modes, `research` (visible overlay, the one I use on my machine) and `silent` (logging only, no visual feedback). The mode lives in the configuration and is shown in the console.
+**Decision**: two explicit modes, `research` (visible overlay, the one used for research) and `silent` (logging only, no visual feedback). The mode lives in the configuration and is shown in the console.
 
 ### T6. The mobile scope is not the desktop scope
 
@@ -109,7 +109,7 @@ On iOS and on non-rooted Android, global capture of interactions is forbidden by
 The oldest and best documented modality. The recent reference survey is *Keystroke Dynamics: Concepts, Techniques, and Applications* (ACM Computing Surveys, 2025).
 
 - **Fixed text**: the reference benchmark is the CMU dataset by Killourhy and Maxion (51 subjects, 8 sessions at least a day apart, password `.tie5Roanl`, 400 vectors per subject). The best simple detector on it is the **scaled Manhattan distance**, with an EER of about **0.096**. More recent metrics get down to 0.087. That order of magnitude (10 %) is the yardstick to keep in mind for a *single* decision.
-- **Free text** (my case): the work of Gunetti and Picardi (R and A measures over shared n-graphs) remains the conceptual basis. The relevant datasets are Clarkson II, Buffalo and the Aalto corpus (136 million keystrokes).
+- **Free text** (the case of this project): the work of Gunetti and Picardi (R and A measures over shared n-graphs) remains the conceptual basis. The relevant datasets are Clarkson II, Buffalo and the Aalto corpus (136 million keystrokes).
 - **Key lesson for this project**: a 10 % EER on *one* isolated decision becomes excellent once decisions are accumulated over time. That is the whole point of sequential decision making (see 3.5).
 
 ### 3.2 Mouse dynamics
@@ -131,7 +131,7 @@ The oldest and best documented modality. The recent reference survey is *Keystro
 
 This is the most directly "security" part, and the most cost-effective.
 
-- **QUACK!** (arXiv 2604.15845): a systematic study of keystroke dynamics for HID injection detection, with a conclusion that is structuring for me: *robust detection is possible with lightweight timing models, without user enrolment and without access to content*. That is exactly the property I want for Q3.
+- **QUACK!** (arXiv 2604.15845): a systematic study of keystroke dynamics for HID injection detection, with a conclusion that is structuring for this project: *robust detection is possible with lightweight timing models, without user enrolment and without access to content*. That is exactly the property I want for Q3.
 - **Injection detection through IP KVM**: timing signatures (cadence, jitter, tightness, robust percentiles, tail width, throughput) computed over inter-key intervals flagged 365 clipboard replay sessions out of 365, with no false positive over 20 human sessions.
 - **BadUSB / Rubber Ducky attacks**: detectable through log analysis and timing regularity.
 - **Warning from the literature, to build into the design**: heuristics based on speed alone or regularity alone **can be evaded** by slowing down and randomising delays. Signals that are structurally harder to forge are therefore needed: device provenance (real hardware versus `uinput`), timestamp quantisation on a grid, absence of micro-corrections, cross-modal consistency, and physical impossibilities (inconsistent key overlap, cursor teleportation).
@@ -143,7 +143,7 @@ This is the most directly "security" part, and the most cost-effective.
 - Continuous authentication systems classically use a **dynamic trust model**: a trust score that rises when behaviour conforms and falls otherwise.
 - Sequential implementations compute a **log-likelihood ratio (LLR)** per interaction turn, accumulate it and compare it to two thresholds derived from **Wald's sequential probability ratio test (SPRT)**.
 
-The SPRT decides between two hypotheses that have held since a known start. My problem is different: the legitimate user is present, and at some **unknown moment** someone else takes over. That is change detection, and its optimal procedure is **CUSUM** (Page): shortest detection delay for a given false alarm rate. Its thresholds are set from average run lengths, which are exactly the ANGA and ANIA metrics of continuous authentication. I retain it as the core of the decision engine, in place of the SPRT I first chose.
+The SPRT decides between two hypotheses that have held since a known start. The present problem is different: the legitimate user is present, and at some **unknown moment** someone else takes over. That is change detection, and its optimal procedure is **CUSUM** (Page): shortest detection delay for a given false alarm rate. Its thresholds are set from average run lengths, which are exactly the ANGA and ANIA metrics of continuous authentication. I retain it as the core of the decision engine, in place of the SPRT I first chose.
 
 **This is the direct answer to "able to say very quickly that it is not him".** A decisive side benefit of working with LLRs: they are **additive**, so the contribution of each signal to the decision can be decomposed exactly. **Explainability (Q4) becomes a property of the model and not an after-the-fact approximation.**
 
@@ -151,13 +151,13 @@ The SPRT decides between two hypotheses that have held since a known start. My p
 
 A question little addressed in the authentication literature (which assumes identity is known). It belongs to clustering with an unknown number of classes: **Dirichlet process** mixture models, or truncated Bayesian Gaussian mixtures, with retrospective revision of the partitions.
 
-The behaviour I want, first believing in several users and then understanding through cross-checking that there are only one or two, corresponds precisely to a **component merging** procedure tested by likelihood ratio. See [03-DECISION-ENGINE.md](03-DECISION-ENGINE.md), section 6.
+The intended behaviour, first believing in several users and then understanding through cross-checking that there are only one or two, corresponds precisely to a **component merging** procedure tested by likelihood ratio. See [03-DECISION-ENGINE.md](03-DECISION-ENGINE.md), section 6.
 
 **Main trap, to be handled explicitly**: one and the same individual produces several behavioural **regimes** (laptop keyboard versus external keyboard, right hand versus trackpad, morning versus late evening, rested versus tired). Without a distinction between *regime* and *identity*, the system will systematically count too many users. The model therefore has to be **hierarchical**: identity, then modes.
 
 ### 3.7 Existing tools and products
 
-| Category | Examples | What I take from it |
+| Category | Examples | What is kept from it |
 |---|---|---|
 | Commercial behavioural biometrics | BioCatch, BehavioSec (LexisNexis), TypingDNA, Plurilock | Mainly targets banking fraud and remote access; closed, unexplainable models, server-side processing |
 | Enterprise UEBA | Exabeam (covers AI agent behaviour since January 2026), Securonix, Microsoft Defender for Identity | Reasons over application and network logs, not over physical interaction; too coarse for Q1 |
@@ -212,11 +212,11 @@ Threats **against the tool itself**, to be handled in [01-REQUIREMENTS.md](01-RE
 
 They are explicit because everything else depends on them. If one is false, the requirements must be revised.
 
-- **H1**: the test machine is my personal machine, I am its legitimate user, no third party is observed on it without knowing.
-- **H2**: the target machine runs Fedora / GNOME / Wayland, and my account already belongs to the `input` group, so simple installation mode costs nothing extra **here**. That is a fact about my machine, not a recommendation.
+- **H1**: the test machine has one legitimate user, who is the consenting participant of the pilot; no third party is observed on it without knowing.
+- **H2**: the target machine runs Fedora / GNOME / Wayland, and the user already belongs to the `input` group, so simple installation mode costs nothing extra **there**. That is a fact about the test machine, not a recommendation.
 - **H3**: phase 1 aims at research and demonstration, not at production deployment nor at a fleet.
 - **H4**: a non-zero false alarm rate is acceptable in the research phase, provided it is measured and displayed.
-- **H5**: I accept running, continuously, a process that reads `/dev/input`, and I understand what that implies.
+- **H5**: the user of the research build knowingly accepts a process that continuously reads `/dev/input`.
 - **H6**: collected data stays on the machine and feeds no automated decision producing legal effects.
 
 ---

@@ -15,9 +15,9 @@ Implements [the design](2026-12-28-opening-and-reading-habits.md). Order chosen 
 |---|---|---|---|
 | 1 | Unlock marks, stored sealed, pruned at 30 days, none for a guest | `storage.py`, `05-PRIVACY.md` | `test_opening.py`: round trip, prune, excluded windows |
 | 2 | `Opening`, features, template per variant, bounded expert | `opening.py` | Bounds, no vote at 9, vote at 10, a movement under way at unlock is skipped |
-| 3 | Past unlocks recovered from the journal; my false "unusual" rate on the last 30 % | `opening_eval.py` | A result file with counts and interval |
+| 3 | Past unlocks recovered from the journal; the false "unusual" rate on the last 30 % | `opening_eval.py` | A result file with counts and interval |
 | 4 | Reading episodes across segments, signals B26 to B29 | `reading.py` | One synthetic trace that shows each habit, one that does not |
-| 5 | Stability on my days, separation between Balabit users, per signal | `reading_eval.py` | A result file; failing signals stay off |
+| 5 | Stability over the participant's days, separation between Balabit users, per signal | `reading_eval.py` | A result file; failing signals stay off |
 | 6 | Public pointer reference, hardware-light signals only | `public_reference.py` | Balabit, with reference users and impostors disjoint; worst user reported |
 | 7 | Live wiring: unlock resets confidence to 50 % and keeps suspicion, console line | `engine.py`, `daemon.py`, `console.py` | Lock then unlock opens a window, daemon start does not; most unusual opening leaves the bar unalarmed |
 

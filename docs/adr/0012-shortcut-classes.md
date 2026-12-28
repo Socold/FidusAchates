@@ -5,7 +5,7 @@
 
 ## Context
 
-Which shortcuts I use, and how often, is a habit (catalogue A16): Ctrl+Z against the Edit menu, Ctrl+Shift+T to bring a tab back, Super+Tab against Alt+Tab. It is worth measuring. But the recorder's guarantee is structural: a `Record` has no field able to hold a key code (FR-3), so a shortcut cannot be stored as "Ctrl + the key at position 44".
+Which shortcuts a person uses, and how often, is a habit (catalogue A16): Ctrl+Z against the Edit menu, Ctrl+Shift+T to bring a tab back, Super+Tab against Alt+Tab. It is worth measuring. But the recorder's guarantee is structural: a `Record` has no field able to hold a key code (FR-3), so a shortcut cannot be stored as "Ctrl + the key at position 44".
 
 Two facts shape the answer:
 

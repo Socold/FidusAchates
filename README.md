@@ -26,29 +26,29 @@ All of it **without ever recording what is typed**, **with no network access at 
 ## Status
 
 The decision logic of the whole project is built and tested in Python (the lab),
-the recorder is built in Rust and measured on a real machine, and the two
+the recorder is built in Rust and measured on a test machine, and the two
 interfaces (the GNOME top-bar indicator and the local web console) exist. The
-research build now runs live while I work (ADR-0013): it learns from my own
-activity and shows, in the console, how long it needs to know me and how fast it
+research build runs live (ADR-0013): it learns from its user's
+activity and shows, in the console, how long it needs to know them and how fast it
 catches someone else. It judges each window in the usage it was typed in
 (playing, writing, browsing...), with its own templates per usage. It has been
 measured on two public corpora (CMU keystroke, Balabit mouse).
 
-**What it is worth today.** Replayed on 79 hours of my own use, it raises 0.6
-false alarm per 8 hours (95 % interval 0.2 to 1.3), with settings chosen on
-those same hours, so still to be confirmed. The price is detection: 31 of 116
-simulated impostors caught. No real guest has been measured with these settings
+**Evidence so far.** In a single-participant pilot (79 hours, replayed), the
+engine raises 0.6 false alarm per 8 hours (95 % interval 0.2 to 1.3) and catches
+31 of 116 simulated impostors, with thresholds chosen on those same hours
 ([results](research/results/2026-12-28-false-alarms/README.md)). It is a
-research tool on one computer, not a protection to rely on. What remains is
-mostly real guests, a stronger pointer expert, the Rust port and system porting.
+research instrument, not a protection to rely on. The methods, figures and
+limits are in the [research report](research/report/README.md), published with
+the articles at **<https://socold.github.io/FidusAchates/>**.
 
 | WP | Purpose | Status |
 |---|---|---|
 | 0 | Analysis, specifications, architecture, licence | done |
-| 1 | Recorder: capture, privacy reduction, reduced trace, self-confinement | done, measured on the real machine |
+| 1 | Recorder: capture, privacy reduction, reduced trace, self-confinement | done, measured on the test machine |
 | 2 | Lab: trace reader, replay, evaluation bench, corpus ingestion | done; CMU baseline reproduced (EER 0.0960 against 0.096), Balabit ingested |
 | 3 | Attribution channel, GNOME Shell extension, top-bar indicator | logic, extension and live wiring done; attack bench remains |
-| 4 | Signal study in Python, about fifteen signals retained | machinery done; digraph classes measured on CMU (about 1.5 points of EER); real ranking gated on my data |
+| 4 | Signal study in Python, about fifteen signals retained | machinery done; digraph classes measured on CMU (about 1.5 points of EER); real ranking needs same-machine recordings |
 | 5 | Fusion, CUSUM, explainability, console | done (bimodal mixtures, per-signal explanation, usage-aware templates, recognition meter, live console with learning curves, day-by-day timeline and audit journal) |
 | 6 | Enrolment, convergence criteria, anti-poisoning, modes | done (re-assurance remains) |
 | 7 | Port of the retained signals to the Rust agent | to do (after signals are chosen on real data) |
@@ -108,7 +108,7 @@ streams it to stdout).
 ### Running it live
 
 One script installs the recorder, the extension and a systemd user service that
-starts the live daemon with my graphical session (membership of the `input`
+starts the live daemon with the graphical session (membership of the `input`
 group is the only prerequisite, no root):
 
 ```bash
@@ -122,13 +122,11 @@ What it costs: the daemon refits the model every five minutes while it is
 still learning (every thirty once ready) and recomputes the learning curve
 every three hours, but only when something was typed since the last fit, so an
 idle machine pays nothing. A full refit on a month of data is about a minute of
-one core, the curve two to three. On 03/11/2026 two defects (a quadratic
-enrolment tracker, then refits on an idle machine) kept a core busy for four
-days and the CPU at 93 °C; both are fixed, and `top` showing `python3` at 100 %
-for more than a few minutes is a bug, not the design.
+one core, the curve two to three. `python3` at 100 % in `top` for
+more than a few minutes is a bug, not the design.
 
 The indicator sits right after the clock: grey while it is learning, with the
-learning progress and how sure it is that I am the one typing (`33% · 91%`),
+learning progress and how sure it is that its user is the one typing (`33% · 91%`),
 green with that confidence once the enrolment criteria are met, red with the
 probability when someone else is likely at the keyboard. Its menu has a
 **Monitoring** switch (it stops the service for the session; it starts again at
@@ -142,14 +140,14 @@ model (`model.json`, parameters only): after a month away it stands in until
 the fresh data is as good again.
 
 Two options, off by default, are set up in the console, tab **Protection**. It
-generates one passphrase and one recovery key, and starts only once I have
-given them back:
+generates one passphrase and one recovery key, and starts only once both have been
+typed back:
 
 - the **audit journal**, a sealed record of doubts and alarms. The computer
   writes entries it cannot read back, and changing or removing one shows. The
   console draws it as a timeline and makes an extract for Timesketch, which says
-  nothing of what I was doing ([design](docs/design/2026-12-28-audit-timeline.md));
-- the **fine mode**, which also records which ninth of the screen I click in and
+  nothing of what the user was doing ([design](docs/design/2026-12-28-audit-timeline.md));
+- the **fine mode**, which also records which ninth of the screen is clicked and
   a keyed fingerprint of the application. It has no say in the detection until
   guests show that it helps, which nothing shows yet
   ([design](docs/design/2026-12-28-fine-mode.md)).
@@ -157,7 +155,7 @@ given them back:
 Day-to-day use, tab by tab, is in the [user guide](docs/13-USER-GUIDE.md).
 
 For action sensitivity (work package 9), add the line the install script prints
-to `~/.bashrc`: each command I run in an interactive bash is reduced to a class
+to `~/.bashrc`: each command run in an interactive bash is reduced to a class
 (read, network, elevation, destructive...) inside the shell, and only the class
 reaches the daemon (ADR-0014). Commands run by tools in non-interactive shells
 are not seen.
@@ -278,7 +276,7 @@ The Attribution channel matters because **automated is not the same as hostile**
 
 ## Calibration
 
-To the question "how long does it take for the tool to recognise me?", the project does not answer with an arbitrary duration. The end of enrolment is triggered by four measured convergence criteria (volume, template stability, false alarm rate on held-out sessions, contextual coverage), and the system produces the convergence curve, which gives the real value for this machine and this user. Details in [docs/03-DECISION-ENGINE.md](docs/03-DECISION-ENGINE.md) section 5.
+To the question "how long does it take for the tool to recognise its user?", the project does not answer with an arbitrary duration. The end of enrolment is triggered by four measured convergence criteria (volume, template stability, false alarm rate on held-out sessions, contextual coverage), and the system produces the convergence curve, which gives the real value for this machine and this user. Details in [docs/03-DECISION-ENGINE.md](docs/03-DECISION-ENGINE.md) section 5.
 
 ## Counting users
 
@@ -302,7 +300,7 @@ The tool is made to be installed once and forgotten. Its cost is measured **at r
 
 **Execution.** The agent is event-driven: it stays blocked on `epoll` waiting on the input descriptors. With no typing and no movement it does not run at all, and does not wake the processor. No polling loop, anywhere. The console does not exist until it is opened: it is started by socket activation.
 
-These are **budgets I hold the project to, not measurements**. They become measurements as work packages close, and the numbers will be published either way.
+These are **budgets, not measurements**. They become measurements as work packages close, and the numbers will be published either way.
 
 | Budget | At rest | Active |
 |---|---|---|
@@ -318,7 +316,7 @@ These are **budgets I hold the project to, not measurements**. They become measu
 | **Simple** | You join the `input` group (`sudo gpasswd -d $USER input` reverts it) | **Every process running as you** |
 | **Hardened** | A minimal capture helper is installed as a system service under a dedicated account | The helper only |
 
-Simple mode is the lightest, and it removes a system-wide protection against keyloggers for your whole session. It is acceptable on a personal research machine and I say so plainly; anywhere else, use hardened mode. Nothing else is requested in either mode: **no root at run time**, no setuid, no capability, no kernel module, no network access, no accessibility permission, no browser extension. See [ADR-0009](docs/adr/0009-capture-helper-install-modes.md).
+Simple mode is the lightest, and it removes a system-wide protection against keyloggers for your whole session. It is acceptable on a personal research machine; anywhere else, use hardened mode. Nothing else is requested in either mode: **no root at run time**, no setuid, no capability, no kernel module, no network access, no accessibility permission, no browser extension. See [ADR-0009](docs/adr/0009-capture-helper-install-modes.md).
 
 **Installation.** One command, prebuilt binary, no toolchain required, under 60 seconds to the first processed event. Complete uninstallation in one command, data purge included.
 
@@ -326,7 +324,7 @@ The GNOME Shell extension is **optional to install, not optional for coverage**:
 
 **Prerequisites (from work package 1)**
 
-- Linux, Wayland or X11 session (developed on Fedora / GNOME / Wayland)
+- Linux, Wayland or X11 session (reference platform: Fedora, GNOME, Wayland)
 - Membership of the `input` group
 - Optional: GNOME Shell, for application context and the overlay
 - To build: stable Rust, or Docker (`make docker-test` needs nothing else); for `fidus-lab`, Python 3.12 or later; for the live daemon, also `cryptography` and PyGObject
