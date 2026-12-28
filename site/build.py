@@ -267,9 +267,19 @@ def lang_of(url: str) -> str:
     return "fr" if url.startswith("fr/") else "en"
 
 
-def day(d: dt.date, lang: str) -> str:
-    number = "1er" if lang == "fr" and d.day == 1 else d.day
-    return f"{number} {MONTHS[lang][d.month - 1]} {d.year}"
+def month(d: dt.date, lang: str) -> str:
+    return f"{MONTHS[lang][d.month - 1]} {d.year}"
+
+
+def months_only(text: str, lang: str) -> str:
+    """Pages show the month of a study; the source files keep the exact day."""
+    def without_day(m: re.Match) -> str:
+        if m[1] == "du":
+            return "d'" if m[2][0] in "ao" else "de "
+        return {"le": "en ", "on": "in "}.get(m[1], "")
+
+    text = re.sub(rf"\b(?:(du|le|on) )?\d{{1,2}} (?=({'|'.join(MONTHS[lang])}) 20\d\d)", without_day, text)
+    return text[:1].upper() + text[1:]
 
 
 def parse(src: str) -> dict:
@@ -288,7 +298,7 @@ def parse(src: str) -> dict:
     if not dates or not mark or before.strip() or [k for k in found] != parts or not all(v.strip() for v in found.values()):
         raise BuildError(f"{src}: needs a date, then a summary with {', '.join(parts)}")
     written_later = re.search("written up|rédigée", m[2])
-    return {"title": m[1], "by": m[2], "date": dates[0], "published": dates[-1] if written_later else dates[0], "last": dates[-1],
+    return {"title": m[1], "by": months_only(m[2], lang), "date": dates[0], "published": dates[-1] if written_later else dates[0], "last": dates[-1],
             "summary": found, "body": rest[cut:], "lang": lang}
 
 
@@ -454,7 +464,7 @@ def publication(src: str, url: str, pages: dict, tables: dict) -> str:
     data = f'<h2 id="figure-data">{t["data"]}</h2>' + "".join(
         f'<details><summary>{t["values"].format(n)}</summary>{page.table(tables[name])}</details>' for n, name in shown) if shown else ""
     page.toc += ([(2, "figure-data", t["data"])] if data else []) + [(2, "cite", t["cite"])]
-    cite = (f'<h2 id="cite">{t["cite"]}</h2><p>{AUTHOR} ({p["published"].year}). {title}. FidusAchates, {day(p["last"], p["lang"])}. '
+    cite = (f'<h2 id="cite">{t["cite"]}</h2><p>{AUTHOR} ({p["published"].year}). {title}. FidusAchates, {month(p["last"], p["lang"])}. '
             f'<a href="{SITE}{url}">{SITE}{url}</a></p><p><a href="{REPO}/commits/main/{src}">{t["history"]}</a></p>')
     main = f'{sheet}\n<div class="full" id="full"><h2 class="start">{t["full"]}</h2>{contents(page.toc, t)}{body}{data}{cite}</div>'
     desc = plain(p["summary"]["Question"])
@@ -489,7 +499,7 @@ def home(url: str, pages: dict) -> str:
 
     def entry(u: str) -> str:
         p = mine[u]
-        return (f'<li><div><p class="by"><time datetime="{p["date"]}">{day(p["date"], lang)}</time></p><h3><a href="{u}">{page.inline(p["title"])}</a></h3>'
+        return (f'<li><div><p class="by"><time datetime="{p["date"]}">{month(p["date"], lang)[:1].upper() + month(p["date"], lang)[1:]}</time></p><h3><a href="{u}">{page.inline(p["title"])}</a></h3>'
                 f'<p>{page.inline(p["summary"]["Question"].strip())}</p></div><img src="{up}thumbs/{thumbs[u]}.svg" alt="" width="176" height="110"></li>')
 
     main = f"""<div class="full">

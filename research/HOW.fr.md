@@ -26,11 +26,11 @@ La frappe et les mouvements du pointeur sont des données biométriques. Les enr
 
 ## Usage de l'IA
 
-L'IA est utilisée pour la traduction en français et pour la relecture des articles. Depuis 2026, l'IA aide aussi à la rédaction et à la relecture du code, en mode assisté.
+L'IA est utilisée pour la traduction en anglais et pour la relecture des articles. Depuis 2026, l'IA aide aussi à la rédaction et à la relecture du code, en mode assisté.
 
 ## Dates et corrections
 
-Chaque article porte la date de son étude. Quand le texte a été rédigé ou révisé plus tard, l'article l'indique. Pour signaler une erreur, ouvrir un [ticket](https://github.com/Socold/FidusAchates/issues). Une correction qui change un résultat est mentionnée dans l'article.
+Chaque article porte le mois de son étude. Le jour exact figure dans les [fichiers sources](https://github.com/Socold/FidusAchates/tree/main/research/articles). Quand le texte a été rédigé ou révisé plus tard, l'article l'indique. Pour signaler une erreur, ouvrir un [ticket](https://github.com/Socold/FidusAchates/issues). Une correction qui change un résultat est mentionnée dans l'article.
 
 ## Licence
 
