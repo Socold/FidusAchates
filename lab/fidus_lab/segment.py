@@ -8,7 +8,7 @@ records, so this is where replay turns a stream into units of judgment.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Iterable, Iterator
 
 from .context import ContextEvent
@@ -52,6 +52,13 @@ class Segment:
     @property
     def virtual_fraction(self) -> float:
         return self.n_virtual / self.n_events if self.records else 0.0
+
+    def by_hand(self) -> Segment:
+        """The same segment without what a program sent through a virtual
+        device: its timing is the program's, not the user's."""
+        if not self.n_virtual:
+            return self
+        return replace(self, records=[r for r in self.records if not r.virtual])
 
     @property
     def devices(self) -> set[int]:

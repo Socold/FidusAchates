@@ -70,3 +70,12 @@ def test_a_stranger_accuses_and_the_owner_does_not():
 
 def test_an_empty_age_group_is_reported_as_empty():
     assert lr._mean([]) == {"mean": None, "ci95": None, "people": 0}
+
+
+def test_a_signal_that_accuses_its_owner_loses_weight():
+    from fidus_lab.calibration_eval import calibrated_weight
+    assert calibrated_weight([]) == 1.0
+    assert calibrated_weight([-5.0] * 9 + [5.0]) == 1.0  # rare, and paid for
+    assert calibrated_weight([-1.0] * 6 + [10.0] * 4) == 0.0  # a third of the windows
+    w = calibrated_weight([-1.0] * 19 + [10.0])
+    assert 0 < w < 1 and sum(10 ** (w * e / 10) for e in [-1.0] * 19 + [10.0]) / 20 <= 1.0

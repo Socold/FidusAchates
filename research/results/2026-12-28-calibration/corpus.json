@@ -1,0 +1,349 @@
+{
+  "tuning": 188,
+  "test": 375,
+  "active_hours_test": 1921.7,
+  "0": {
+    "plain": {
+      "at_35": {
+        "threshold": 35.0,
+        "false_alarms": {
+          "per_8h": 3.247,
+          "ci95": [
+            2.5173,
+            4.0372
+          ]
+        },
+        "caught": {
+          "mean": 0.3413,
+          "ci95": [
+            0.3152,
+            0.3664
+          ],
+          "people": 375
+        }
+      },
+      "equal_nuisance": {
+        "threshold": 100.0,
+        "false_alarms": {
+          "per_8h": 0.912,
+          "ci95": [
+            0.6657,
+            1.1857
+          ]
+        },
+        "caught": {
+          "mean": 0.192,
+          "ci95": [
+            0.1701,
+            0.2123
+          ],
+          "people": 375
+        }
+      }
+    },
+    "weighted": {
+      "at_35": {
+        "threshold": 35.0,
+        "false_alarms": {
+          "per_8h": 2.469,
+          "ci95": [
+            1.8739,
+            3.1509
+          ]
+        },
+        "caught": {
+          "mean": 0.3168,
+          "ci95": [
+            0.2912,
+            0.3413
+          ],
+          "people": 375
+        }
+      },
+      "equal_nuisance": {
+        "threshold": 85.0,
+        "false_alarms": {
+          "per_8h": 0.82,
+          "ci95": [
+            0.5934,
+            1.1079
+          ]
+        },
+        "caught": {
+          "mean": 0.1904,
+          "ci95": [
+            0.1685,
+            0.2107
+          ],
+          "people": 375
+        }
+      }
+    },
+    "gain_at_equal_nuisance": {
+      "mean": -0.0016,
+      "ci95": [
+        -0.0107,
+        0.0075
+      ],
+      "people": 375
+    }
+  },
+  "2": {
+    "plain": {
+      "at_35": {
+        "threshold": 35.0,
+        "false_alarms": {
+          "per_8h": 13.159,
+          "ci95": [
+            11.181,
+            15.1083
+          ]
+        },
+        "caught": {
+          "mean": 0.7157,
+          "ci95": [
+            0.6912,
+            0.7392
+          ],
+          "people": 375
+        }
+      },
+      "equal_nuisance": {
+        "threshold": 340.0,
+        "false_alarms": {
+          "per_8h": 0.778,
+          "ci95": [
+            0.5883,
+            0.9861
+          ]
+        },
+        "caught": {
+          "mean": 0.2432,
+          "ci95": [
+            0.2208,
+            0.2667
+          ],
+          "people": 375
+        }
+      }
+    },
+    "weighted": {
+      "at_35": {
+        "threshold": 35.0,
+        "false_alarms": {
+          "per_8h": 9.446,
+          "ci95": [
+            7.8754,
+            11.0583
+          ]
+        },
+        "caught": {
+          "mean": 0.6901,
+          "ci95": [
+            0.6656,
+            0.7157
+          ],
+          "people": 375
+        }
+      },
+      "equal_nuisance": {
+        "threshold": 240.0,
+        "false_alarms": {
+          "per_8h": 0.937,
+          "ci95": [
+            0.7128,
+            1.1822
+          ]
+        },
+        "caught": {
+          "mean": 0.3008,
+          "ci95": [
+            0.2757,
+            0.3243
+          ],
+          "people": 375
+        }
+      }
+    },
+    "gain_at_equal_nuisance": {
+      "mean": 0.0576,
+      "ci95": [
+        0.0437,
+        0.0715
+      ],
+      "people": 375
+    }
+  },
+  "5": {
+    "plain": {
+      "at_35": {
+        "threshold": 35.0,
+        "false_alarms": {
+          "per_8h": 14.55,
+          "ci95": [
+            12.2057,
+            16.978
+          ]
+        },
+        "caught": {
+          "mean": 0.8112,
+          "ci95": [
+            0.7941,
+            0.8309
+          ],
+          "people": 375
+        }
+      },
+      "equal_nuisance": {
+        "threshold": 340.0,
+        "false_alarms": {
+          "per_8h": 0.92,
+          "ci95": [
+            0.6724,
+            1.1884
+          ]
+        },
+        "caught": {
+          "mean": 0.2928,
+          "ci95": [
+            0.2699,
+            0.3168
+          ],
+          "people": 375
+        }
+      }
+    },
+    "weighted": {
+      "at_35": {
+        "threshold": 35.0,
+        "false_alarms": {
+          "per_8h": 11.273,
+          "ci95": [
+            9.2583,
+            13.4344
+          ]
+        },
+        "caught": {
+          "mean": 0.776,
+          "ci95": [
+            0.7552,
+            0.7957
+          ],
+          "people": 375
+        }
+      },
+      "equal_nuisance": {
+        "threshold": 340.0,
+        "false_alarms": {
+          "per_8h": 0.699,
+          "ci95": [
+            0.501,
+            0.9249
+          ]
+        },
+        "caught": {
+          "mean": 0.2384,
+          "ci95": [
+            0.2155,
+            0.2592
+          ],
+          "people": 375
+        }
+      }
+    },
+    "gain_at_equal_nuisance": {
+      "mean": -0.0544,
+      "ci95": [
+        -0.0667,
+        -0.0432
+      ],
+      "people": 375
+    }
+  },
+  "150": {
+    "plain": {
+      "at_35": {
+        "threshold": 35.0,
+        "false_alarms": {
+          "per_8h": 16.157,
+          "ci95": [
+            13.8859,
+            18.5501
+          ]
+        },
+        "caught": {
+          "mean": 0.8517,
+          "ci95": [
+            0.8352,
+            0.8688
+          ],
+          "people": 375
+        }
+      },
+      "equal_nuisance": {
+        "threshold": 400.0,
+        "false_alarms": {
+          "per_8h": 0.858,
+          "ci95": [
+            0.6694,
+            1.0719
+          ]
+        },
+        "caught": {
+          "mean": 0.2661,
+          "ci95": [
+            0.2437,
+            0.2901
+          ],
+          "people": 375
+        }
+      }
+    },
+    "weighted": {
+      "at_35": {
+        "threshold": 35.0,
+        "false_alarms": {
+          "per_8h": 12.943,
+          "ci95": [
+            10.9862,
+            15.0383
+          ]
+        },
+        "caught": {
+          "mean": 0.8229,
+          "ci95": [
+            0.8053,
+            0.8421
+          ],
+          "people": 375
+        }
+      },
+      "equal_nuisance": {
+        "threshold": 340.0,
+        "false_alarms": {
+          "per_8h": 0.82,
+          "ci95": [
+            0.621,
+            1.0347
+          ]
+        },
+        "caught": {
+          "mean": 0.288,
+          "ci95": [
+            0.264,
+            0.312
+          ],
+          "people": 375
+        }
+      }
+    },
+    "gain_at_equal_nuisance": {
+      "mean": 0.0219,
+      "ci95": [
+        0.0096,
+        0.0341
+      ],
+      "people": 375
+    }
+  }
+}

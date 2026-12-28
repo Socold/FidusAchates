@@ -215,7 +215,7 @@ The results do not show that the prototype detects a real intruder on a real wor
 
 - External. One password on CMU, ten people on Balabit, one participant in the pilot. Free text, other languages, touchpads and motor impairments are not covered.
 - Construct. Simulated impostors are distorted copies of one person. They are not independent people and measure sensitivity, not detection. Simulated network paths and devices are models.
-- Internal. The vouching cap was chosen on the guest's session, and the bounds and threshold on the days reported. Reading signals were selected on the users they are evaluated on.
+- Internal. The vouching cap was chosen on the guest's session, and the bounds and threshold on the days reported. Reading signals were selected on the users they are evaluated on. The rate of 0.61 did not hold when the rest of the last day was added: 1.7 alarms per 8 hours, then 1.2 once input from virtual devices was left out ([article](../articles/2026-12-28-false-alarms.md), section 6).
 - Statistical. Balabit intervals rest on ten people who also serve as impostors to one another, so they are probably too narrow. No correction for multiple comparisons is applied. Texture EERs are pooled over victims and carry no interval.
 - Researcher. The author of the system is also its evaluator, and the studies were not preregistered. Committed results and code are the mitigation.
 

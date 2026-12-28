@@ -112,7 +112,11 @@ class IdentityEngine:
         return best  # type: ignore[return-value]
 
     def _collect(self, seg: Segment) -> tuple[dict[str, float], int]:
-        """Per-signal evidence from every enrolled expert, and total quality."""
+        """Per-signal evidence from every enrolled expert, and total quality.
+        Only what the hand did: a mouse button that sends a shortcut through a
+        virtual keyboard, held 0 ms, looked like someone else. Injected input
+        is the Humanity channel's business."""
+        seg = seg.by_hand()
         ev, n = self._keystroke_evidence(seg)
         pointer = self.pointer
         if seg.category is not None and seg.category in self.context_pointer:

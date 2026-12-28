@@ -215,7 +215,7 @@ Les résultats ne montrent pas que le prototype détecte un véritable intrus su
 
 - Externe. Un mot de passe sur CMU, dix personnes sur Balabit, un participant dans le pilote. Le texte libre, les autres langues, les pavés tactiles et les handicaps moteurs ne sont pas couverts.
 - De construction. Les imposteurs simulés sont des copies déformées d'une seule personne. Ce ne sont pas des personnes indépendantes, et ils mesurent une sensibilité, pas une détection. Les chemins réseau et les boîtiers simulés sont des modèles.
-- Interne. Le plafond sur la confirmation a été choisi sur la session de l'invité, et les limites et le seuil sur les jours présentés. Les signaux de lecture ont été choisis sur les utilisateurs où ils sont évalués.
+- Interne. Le plafond sur la confirmation a été choisi sur la session de l'invité, et les limites et le seuil sur les jours présentés. Les signaux de lecture ont été choisis sur les utilisateurs où ils sont évalués. Le taux de 0,61 n'a pas tenu quand le reste de la dernière journée a été ajouté : 1,7 alarme par 8 heures, puis 1,2 une fois écartées les entrées venant de périphériques virtuels ([article](../articles/2026-12-28-false-alarms.md), section 6).
 - Statistique. Les intervalles sur Balabit reposent sur dix personnes qui servent aussi d'imposteurs les unes aux autres : ils sont donc probablement trop étroits. Aucune correction pour comparaisons multiples n'est appliquée. Les EER de texture sont regroupés sur les victimes et n'ont pas d'intervalle.
 - Chercheur. L'auteur du système en est aussi l'évaluateur, et les études n'ont pas été préenregistrées. La publication des résultats et du code en réduit l'effet.
 

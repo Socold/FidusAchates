@@ -1,0 +1,356 @@
+{
+  "days": 10,
+  "active_hours": 13.7,
+  "clock_hours": 82,
+  "before_fix": {
+    "alarms": {
+      "2026-12-09": 0,
+      "2026-12-10": 0,
+      "2026-12-11": 0,
+      "2026-12-12": 1,
+      "2026-12-13": 2,
+      "2026-12-14": 0,
+      "2026-12-16": 0,
+      "2026-12-18": 0,
+      "2026-12-26": 0,
+      "2026-12-28": 14
+    },
+    "caught": 44,
+    "of": 138,
+    "total": 17,
+    "per_8_active_hours": 10.02,
+    "per_8_clock_hours": 1.66
+  },
+  "after_fix": {
+    "alarms": {
+      "2026-12-09": 0,
+      "2026-12-10": 0,
+      "2026-12-11": 0,
+      "2026-12-12": 1,
+      "2026-12-13": 2,
+      "2026-12-14": 0,
+      "2026-12-16": 0,
+      "2026-12-18": 0,
+      "2026-12-26": 0,
+      "2026-12-28": 9
+    },
+    "caught": 44,
+    "of": 140,
+    "by_threshold": {
+      "5.0": {
+        "alarms": 299,
+        "caught": 132
+      },
+      "10.0": {
+        "alarms": 151,
+        "caught": 115
+      },
+      "15.0": {
+        "alarms": 76,
+        "caught": 94
+      },
+      "20.0": {
+        "alarms": 42,
+        "caught": 77
+      },
+      "25.0": {
+        "alarms": 24,
+        "caught": 59
+      },
+      "30.0": {
+        "alarms": 16,
+        "caught": 50
+      },
+      "35.0": {
+        "alarms": 12,
+        "caught": 44
+      },
+      "42.0": {
+        "alarms": 8,
+        "caught": 34
+      },
+      "50.0": {
+        "alarms": 4,
+        "caught": 26
+      },
+      "60.0": {
+        "alarms": 3,
+        "caught": 19
+      },
+      "70.0": {
+        "alarms": 3,
+        "caught": 16
+      },
+      "85.0": {
+        "alarms": 2,
+        "caught": 8
+      },
+      "100.0": {
+        "alarms": 1,
+        "caught": 5
+      },
+      "120.0": {
+        "alarms": 0,
+        "caught": 2
+      },
+      "140.0": {
+        "alarms": 0,
+        "caught": 2
+      },
+      "170.0": {
+        "alarms": 0,
+        "caught": 1
+      },
+      "200.0": {
+        "alarms": 0,
+        "caught": 1
+      },
+      "240.0": {
+        "alarms": 0,
+        "caught": 0
+      },
+      "280.0": {
+        "alarms": 0,
+        "caught": 0
+      }
+    },
+    "total": 12,
+    "per_8_active_hours": 6.99,
+    "per_8_clock_hours": 1.17
+  },
+  "virtual_removed_first": {
+    "alarms": {
+      "2026-12-09": 0,
+      "2026-12-10": 2,
+      "2026-12-11": 0,
+      "2026-12-12": 1,
+      "2026-12-13": 3,
+      "2026-12-14": 0,
+      "2026-12-16": 1,
+      "2026-12-18": 1,
+      "2026-12-26": 0,
+      "2026-12-28": 10
+    },
+    "caught": 43,
+    "of": 140,
+    "by_threshold": {
+      "5.0": {
+        "alarms": 326,
+        "caught": 132
+      },
+      "10.0": {
+        "alarms": 165,
+        "caught": 118
+      },
+      "15.0": {
+        "alarms": 82,
+        "caught": 99
+      },
+      "20.0": {
+        "alarms": 48,
+        "caught": 77
+      },
+      "25.0": {
+        "alarms": 30,
+        "caught": 64
+      },
+      "30.0": {
+        "alarms": 22,
+        "caught": 56
+      },
+      "35.0": {
+        "alarms": 18,
+        "caught": 43
+      },
+      "42.0": {
+        "alarms": 10,
+        "caught": 35
+      },
+      "50.0": {
+        "alarms": 7,
+        "caught": 29
+      },
+      "60.0": {
+        "alarms": 4,
+        "caught": 20
+      },
+      "70.0": {
+        "alarms": 3,
+        "caught": 13
+      },
+      "85.0": {
+        "alarms": 2,
+        "caught": 6
+      },
+      "100.0": {
+        "alarms": 1,
+        "caught": 4
+      },
+      "120.0": {
+        "alarms": 0,
+        "caught": 2
+      },
+      "140.0": {
+        "alarms": 0,
+        "caught": 2
+      },
+      "170.0": {
+        "alarms": 0,
+        "caught": 2
+      },
+      "200.0": {
+        "alarms": 0,
+        "caught": 0
+      },
+      "240.0": {
+        "alarms": 0,
+        "caught": 0
+      },
+      "280.0": {
+        "alarms": 0,
+        "caught": 0
+      }
+    },
+    "total": 18,
+    "per_8_active_hours": 10.48,
+    "per_8_clock_hours": 1.76
+  },
+  "weighted": {
+    "alarms": {
+      "2026-12-09": 0,
+      "2026-12-10": 0,
+      "2026-12-11": 0,
+      "2026-12-12": 0,
+      "2026-12-13": 1,
+      "2026-12-14": 0,
+      "2026-12-16": 0,
+      "2026-12-18": 0,
+      "2026-12-26": 0,
+      "2026-12-28": 0
+    },
+    "caught": 9,
+    "of": 140,
+    "by_threshold": {
+      "5.0": {
+        "alarms": 114,
+        "caught": 96
+      },
+      "10.0": {
+        "alarms": 62,
+        "caught": 70
+      },
+      "15.0": {
+        "alarms": 17,
+        "caught": 38
+      },
+      "20.0": {
+        "alarms": 11,
+        "caught": 25
+      },
+      "25.0": {
+        "alarms": 6,
+        "caught": 18
+      },
+      "30.0": {
+        "alarms": 2,
+        "caught": 12
+      },
+      "35.0": {
+        "alarms": 1,
+        "caught": 9
+      },
+      "42.0": {
+        "alarms": 1,
+        "caught": 7
+      },
+      "50.0": {
+        "alarms": 0,
+        "caught": 5
+      },
+      "60.0": {
+        "alarms": 0,
+        "caught": 3
+      },
+      "70.0": {
+        "alarms": 0,
+        "caught": 2
+      },
+      "85.0": {
+        "alarms": 0,
+        "caught": 2
+      },
+      "100.0": {
+        "alarms": 0,
+        "caught": 1
+      },
+      "120.0": {
+        "alarms": 0,
+        "caught": 0
+      },
+      "140.0": {
+        "alarms": 0,
+        "caught": 0
+      },
+      "170.0": {
+        "alarms": 0,
+        "caught": 0
+      },
+      "200.0": {
+        "alarms": 0,
+        "caught": 0
+      },
+      "240.0": {
+        "alarms": 0,
+        "caught": 0
+      },
+      "280.0": {
+        "alarms": 0,
+        "caught": 0
+      }
+    },
+    "total": 1,
+    "per_8_active_hours": 0.58,
+    "per_8_clock_hours": 0.1
+  },
+  "weights_last_day": {
+    "A01_hold_correction": 1.0,
+    "A01_hold_digit": 1.0,
+    "A01_hold_enter": 1.0,
+    "A01_hold_function": 1.0,
+    "A01_hold_keypad": 1.0,
+    "A01_hold_letter": 1.0,
+    "A01_hold_modifier": 1.0,
+    "A01_hold_navigation": 0.0,
+    "A01_hold_other": 0.0,
+    "A01_hold_punctuation": 0.74,
+    "A01_hold_space": 1.0,
+    "A01_hold_tab": 1.0,
+    "A05_digraph_1": 1.0,
+    "A05_digraph_10": 1.0,
+    "A05_digraph_11": 1.0,
+    "A05_digraph_12": 1.0,
+    "A05_digraph_13": 1.0,
+    "A05_digraph_18": 1.0,
+    "A05_digraph_19": 1.0,
+    "A05_digraph_2": 0.65,
+    "A05_digraph_20": 1.0,
+    "A05_digraph_21": 1.0,
+    "A05_digraph_3": 0.88,
+    "A05_digraph_4": 1.0,
+    "A05_digraph_5": 1.0,
+    "A16_shortcut": 0.82,
+    "B01_velocity": 1.0,
+    "B06_pointing_time": 1.0,
+    "B07_overshoot": 0.0,
+    "B08_micro_corrections": 0.0,
+    "B09_pause_before_click": 1.0,
+    "B10_click_duration": 1.0,
+    "B13_wheel_interval": 0.0,
+    "B15_approach": 0.0,
+    "B25_departure": 0.57,
+    "C01_repertoire": 1.0,
+    "C02_transition": 0.83,
+    "C04_dwell": 1.0,
+    "C05_switch_interval": 0.0
+  }
+}
