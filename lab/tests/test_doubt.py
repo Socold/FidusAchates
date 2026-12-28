@@ -36,7 +36,7 @@ class FakeEngine:
         s = max(0.0, self.suspicion + self.next_db)
         alarmed = s >= 25
         self.suspicion = 0.0 if alarmed else s
-        return SimpleNamespace(alarmed=alarmed, evidence_db=self.next_db, p_impostor=0.9,
+        return SimpleNamespace(alarmed=alarmed, evidence_db=self.next_db, p_impostor=0.9, cumulative=s,
                                confidence=0.1, contributions={"B10_click_duration": self.next_db})
 
     def reset(self):

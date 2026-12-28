@@ -135,6 +135,12 @@ days in `~/.local/share/fidusachates/`, then deleted, except the last fitted
 model (`model.json`, parameters only): after a month away it stands in until
 the fresh data is as good again.
 
+To keep a record of doubts and alarms that can be checked later,
+`python3 -m fidus_lab.audit init` starts an **audit journal**, sealed to a key
+of its own: the computer writes entries it cannot read back, and changing or
+removing one shows. An extract opens in Timesketch and says nothing of what I
+was doing ([design](docs/design/2026-12-28-audit-timeline.md)).
+
 For action sensitivity (work package 9), add the line the install script prints
 to `~/.bashrc`: each command I run in an interactive bash is reduced to a class
 (read, network, elevation, destructive...) inside the shell, and only the class

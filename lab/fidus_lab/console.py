@@ -498,6 +498,7 @@ _PAGE = """<!doctype html>
    <div id="tl-perf"></div></div>
   <div class="card"><h2>Time to recognise me</h2>
    <p class="sub">From each learning curve: median seconds of my activity before -20 dB</p><div id="tl-ttr"></div></div>
+  <div class="card"><h2>Audit journal</h2><p class="sub" id="audit-line"></p></div>
  </div>
 </section>
 <section id="tab-learning" class="hidden">
@@ -654,6 +655,9 @@ function renderStatus() {
     (st.population_reference ? ', guest population in use' : '') +
     (st.restored_from ? ', restored model: the stored days no longer support a fresh one' : '')
     : 'waiting for the first fit';
+  $('audit-line').textContent = st.audit ? 'On. Decisions are sealed to the audit key: this computer writes ' +
+    'them and cannot read them back. To open them: python -m fidus_lab.audit extract' :
+    'Off. To keep a sealed record of doubts and alarms, run: python -m fidus_lab.audit init';
   const c = st.criteria || {}, names = {volume: 'C1 volume', stability: 'C2 stability',
     coverage: 'C4 days covered', performance: 'C3 measured performance'};
   $('criteria').innerHTML = '';
