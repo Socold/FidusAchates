@@ -37,7 +37,7 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import saved_model, vault
+from . import programmed, saved_model, vault
 from .analyze import SegmentReport
 from .attribution import BlindWatch, PhantomWatch, RemoteTimingWatch, attribute
 from .audit import HOME, Journal, build_extract, modalities, moments
@@ -1011,6 +1011,7 @@ class Daemon:
                                population=self._population(guests)[0])
         d = curve.as_dict()
         d["computed_at"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+        d["programmed"] = programmed.observe(segments, days, guests)  # shown, never counted
         self.console.state.set_learning(d)
         if self.history is not None:
             self.console.state.add_history(self.history.curve(d))

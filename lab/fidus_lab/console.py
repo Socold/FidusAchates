@@ -526,6 +526,7 @@ _PAGE = """<!doctype html>
  <div class="grid">
   <div class="card"><h2>When does it know me?</h2><div class="hero" id="ready-hero">-</div>
    <p class="sub" id="ready-sub"></p><p class="note" id="curve-note"></p>
+   <p class="note" id="programmed-line"></p>
    <button class="act" onclick="act('recompute')">Recompute now</button>
    <span class="muted" id="curve-time"></span></div>
   <div class="card"><h2>Enrolment criteria</h2>
@@ -802,6 +803,16 @@ function renderTimeline() {
   chart($('tl-ttr'), {...base(cx), yFmt: v => fmtS(v), aria: 'time to recognise over time',
     series: [{name: 'time to recognise', ys: curves.map(l => l.time_to_recognise_s), color: 'var(--series-3)'}]});
 }
+function programmedText(p) {
+  if (!p || !p.presses) return '';
+  const known = p.buttons.filter(b => b.known).length;
+  return `Programmed buttons, observed and not counted: ${p.presses} presses on ${p.days_used} of ${p.days} days (` +
+    p.buttons.map(b => `${b.sends}: ${b.presses}`).join(', ') + '). ' +
+    (!known ? 'Not enough days yet to know them.' :
+     `A known one is used in ${p.my_sessions_with_a_known_button} of ${p.my_sessions} of my later sessions` +
+     (p.guest_sessions ? `, and in ${p.guest_sessions_with_a_known_button} of ${p.guest_sessions} guest sessions.` :
+      '. Guests are needed to tell whether it helps.'));
+}
 function renderLearning() {
   const L = S.learning || {}, pts = L.points || [];
   const ready = L.ready_at_minutes;
@@ -813,6 +824,7 @@ function renderLearning() {
   $('curve-note').textContent = L.note || (L.impostor_kind === 'guest' ?
     `Impostors: ${pts.length ? pts[0].impostor_sessions : 0} real guest session(s)` +
     (L.population_reference ? ', tested one out against the others.' : '.') : '');
+  $('programmed-line').textContent = programmedText(L.programmed);
   $('curve-time').textContent = L.computed_at ? ' last computed ' + L.computed_at : '';
   const xs = pts.map(p => Math.max(p.enrol_minutes, 0.1));
   const base = {xs, logX: true, xFmt: v => fmtMin(v), xLabel: 'enrolled', vline: ready};
