@@ -10,7 +10,7 @@ from the files of this directory.
 
 Start with the **[research report](report/README.md)**, which brings the results
 together with the related work, the confidence intervals and the threats to
-validity. The [timeline](TIMELINE.md) follows the project from its first notes.
+validity. The [timeline](TIMELINE.md) lists the studies in order.
 
 Two rules apply throughout:
 
